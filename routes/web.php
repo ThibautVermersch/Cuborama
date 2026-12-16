@@ -44,6 +44,12 @@ Route::middleware('auth')->group(function () {
         ->name('oeuvres.avis');
     Route::get('/salles/create', [SalleController::class, 'create'])->name('salles.create');
     Route::post('/salles', [SalleController::class, 'store'])->name('salles.store');
+    Route::get('/salles/{salle}/edit', [SalleController::class, 'edit'])
+        ->whereNumber('salle')
+        ->name('salles.edit');
+    Route::put('/salles/{salle}', [SalleController::class, 'update'])
+        ->whereNumber('salle')
+        ->name('salles.update');
 });
 
 Route::get('/salles', [SalleController::class, 'entree'])->name('salles.entree');
