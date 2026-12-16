@@ -331,3 +331,36 @@
     padding: 0;
     list-style: none;
 }
+
+/* ===== Plan d'une salle et ses œuvres ===== */
+.plan-salle {
+    position: relative;      /* repère pour les œuvres en position absolue */
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.plan-salle__fond {
+    display: block;          /* supprime le petit espace sous l'image */
+    width: 100%;
+    height: auto;
+}
+
+.plan-salle__oeuvre {
+    position: absolute;
+    width: 10%;                         /* 10 % de la largeur du plan : s'adapte à l'écran */
+    transform: translate(-50%, -50%);   /* (coord_x, coord_y) = centre de la miniature */
+    transition: transform 0.2s;
+}
+
+.plan-salle__oeuvre:hover {
+    transform: translate(-50%, -50%) scale(1.15);  /* on garde le translate ! */
+    z-index: 1;                                    /* passe au-dessus des voisines */
+}
+
+.plan-salle__oeuvre img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 3px solid white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}

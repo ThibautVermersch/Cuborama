@@ -6,6 +6,7 @@ use App\Http\Controllers\SalleController;
 use App\Http\Controllers\VisiteController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\OeuvreController;
 
 
 Route::get('/', [AccueilController::class, 'index'])->name("accueil");
@@ -29,4 +30,6 @@ Route::get('/salles/{salle}', [SalleController::class, 'show'])->name('salles.sh
 Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfilController::class, 'show'])->name('profil.show');
     Route::get('/profil/modifier', [ProfilController::class, 'edit'])->name('profil.edit');
+    Route::get('/oeuvres/create', [OeuvreController::class, 'create'])->name('oeuvres.create');
+    Route::post('/oeuvres', [OeuvreController::class, 'store'])->name('oeuvres.store');
 });
