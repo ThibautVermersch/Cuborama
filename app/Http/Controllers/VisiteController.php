@@ -13,13 +13,12 @@ class VisiteController extends Controller
      */
     public function demarrer(): RedirectResponse
     {
-        $entree = Salle::entree()->first();
-
-        if (! $entree) {
+        if (! Salle::entree()->exists()) {
             return redirect()->route('accueil')
                 ->with('erreur', "La visite n'est pas encore ouverte : aucune salle d'entrée n'est définie.");
         }
 
-        return redirect()->route('salles.show', $entree);
+        // La salle d'entrée est affichée par SalleController::entree (route salles.entree).
+        return redirect()->route('salles.entree');
     }
 }
