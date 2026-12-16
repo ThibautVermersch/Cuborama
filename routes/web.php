@@ -25,8 +25,6 @@ Route::get('/home', function () {
 
 Route::get('/visite', [VisiteController::class, 'demarrer'])->name('visite.demarrer');
 
-Route::get('/salles/{salle}', [SalleController::class, 'show'])->name('salles.show');
-
 Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfilController::class, 'show'])->name('profil.show');
     Route::get('/profil/modifier', [ProfilController::class, 'edit'])->name('profil.edit');
