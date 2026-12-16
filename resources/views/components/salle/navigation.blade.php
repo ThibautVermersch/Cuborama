@@ -6,8 +6,7 @@
         <ul>
             @foreach ($salles as $suivante)
                 <li>
-                    {{-- Provisoire : deviendra route('salles.show', $suivante) --}}
-                    <a href="#">{{ $suivante->nom }}</a>
+                    <a href="{{ route('salles.show', $suivante) }}">{{ $suivante->nom }}</a>
                 </li>
             @endforeach
         </ul>
