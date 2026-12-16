@@ -1339,3 +1339,35 @@ body:has(.mc-404) .site-footer {
 .admin-tags__actions form {
     margin: 0;
 }
+
+/* ===== Cases à cocher des tags ===== */
+.champ-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 0.5rem;
+    padding: 0.8rem;
+}
+
+.champ-tags legend {
+    font-weight: 600;
+    padding: 0 0.3rem;
+}
+
+.champ-tags__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.8rem;
+    border: 2px solid #ddd;
+    border-radius: 1rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* :has() : la pastille change de couleur quand SA case est cochée */
+.champ-tags__tag:has(input:checked) {
+    border-color: #2a7ae2;
+    background: #e3efff;
+}
