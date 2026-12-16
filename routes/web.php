@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\OeuvreController;
 use App\Http\Controllers\CommentaireController;
+use App\Http\Controllers\TagController;
 
 Route::get('/', [AccueilController::class, 'index'])->name("accueil");
 
@@ -63,6 +64,18 @@ Route::middleware('auth')->group(function () {
     Route::delete('/commentaires/{commentaire}', [CommentaireController::class, 'destroy'])
         ->whereNumber('commentaire')
         ->name('commentaires.destroy');
+    // ----- Administration des tags (admin uniquement, vérifié par TagPolicy) -----
+    Route::get('/admin/tags', [TagController::class, 'index'])->name('tags.index');
+    Route::post('/admin/tags', [TagController::class, 'store'])->name('tags.store');
+    Route::get('/admin/tags/{tag}/edit', [TagController::class, 'edit'])
+        ->whereNumber('tag')
+        ->name('tags.edit');
+    Route::put('/admin/tags/{tag}', [TagController::class, 'update'])
+        ->whereNumber('tag')
+        ->name('tags.update');
+    Route::delete('/admin/tags/{tag}', [TagController::class, 'destroy'])
+        ->whereNumber('tag')
+        ->name('tags.destroy');
 });
 
 Route::get('/salles', [SalleController::class, 'entree'])->name('salles.entree');

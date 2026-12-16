@@ -24,6 +24,9 @@
 
                 <div class="menu-user__liste">
                     <a href="{{route('profil.show')}}">Mon profil</a>
+                    @can('viewAny', App\Models\Tag::class)
+                        <a href="{{ route('tags.index') }}">Gérer les tags</a>
+                    @endcan
                     <form action="{{route("logout")}}" method="post">
                         @csrf
                         <button type="submit" class="menu-user__logout">Logout</button>
