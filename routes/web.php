@@ -33,6 +33,12 @@ Route::middleware('auth')->group(function () {
     Route::delete('/oeuvres/{oeuvre}', [OeuvreController::class, 'destroy'])
         ->whereNumber('oeuvre')
         ->name('oeuvres.destroy');
+    Route::get('/oeuvres/{oeuvre}/edit', [OeuvreController::class, 'edit'])
+        ->whereNumber('oeuvre')
+        ->name('oeuvres.edit');
+    Route::put('/oeuvres/{oeuvre}', [OeuvreController::class, 'update'])
+        ->whereNumber('oeuvre')
+        ->name('oeuvres.update');
 });
 
 Route::get('/salles', [SalleController::class, 'entree'])->name('salles.entree');

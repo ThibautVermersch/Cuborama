@@ -100,6 +100,70 @@ class OeuvreController extends Controller
     }
 
     /**
+     * Affiche le formulaire de modification.
+     */
+    public function edit(Oeuvre $oeuvre)
+    {
+        // Appelle OeuvrePolicy::update($user, $oeuvre) : 403 si refusé
+        Gate::authorize('update', $oeuvre);
+
+        return view('oeuvres.edit', ['oeuvre' => $oeuvre]);
+    }
+
+    /**
+     * Enregistre les modifications.
+     */
+    public function update(Request $request, Oeuvre $oeuvre)
+    {
+        Gate::authorize('update', $oeuvre);
+
+        // Mêmes règles que la création, SAUF les images : facultatives ici.
+        // Si on n'envoie pas de nouvelle image, on garde l'ancienne.
+        $donnees = $request->validate([
+            'nom'           => ['required', 'string', 'max:100'],
+            'theme'         => ['required', 'string', 'max:50'],
+            'auteur'        => ['required', 'string', 'max:100'],
+            'description'   => ['required', 'string'],
+            'date_creation' => ['nullable', 'date'],
+            'media'         => ['nullable', 'image', 'max:4096'],
+            'thumbnail'     => ['nullable', 'image', 'max:1024'],
+        ]);
+
+        $oeuvre->nom = $donnees['nom'];
+        $oeuvre->theme = $donnees['theme'];
+        $oeuvre->auteur = $donnees['auteur'];
+        $oeuvre->description = $donnees['description'];
+        // Si le champ date est vidé, on garde la date actuelle
+        $oeuvre->date_creation = $donnees['date_creation'] ?? $oeuvre->date_creation;
+
+        // On retient les anciennes images pour les supprimer APRÈS l'enregistrement
+        $anciennesImages = [];
+
+        if ($request->hasFile('media')) {
+            $anciennesImages[] = $oeuvre->media_url;
+            $oeuvre->media_url = $request->file('media')->store('images/oeuvres', 'public');
+        }
+
+        if ($request->hasFile('thumbnail')) {
+            $anciennesImages[] = $oeuvre->thumbnail_url;
+            $oeuvre->thumbnail_url = $request->file('thumbnail')->store('images/thumbnails', 'public');
+        }
+
+        // salle_id, coord_x et coord_y ne sont PAS modifiés ici :
+        // c'est le rôle du ticket "Exposer / retirer une oeuvre d'une salle".
+
+        $oeuvre->save();
+
+        foreach ($anciennesImages as $chemin) {
+            $this->supprimerImageSiInutilisee($chemin);
+        }
+
+        return redirect()
+            ->route('oeuvres.show', $oeuvre)
+            ->with('success', "L'oeuvre « {$oeuvre->nom} » a bien été modifiée.");
+    }
+
+    /**
      * Supprime une oeuvre.
      */
     public function destroy(Oeuvre $oeuvre)
@@ -115,20 +179,31 @@ class OeuvreController extends Controller
         // automatiquement par la base (clés étrangères en onDelete cascade).
         $oeuvre->delete();
 
-        // On supprime les images du disque SEULEMENT si aucune autre oeuvre ne les utilise :
-        // les oeuvres du seeder partagent les mêmes images (thumbnail-1.jpg, etc.).
-        foreach ($fichiers as $fichier) {
-            $encoreUtilise = Oeuvre::where('media_url', $fichier)
-                ->orWhere('thumbnail_url', $fichier)
-                ->exists();
-
-            if (! $encoreUtilise) {
-                Storage::disk('public')->delete($fichier);
-            }
+        foreach ($fichiers as $chemin) {
+            $this->supprimerImageSiInutilisee($chemin);
         }
 
         return redirect()
             ->route('oeuvres.index')
             ->with('success', "L'oeuvre « {$nom} » a bien été supprimée.");
+    }
+
+    /**
+     * Supprime une image du disque SEULEMENT si plus aucune oeuvre ne l'utilise :
+     * les oeuvres du seeder partagent les mêmes images (thumbnail-1.jpg, etc.).
+     */
+    private function supprimerImageSiInutilisee(?string $chemin): void
+    {
+        if ($chemin === null) {
+            return;
+        }
+
+        $encoreUtilisee = Oeuvre::where('media_url', $chemin)
+            ->orWhere('thumbnail_url', $chemin)
+            ->exists();
+
+        if (! $encoreUtilisee) {
+            Storage::disk('public')->delete($chemin);
+        }
     }
 }
