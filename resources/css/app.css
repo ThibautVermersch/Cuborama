@@ -432,3 +432,122 @@
     font-size: 0.85rem;
     color: #666;
 }
+/* ===== Page contact : style jeu pixelisé en blocs ===== */
+.contact {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 2rem;
+    text-align: center;
+    font-family: 'Press Start 2P', monospace;    /* monospace si la police ne charge pas */
+    background: linear-gradient(#78b7f0, #b6dcfb);  /* ciel */
+    box-shadow: 0 0 0 6px #1e1e1e;                  /* contour épais, sans flou */
+}
+
+/* Titre : texte blanc avec une ombre "pixel" décalée et nette */
+.contact__titre {
+    color: #ffffff;
+    font-size: 2rem;
+    text-shadow: 4px 4px 0 #3a3a3a;
+}
+
+/* Nom du groupe : panneau en planches de bois */
+.contact__groupe {
+    display: inline-block;
+    margin: 1rem 0 2rem;
+    padding: 1rem 1.5rem;
+    color: #2b1d0e;
+    font-size: 1rem;
+    background-color: #b8945f;
+    /* lignes horizontales = planches */
+    background-image: repeating-linear-gradient(
+            #b8945f 0 14px,
+            #9c7a48 14px 16px
+    );
+    box-shadow:
+            0 0 0 4px #5c4024,        /* bordure foncée */
+            6px 6px 0 4px #00000055;  /* ombre portée nette */
+}
+
+/* Grille : 3 cartes par ligne */
+.contact__membres {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+/* Carte = bloc de terre avec de l'herbe sur le dessus */
+.contact__membre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.2rem 0.5rem;
+    border-top: 16px solid #5d9c2f;          /* la couche d'herbe */
+    background-color: #8b5a2b;               /* la terre */
+    /* damier de petits carrés plus sombres = effet pixel */
+    background-image:
+            linear-gradient(45deg, #0000001f 25%, transparent 25%, transparent 75%, #0000001f 75%),
+            linear-gradient(45deg, #0000001f 25%, transparent 25%, transparent 75%, #0000001f 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+    box-shadow:
+            0 0 0 4px #1e1e1e,        /* contour noir */
+            8px 8px 0 4px #00000066;  /* ombre pixel */
+    transition: transform 0.15s;
+}
+
+/* Au survol, le bloc "saute" un peu */
+.contact__membre:hover {
+    transform: translateY(-6px);
+}
+
+/* Petit bloc de pierre avec l'initiale */
+.contact__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    color: #ffffff;
+    font-size: 1.5rem;
+    background-color: #7d7d7d;
+    background-image: linear-gradient(45deg, #ffffff1a 25%, transparent 25%, transparent 75%, #ffffff1a 75%);
+    background-size: 14px 14px;
+    box-shadow: 0 0 0 4px #3a3a3a;
+    text-shadow: 3px 3px 0 #3a3a3a;
+}
+
+.contact__prenom,
+.contact__nom {
+    display: block;
+    color: #ffffff;
+    font-size: 0.7rem;               /* la police pixel est très large */
+    line-height: 1.6;
+    text-shadow: 2px 2px 0 #2b1d0e;
+    word-break: break-word;          /* évite qu'un long nom dépasse de la carte */
+}
+
+.contact__nom {
+    text-transform: uppercase;
+}
+
+/* Tablette : 2 colonnes */
+@media (max-width: 800px) {
+    .contact__membres {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile : 1 colonne */
+@media (max-width: 500px) {
+    .contact__membres {
+        grid-template-columns: 1fr;
+    }
+
+    .contact__titre {
+        font-size: 1.4rem;
+    }
+}
