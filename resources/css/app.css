@@ -1155,6 +1155,102 @@ body:has(.mc-accueil) .site-footer {
         grid-template-columns: 1fr;
     }
 }
+/* ===================== Page 404 (portail en ruine) ===================== */
+
+body:has(.mc-404) {
+    background: radial-gradient(ellipse at 50% 35%, #4a1530 0%, #24091a 55%, #120410 100%);
+}
+
+/* header et footer plus opaques pour rester lisibles sur le fond sombre */
+body:has(.mc-404) .site-header,
+body:has(.mc-404) .site-footer {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.65));
+}
+
+.mc-404 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+    overflow: hidden;
+    font-family: var(--mc-pixel);
+    color: #f3e9ff;
+}
+
+.mc-404__portail {
+    width: min(300px, 70vw);
+    height: auto;
+    filter: drop-shadow(0 0 40px rgba(155, 92, 240, 0.35)) drop-shadow(0 20px 20px rgba(0, 0, 0, 0.5));
+    animation: mc-flotte 5s ease-in-out infinite;
+}
+
+.mc-404__texte {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    max-width: 34rem;
+    text-align: center;
+}
+
+.mc-404__code {
+    margin: 0;
+    font-size: clamp(3rem, 9vw, 5rem);
+    font-weight: 700;
+    line-height: 1;
+    color: #b57bff;
+    text-shadow: 5px 5px 0 #3a1466, 0 0 30px rgba(181, 123, 255, 0.6);
+}
+
+.mc-404__texte h1 {
+    margin: 0;
+    font-size: clamp(1.6rem, 4vw, 2.3rem);
+    font-weight: 600;
+    line-height: 1.2;
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+}
+
+.mc-404__texte p:not(.mc-404__code) {
+    margin: 0;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: #d8c8ea;
+}
+
+/* Particules violettes (petits carrés) qui montent */
+.mc-404__particule {
+    position: absolute;
+    bottom: -10px;
+    left: calc(8% * var(--i));
+    width: 8px;
+    height: 8px;
+    background: #b57bff;
+    box-shadow: 0 0 8px #b57bff;
+    opacity: 0;
+    animation: mc-particule calc(5s + var(--i) * 0.4s) linear infinite;
+    animation-delay: calc(var(--i) * -0.9s);
+}
+
+.mc-404__particule:nth-child(3n) { width: 6px; height: 6px; background: #8a4fe0; }
+.mc-404__particule:nth-child(4n) { background: #e0c3ff; }
+
+@keyframes mc-particule {
+    0%   { transform: translateY(0); opacity: 0; }
+    15%  { opacity: 0.9; }
+    100% { transform: translateY(-110vh) translateX(20px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mc-404__portail,
+    .mc-404__particule { animation: none; }
+}
+
 
 
 /* ===== Commentaires ===== */
