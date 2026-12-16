@@ -86,8 +86,8 @@
 .menu-user__bouton {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.5rem 1rem;
+    gap: 0.5rem;
+    padding: 0.3rem 1rem;
     border: none;
     border-radius: 999px;
     background: transparent;
@@ -96,6 +96,16 @@
     font-weight: 500;
     cursor: pointer;
     transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-user__avatar {
+    width: 30px;
+    height: 30px;
+    margin-left: -0.6rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
 }
 
 .menu-user__fleche {

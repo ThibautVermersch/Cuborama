@@ -17,6 +17,7 @@
             <div class="menu-user">
                 <button type="button" @class(['menu-user__bouton', 'is-active' => request()->routeIs('profil.*')])
                         aria-haspopup="true">
+                    <img src="{{ Auth::user()->avatarUrl() }}" alt="" class="menu-user__avatar">
                     {{Auth::user()->name}}
                     <span class="menu-user__fleche" aria-hidden="true">▾</span>
                 </button>
