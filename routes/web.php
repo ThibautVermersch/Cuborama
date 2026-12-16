@@ -39,6 +39,9 @@ Route::middleware('auth')->group(function () {
     Route::put('/oeuvres/{oeuvre}', [OeuvreController::class, 'update'])
         ->whereNumber('oeuvre')
         ->name('oeuvres.update');
+    Route::post('/oeuvres/{oeuvre}/avis', [OeuvreController::class, 'donnerAvis'])
+        ->whereNumber('oeuvre')
+        ->name('oeuvres.avis');
 });
 
 Route::get('/salles', [SalleController::class, 'entree'])->name('salles.entree');
