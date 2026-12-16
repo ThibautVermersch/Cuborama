@@ -38,6 +38,8 @@ class Salle extends Model
 
     public $timestamps = false;
 
+    protected $fillable = ['nom', 'theme', 'description', 'plan_url'];
+
     protected function casts(): array
     {
         return [
