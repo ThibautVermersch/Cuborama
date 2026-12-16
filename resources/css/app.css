@@ -40,3 +40,182 @@
 .img-land {
     width: 256px;
 }
+
+/* ===================== Formulaires (components/form) ===================== */
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 32rem;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.form-field label {
+    font-weight: 600;
+}
+
+.form-input {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #c4c4c4;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.form-input:focus {
+    outline: 2px solid #3b6fd8;
+    outline-offset: 1px;
+}
+
+.form-input.is-invalid {
+    border-color: #c0392b;
+}
+
+.form-error {
+    margin: 0;
+    color: #c0392b;
+    font-size: 0.875rem;
+}
+
+.form-hint {
+    margin: 0;
+    color: #666;
+    font-size: 0.875rem;
+}
+
+.form-avatar {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+}
+
+.btn {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    background: #3b6fd8;
+    color: #fff;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #2c58b0;
+}
+
+.btn-sm {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+.alert {
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+}
+
+.alert-success {
+    background: #e3f4e8;
+    color: #1e6b37;
+}
+
+/* ===================== Page profil ===================== */
+
+.profil {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+}
+
+.profil-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.profil-header h1 {
+    margin: 0;
+}
+
+.profil-section {
+    margin-top: 2.5rem;
+}
+
+.avatar {
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.avatar-lg {
+    width: 96px;
+    height: 96px;
+}
+
+.vide {
+    color: #666;
+    font-style: italic;
+}
+
+.grille-oeuvres {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.carte-oeuvre img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #eee;
+}
+
+.carte-oeuvre p {
+    margin: 0.25rem 0 0;
+}
+
+.liste-salles,
+.liste-commentaires {
+    padding: 0;
+    list-style: none;
+}
+
+.liste-salles li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.liste-salles span {
+    display: block;
+    color: #666;
+    font-size: 0.875rem;
+}
+
+.liste-commentaires li {
+    padding: 1rem 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.liste-commentaires h3 {
+    margin: 0.25rem 0;
+}
+
+.commentaire-meta {
+    margin: 0;
+    color: #666;
+    font-size: 0.875rem;
+}
