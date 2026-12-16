@@ -30,7 +30,7 @@
             </div>
         @else
             <a href="{{route("login")}}">Login</a>
-            <a href="{{route("register")}}" class="site-header__cta">Register</a>
+            <a href="{{route("register")}}">Register</a>
         @endauth
     </nav>
 </header>
