@@ -61,23 +61,79 @@
                 <p>👍 {{ $oeuvre->nb_likes }} — 👎 {{ $oeuvre->nb_dislikes }}</p>
                 <p><a href="{{ route('login') }}">Connectez-vous</a> pour donner votre avis.</p>
             @endauth
+            <h2 id="commentaires">Commentaires ({{ $oeuvre->commentaires->count() }})</h2>
 
-        <h2>Commentaires ({{ $oeuvre->commentaires->count() }})</h2>
-        @forelse ($oeuvre->commentaires as $commentaire)
-            <div class="commentaire">
-                <h3>{{ $commentaire->titre }}</h3>
-                <p class="commentaire__meta">
-                    Par {{ $commentaire->user->name }}, le {{ $commentaire->created_at->format('d/m/Y') }}
-                    @if ($commentaire->note !== null)
-                        — {{ $commentaire->note }}/5
-                    @endif
-                </p>
-                {{-- Affiché en texte échappé pour l'instant : voir le ticket "Commenter" --}}
-                <p>{{ $commentaire->contenu }}</p>
-            </div>
-        @empty
-            <p>Aucun commentaire pour le moment.</p>
-        @endforelse
+            {{-- ----- Formulaire pour commenter ----- --}}
+            @auth
+                @can('create', [App\Models\Commentaire::class, $oeuvre])
+                    <form action="{{ route('commentaires.store', $oeuvre) }}" method="POST" class="form-commentaire">
+                        @csrf
+
+                        <div>
+                            <label for="titre">Titre</label>
+                            <input type="text" id="titre" name="titre" value="{{ old('titre') }}" maxlength="100" required>
+                            @error('titre') <p class="erreur">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label for="note">Note</label>
+                            <select id="note" name="note" required>
+                                @for ($i = 5; $i >= 0; $i--)
+                                    <option value="{{ $i }}" @selected((string) old('note', '5') === (string) $i)>
+                                        {{ $i }}/5
+                                    </option>
+                                @endfor
+                            </select>
+                            @error('note') <p class="erreur">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label for="contenu">Commentaire</label>
+                            <textarea id="contenu" name="contenu" rows="4" required>{{ old('contenu') }}</textarea>
+                            <p class="aide">Balises autorisées : &lt;b&gt; &lt;i&gt; &lt;u&gt; &lt;p&gt; &lt;ul&gt; &lt;li&gt; &lt;br&gt;</p>
+                            @error('contenu') <p class="erreur">{{ $message }}</p> @enderror
+                        </div>
+
+                        <button type="submit">Publier</button>
+                    </form>
+                @else
+                    <p class="aide">Vous avez déjà commenté cette œuvre. Vous pouvez modifier votre commentaire ci-dessous.</p>
+                @endcan
+            @else
+                <p><a href="{{ route('login') }}">Connectez-vous</a> pour laisser un commentaire.</p>
+            @endauth
+
+            {{-- ----- Liste des commentaires ----- --}}
+            @forelse ($oeuvre->commentaires as $commentaire)
+                <div class="commentaire">
+                    <h3>{{ $commentaire->titre }}</h3>
+                    <p class="commentaire__meta">
+                        Par {{ $commentaire->user->name }}, le {{ $commentaire->created_at->format('d/m/Y') }}
+                        @if ($commentaire->note !== null)
+                            — <span class="commentaire__note" title="{{ $commentaire->note }}/5">{{ str_repeat('★', $commentaire->note) }}{{ str_repeat('☆', 5 - $commentaire->note) }}</span>
+                        @endif
+                    </p>
+
+                    {{-- {!! !!} : sans danger ici, car contenuSecurise() a déjà tout échappé --}}
+                    <div class="commentaire__contenu">{!! $commentaire->contenuSecurise() !!}</div>
+
+                    <div class="commentaire__actions">
+                        @can('update', $commentaire)
+                            <a href="{{ route('commentaires.edit', $commentaire) }}">Modifier</a>
+                        @endcan
+                        @can('delete', $commentaire)
+                            <form action="{{ route('commentaires.destroy', $commentaire) }}" method="POST"
+                                  onsubmit="return confirm('Supprimer ce commentaire ?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit">Supprimer</button>
+                            </form>
+                        @endcan
+                    </div>
+                </div>
+            @empty
+                <p>Aucun commentaire pour le moment.</p>
+            @endforelse
 
         <p>
             <a href="{{ route('oeuvres.index') }}">← Toutes les œuvres</a>

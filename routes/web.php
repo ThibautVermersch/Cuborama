@@ -7,7 +7,7 @@ use App\Http\Controllers\VisiteController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\OeuvreController;
-
+use App\Http\Controllers\CommentaireController;
 
 Route::get('/', [AccueilController::class, 'index'])->name("accueil");
 
@@ -44,6 +44,19 @@ Route::middleware('auth')->group(function () {
         ->name('oeuvres.avis');
     Route::get('/salles/create', [SalleController::class, 'create'])->name('salles.create');
     Route::post('/salles', [SalleController::class, 'store'])->name('salles.store');
+    // ----- Commentaires -----
+    Route::post('/oeuvres/{oeuvre}/commentaires', [CommentaireController::class, 'store'])
+        ->whereNumber('oeuvre')
+        ->name('commentaires.store');
+    Route::get('/commentaires/{commentaire}/edit', [CommentaireController::class, 'edit'])
+        ->whereNumber('commentaire')
+        ->name('commentaires.edit');
+    Route::put('/commentaires/{commentaire}', [CommentaireController::class, 'update'])
+        ->whereNumber('commentaire')
+        ->name('commentaires.update');
+    Route::delete('/commentaires/{commentaire}', [CommentaireController::class, 'destroy'])
+        ->whereNumber('commentaire')
+        ->name('commentaires.destroy');
 });
 
 Route::get('/salles', [SalleController::class, 'entree'])->name('salles.entree');

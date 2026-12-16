@@ -42,4 +42,30 @@ class Commentaire extends Model {
     public function oeuvre(): BelongsTo {
         return $this->belongsTo(Oeuvre::class);
     }
+
+    /**
+     * Contenu prêt à afficher avec {!! !!}, SANS faille XSS.
+     * 1) e() échappe TOUT le HTML : <b> devient &lt;b&gt; (affiché comme du texte)
+     * 2) on "dé-échappe" uniquement quelques balises simples, SANS attribut.
+     *    Un <a href="javascript:..."> ou un <img onerror=...> reste donc échappé, donc inoffensif.
+     */
+    public function contenuSecurise(): string
+    {
+        $texte = e($this->contenu);
+
+        $balisesAutorisees = ['p', 'b', 'strong', 'i', 'em', 'u', 'ul', 'ol', 'li'];
+        foreach ($balisesAutorisees as $balise) {
+            $texte = str_ireplace(
+                ["&lt;{$balise}&gt;", "&lt;/{$balise}&gt;"],
+                ["<{$balise}>", "</{$balise}>"],
+                $texte
+            );
+        }
+
+        // <br>, <br/> et <br /> sont acceptés
+        $texte = str_ireplace(['&lt;br&gt;', '&lt;br/&gt;', '&lt;br /&gt;'], '<br>', $texte);
+
+        // Les retours à la ligne tapés dans le textarea deviennent des <br>
+        return nl2br($texte);
+    }
 }
