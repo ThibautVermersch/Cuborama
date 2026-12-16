@@ -38,8 +38,29 @@
             <p>Aucun tag.</p>
         @endforelse
 
-        <h2>Avis</h2>
-        <p>👍 {{ $oeuvre->nb_likes }} — 👎 {{ $oeuvre->nb_dislikes }}</p>
+            <h2 id="avis">Avis</h2>
+            @auth
+                <form action="{{ route('oeuvres.avis', $oeuvre) }}" method="POST" class="avis">
+                    @csrf
+                    {{-- Deux boutons submit avec le même name : seul celui qui est cliqué envoie sa value --}}
+                    <button type="submit" name="avis" value="like"
+                            class="avis__bouton {{ $monAvis === true ? 'avis__bouton--actif' : '' }}"
+                            aria-pressed="{{ $monAvis === true ? 'true' : 'false' }}">
+                        👍 {{ $oeuvre->nb_likes }}
+                    </button>
+                    <button type="submit" name="avis" value="dislike"
+                            class="avis__bouton {{ $monAvis === false ? 'avis__bouton--actif' : '' }}"
+                            aria-pressed="{{ $monAvis === false ? 'true' : 'false' }}">
+                        👎 {{ $oeuvre->nb_dislikes }}
+                    </button>
+                </form>
+                @if ($monAvis !== null)
+                    <p class="avis__aide">Recliquez sur votre choix pour annuler votre avis.</p>
+                @endif
+            @else
+                <p>👍 {{ $oeuvre->nb_likes }} — 👎 {{ $oeuvre->nb_dislikes }}</p>
+                <p><a href="{{ route('login') }}">Connectez-vous</a> pour donner votre avis.</p>
+            @endauth
 
         <h2>Commentaires ({{ $oeuvre->commentaires->count() }})</h2>
         @forelse ($oeuvre->commentaires as $commentaire)
