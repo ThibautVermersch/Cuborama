@@ -233,4 +233,40 @@ class SalleController extends Controller
             ->route('salles.show', $salle)
             ->with('success', 'La salle « ' . $salle->nom . ' » a été modifiée.');
     }
+
+    public function destroy(Salle $salle): RedirectResponse
+    {
+        Gate::authorize('delete', $salle);
+
+        // La salle d'entrée est unique et indispensable : sans elle, plus de visite possible
+        if ($salle->entree) {
+            return redirect()
+                ->route('salles.show', $salle)
+                ->with('error', "La salle d'entrée ne peut pas être supprimée.");
+        }
+
+        $nom = $salle->nom;
+        $planUrl = $salle->plan_url;
+
+        DB::transaction(function () use ($salle) {
+            // Les œuvres ne sont pas supprimées : elles redeviennent libres
+            Oeuvre::where('salle_id', $salle->id)
+                ->update(['salle_id' => null, 'coord_x' => null, 'coord_y' => null]);
+
+            // Parcours : liens vers les salles suivantes, puis liens des salles qui menaient ici
+            $salle->suivantes()->detach();
+            DB::table('parcours')->where('salle_suivante_id', $salle->id)->delete();
+
+            $salle->delete();
+        });
+
+        // Le fichier du plan n'est effacé qu'une fois la suppression réussie
+        if (Str::startsWith($planUrl, '/storage/')) {
+            Storage::disk('public')->delete(Str::after($planUrl, '/storage/'));
+        }
+
+        return redirect()
+            ->route('salles.entree')
+            ->with('success', 'La salle « ' . $nom . ' » a été supprimée.');
+    }
 }
