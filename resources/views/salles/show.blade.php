@@ -7,20 +7,10 @@
         <p>{{ strip_tags($salle->description) }}</p>
 
         <section class="salle-section">
-            <h2>Œuvres ({{ $salle->oeuvres->count() }})</h2>
+            <h2>Plan de la salle</h2>
 
-            @if ($salle->oeuvres->isEmpty())
-                <p class="vide">Aucune œuvre n'est exposée dans cette salle pour le moment.</p>
-            @else
-                <ul class="grille-oeuvres">
-                    @foreach ($salle->oeuvres as $oeuvre)
-                        <li class="carte-oeuvre">
-                            <img src="{{ asset('storage/' . $oeuvre->thumbnail_url) }}" alt="{{ $oeuvre->nom }}" loading="lazy">
-                            <p>{{ $oeuvre->nom }}</p>
-                        </li>
-                    @endforeach
-                </ul>
-            @endif
+            {{-- Plan du ticket #11 : œuvres placées en % (coord_x, coord_y) --}}
+            @include('oeuvres.plan', ['salle' => $salle])
         </section>
 
         <x-salle.navigation :salles="$salle->suivantes" />
