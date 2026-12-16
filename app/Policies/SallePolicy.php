@@ -18,6 +18,11 @@ class SallePolicy
         return $this->peutGerer($user, $salle);
     }
 
+    public function delete(User $user, Salle $salle): bool
+    {
+        return $this->peutGerer($user, $salle);
+    }
+
     private function peutGerer(User $user, Salle $salle): bool
     {
         if ($user->role === Role::ADMIN) {
