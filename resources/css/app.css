@@ -221,6 +221,117 @@
 }
 
 
+/* ===================== Page d'accueil ===================== */
+
+.accueil {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+}
+
+.accueil-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 3rem 0;
+    text-align: center;
+}
+
+.accueil-hero h1 {
+    margin: 0;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+}
+
+.accueil-logo {
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.accueil-accroche {
+    max-width: 36rem;
+    margin: 0;
+    font-size: 1.125rem;
+    color: #444;
+}
+
+.accueil-hero .btn {
+    align-self: center;
+}
+
+.accueil-chiffres {
+    margin: 0;
+    color: #666;
+    font-size: 0.875rem;
+}
+
+.accueil-etapes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.accueil-etapes article {
+    padding: 1.25rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.accueil-etapes h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.125rem;
+}
+
+.accueil-etapes p {
+    margin: 0;
+    color: #444;
+}
+
+.btn-lg {
+    padding: 0.75rem 1.5rem;
+    font-size: 1.125rem;
+}
+
+.alert-erreur {
+    background: #fbe7e5;
+    color: #8e2b20;
+}
+
+/* ===================== Page salle ===================== */
+
+.salle {
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+}
+
+.salle h1 {
+    margin: 0 0 0.5rem;
+}
+
+.salle-theme {
+    margin: 0;
+    color: #3b6fd8;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+}
+
+.salle-section {
+    margin-top: 2.5rem;
+}
+
+.salles-suivantes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+}
+
 /* ===== Plan d'une salle et ses œuvres ===== */
 .plan-salle {
     position: relative;      /* repère pour les œuvres en position absolue */
