@@ -364,3 +364,42 @@
     border: 3px solid white;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
 }
+
+/* ===== Détail d'une œuvre ===== */
+.detail-oeuvre {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.detail-oeuvre__image {
+    display: block;
+    max-width: 100%;     /* jamais plus large que l'écran */
+    height: auto;
+    margin: 1rem 0;
+}
+
+.detail-oeuvre__infos dt {
+    font-weight: bold;
+}
+
+.detail-oeuvre__infos dd {
+    margin: 0 0 0.5rem 0;
+}
+
+.tag {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    margin: 0 0.3rem 0.3rem 0;
+    border-radius: 1rem;
+    background: #e0e0e0;
+}
+
+.commentaire {
+    border-top: 1px solid #ccc;
+    padding: 0.5rem 0;
+}
+
+.commentaire__meta {
+    font-size: 0.9rem;
+    color: #666;
+}
