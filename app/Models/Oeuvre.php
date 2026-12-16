@@ -47,11 +47,18 @@ class Oeuvre extends Model {
 
     public $timestamps = false;
 
+    protected function casts(): array
+    {
+        return [
+            'date_creation' => 'datetime',
+        ];
+    }
+
     public function tags() {
         return $this->belongsToMany(Tag::class, 'oeuvre_tag');
     }
     public function likes() {
-        return $this->belongsToMany(User::class, 'likes');
+        return $this->belongsToMany(User::class, 'likes')->withPivot('avis');
     }
 
 
