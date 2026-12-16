@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -36,6 +37,22 @@ class Salle extends Model
     use HasFactory;
 
     public $timestamps = false;
+
+    protected function casts(): array
+    {
+        return [
+            'entree' => 'boolean',
+        ];
+    }
+
+    /**
+     * Limite la requête à la salle d'entrée de l'exposition (champ entree à vrai).
+     * Usage : Salle::entree()->first()
+     */
+    public function scopeEntree(Builder $query): void
+    {
+        $query->where('entree', true);
+    }
 
     public function suivantes() {
         return $this->belongsToMany(Salle::class, 'parcours', 'salle_courante_id', 'salle_suivante_id');
