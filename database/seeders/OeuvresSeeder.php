@@ -24,6 +24,8 @@ class OeuvresSeeder extends Seeder {
             $oeuvres = Oeuvre::factory($nbOeuvres)->make();
             foreach ($oeuvres as $oeuvre) {
                 $oeuvre->salle_id = $id;
+                $oeuvre->coord_x = $faker->numberBetween(10, 90);
+                $oeuvre->coord_y = $faker->numberBetween(10, 90);
                 $oeuvre->save();
             }
         }
