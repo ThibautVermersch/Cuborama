@@ -78,7 +78,7 @@ class OeuvreController extends Controller
     /**
      * Affiche le détail d'une oeuvre.
      */
-    public function show(Oeuvre $oeuvre)
+    public function show(Request $request, Oeuvre $oeuvre)
     {
         // load() : charge les relations dont la vue a besoin, en peu de requêtes
         $oeuvre->load([
@@ -96,7 +96,49 @@ class OeuvreController extends Controller
             'likes as nb_dislikes' => fn ($query) => $query->where('likes.avis', false),
         ]);
 
-        return view('oeuvres.show', ['oeuvre' => $oeuvre]);
+        // Avis de l'utilisateur connecté : true (like), false (dislike) ou null (pas d'avis / pas connecté)
+        $monAvis = null;
+        if ($request->user() !== null) {
+            $lien = $oeuvre->likes()->wherePivot('user_id', $request->user()->id)->first();
+            if ($lien !== null) {
+                $monAvis = (bool) $lien->pivot->avis;
+            }
+        }
+
+        return view('oeuvres.show', [
+            'oeuvre' => $oeuvre,
+            'monAvis' => $monAvis,
+        ]);
+    }
+    /**
+     * Like / dislike / annulation de l'avis de l'utilisateur connecté.
+     */
+    public function donnerAvis(Request $request, Oeuvre $oeuvre)
+    {
+        // Le bouton cliqué envoie avis=like ou avis=dislike : on refuse toute autre valeur
+        $donnees = $request->validate([
+            'avis' => ['required', 'in:like,dislike'],
+        ]);
+
+        $nouvelAvis = $donnees['avis'] === 'like';   // true = like, false = dislike
+        $userId = $request->user()->id;
+
+        // L'utilisateur a-t-il déjà un avis sur cette oeuvre ?
+        $lien = $oeuvre->likes()->wherePivot('user_id', $userId)->first();
+
+        if ($lien === null) {
+            // Pas encore d'avis : on crée la ligne dans la table likes
+            $oeuvre->likes()->attach($userId, ['avis' => $nouvelAvis]);
+        } elseif ((bool) $lien->pivot->avis === $nouvelAvis) {
+            // Même bouton recliqué : on annule l'avis (ni like, ni dislike)
+            $oeuvre->likes()->detach($userId);
+        } else {
+            // Avis inverse : like -> dislike, ou dislike -> like
+            $oeuvre->likes()->updateExistingPivot($userId, ['avis' => $nouvelAvis]);
+        }
+
+        // Retour sur la page de l'oeuvre, directement au niveau du bloc des avis
+        return redirect()->to(route('oeuvres.show', $oeuvre) . '#avis');
     }
 
     /**
