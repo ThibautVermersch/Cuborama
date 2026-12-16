@@ -10,6 +10,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class SalleController extends Controller
 {
@@ -116,5 +119,118 @@ class SalleController extends Controller
         return redirect()
             ->route('salles.show', $salle)
             ->with('success', 'La salle « ' . $salle->nom . ' » a été créée.');
+    }
+
+    /**
+     * Formulaire de modification : GET /salles/{salle}/edit
+     */
+    public function edit(Salle $salle): View
+    {
+        Gate::authorize('update', $salle);
+
+        $salle->load(['suivantes', 'oeuvres']);
+
+        return view('salles.edit', [
+            'title'              => 'Modifier la salle ' . $salle->nom,
+            'salle'              => $salle,
+            // toutes les salles sauf celle-ci (une salle ne peut pas être sa propre suivante)
+            'salles'             => Salle::where('id', '!=', $salle->id)->orderBy('nom')->get(),
+            // œuvres de cette salle + œuvres libres
+            'oeuvresDisponibles' => Oeuvre::whereNull('salle_id')
+                ->orWhere('salle_id', $salle->id)
+                ->orderBy('nom')
+                ->get(),
+        ]);
+    }
+
+    /**
+     * Enregistrement : PUT /salles/{salle}
+     */
+    public function update(Request $request, Salle $salle): RedirectResponse
+    {
+        Gate::authorize('update', $salle);
+
+        // 1. Œuvres cochées dans le formulaire
+        $cochees = collect($request->input('oeuvres', []))
+            ->filter(fn ($o, $id) => is_numeric($id) && is_array($o) && ! empty($o['ajouter']))
+            ->keys()
+            ->map(fn ($id) => (int) $id);
+
+        // 2. Règles de base (le plan n'est plus obligatoire)
+        $regles = [
+            'nom'         => ['required', 'string', 'max:100'],
+            'theme'       => ['required', 'string', 'max:50'],
+            'description' => ['required', 'string'],
+            'plan'        => ['nullable', 'image', 'max:5120'],
+            'suivantes'   => ['nullable', 'array'],
+            'suivantes.*' => ['integer', 'exists:salles,id', Rule::notIn([$salle->id])],
+        ];
+
+        // 3. Coordonnées obligatoires pour les œuvres cochées
+        $attributs = [];
+        foreach ($cochees as $id) {
+            $regles["oeuvres.$id.coord_x"] = ['required', 'integer', 'min:0'];
+            $regles["oeuvres.$id.coord_y"] = ['required', 'integer', 'min:0'];
+            $attributs["oeuvres.$id.coord_x"] = "coordonnée X de l'œuvre n°$id";
+            $attributs["oeuvres.$id.coord_y"] = "coordonnée Y de l'œuvre n°$id";
+        }
+
+        $donnees = $request->validate($regles, [], $attributs);
+
+        $ancienPlan = $salle->plan_url;
+
+        // 4. Tout est enregistré ensemble, ou rien
+        DB::transaction(function () use ($request, $donnees, $cochees, $salle) {
+
+            // Les œuvres cochées doivent être libres ou déjà dans cette salle
+            $autorisees = Oeuvre::where(fn ($q) => $q->whereNull('salle_id')->orWhere('salle_id', $salle->id))
+                ->whereIn('id', $cochees)
+                ->lockForUpdate()
+                ->pluck('id');
+
+            if ($autorisees->count() !== $cochees->count()) {
+                throw ValidationException::withMessages([
+                    'oeuvres' => "Une des œuvres choisies n'est plus disponible.",
+                ]);
+            }
+
+            $salle->fill([
+                'nom'         => $donnees['nom'],
+                'theme'       => $donnees['theme'],
+                'description' => $donnees['description'],
+            ]);
+
+            if ($request->hasFile('plan')) {
+                $chemin = $request->file('plan')->store('plans', 'public');
+                $salle->plan_url = Storage::url($chemin);
+            }
+
+            $salle->save();
+
+            $salle->suivantes()->sync($donnees['suivantes'] ?? []);
+
+            // Œuvres retirées : elles n'ont plus de salle, donc plus de coordonnées
+            Oeuvre::where('salle_id', $salle->id)
+                ->whereNotIn('id', $cochees)
+                ->update(['salle_id' => null, 'coord_x' => null, 'coord_y' => null]);
+
+            // Œuvres cochées : on les rattache (ou on met à jour leur position)
+            foreach ($cochees as $id) {
+                Oeuvre::whereKey($id)->update([
+                    'salle_id' => $salle->id,
+                    'coord_x'  => $donnees['oeuvres'][$id]['coord_x'],
+                    'coord_y'  => $donnees['oeuvres'][$id]['coord_y'],
+                ]);
+            }
+        });
+
+        // 5. Ancien plan supprimé seulement si un nouveau l'a remplacé
+        if ($request->hasFile('plan') && Str::startsWith($ancienPlan, '/storage/')) {
+            Storage::disk('public')->delete(Str::after($ancienPlan, '/storage/'));
+        }
+
+        return redirect()
+            ->route('salles.show', $salle)
+            ->with('success', 'La salle « ' . $salle->nom . ' » a été modifiée.');
     }
 }
