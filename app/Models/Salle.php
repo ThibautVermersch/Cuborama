@@ -45,6 +45,10 @@ class Salle extends Model
         return $this->hasMany(Oeuvre::class);
     }
 
+    public function commissaire() {
+        return $this->belongsTo(User::class, 'commissaire_id');
+    }
+
     public function premiere() {
         return $this->entree;
     }
