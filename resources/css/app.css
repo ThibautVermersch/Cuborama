@@ -1155,3 +1155,44 @@ body:has(.mc-accueil) .site-footer {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* ===== Commentaires ===== */
+.form-commentaire {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    max-width: 40rem;
+    margin: 1rem 0 2rem;
+}
+
+.form-commentaire div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.form-commentaire button {
+    align-self: flex-start;
+}
+
+.aide {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.commentaire__note {
+    color: #e0a800;
+    letter-spacing: 0.1em;
+}
+
+.commentaire__actions {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.commentaire__actions form {
+    margin: 0;
+}
