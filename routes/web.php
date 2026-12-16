@@ -36,7 +36,9 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::get('/salles', [SalleController::class, 'entree'])->name('salles.entree');
-Route::get('/salles/{slug}', [SalleController::class, 'show'])->name('salles.show');
+Route::get('/salles/{salle}', [SalleController::class, 'show'])
+    ->whereNumber('salle')
+    ->name('salles.show');
 
 Route::get('/oeuvres', [OeuvreController::class, 'index'])->name('oeuvres.index');
 Route::get('/oeuvres/{oeuvre}', [OeuvreController::class, 'show'])

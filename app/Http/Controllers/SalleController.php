@@ -13,18 +13,17 @@ class SalleController extends Controller
      */
     public function entree(): View
     {
-        $salle = Salle::where('entree', true)
-            ->with(['oeuvres', 'suivantes'])
-            ->firstOrFail();
-
-        return $this->show($salle);
+        return $this->show(Salle::entree()->firstOrFail());
     }
 
     /**
-     * Vue commune à toutes les salles (show() l'utilisera plus tard).
+     * Une salle quelconque : GET /salles/{salle}
+     * Laravel retrouve la salle grâce à son id (404 si elle n'existe pas).
      */
-    private function show(Salle $salle): View
+    public function show(Salle $salle): View
     {
+        $salle->load(['oeuvres', 'suivantes']);
+
         return view('salles.show', [
             'title' => $salle->nom,
             'salle' => $salle,
