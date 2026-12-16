@@ -1,13 +1,16 @@
 <?php
 
+use App\Http\Controllers\AccueilController;
+use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\SalleController;
+use App\Http\Controllers\VisiteController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\OeuvreController;
+use App\Http\Controllers\CommentaireController;
+use App\Http\Controllers\TagController;
 
-
-Route::get('/', function () {
-    return view('welcome');
-})->name("accueil");
+Route::get('/', [AccueilController::class, 'index'])->name("accueil");
 
 Route::get('/contact', function () {
     return view('contact');
@@ -21,7 +24,69 @@ Route::get('/home', function () {
     return view('home');
 })->name("home");
 
+Route::get('/visite', [VisiteController::class, 'demarrer'])->name('visite.demarrer');
+
 Route::middleware('auth')->group(function () {
+    Route::get('/profil', [ProfilController::class, 'show'])->name('profil.show');
+    Route::get('/profil/modifier', [ProfilController::class, 'edit'])->name('profil.edit');
     Route::get('/oeuvres/create', [OeuvreController::class, 'create'])->name('oeuvres.create');
     Route::post('/oeuvres', [OeuvreController::class, 'store'])->name('oeuvres.store');
+    Route::delete('/oeuvres/{oeuvre}', [OeuvreController::class, 'destroy'])
+        ->whereNumber('oeuvre')
+        ->name('oeuvres.destroy');
+    Route::get('/oeuvres/{oeuvre}/edit', [OeuvreController::class, 'edit'])
+        ->whereNumber('oeuvre')
+        ->name('oeuvres.edit');
+    Route::put('/oeuvres/{oeuvre}', [OeuvreController::class, 'update'])
+        ->whereNumber('oeuvre')
+        ->name('oeuvres.update');
+    Route::post('/oeuvres/{oeuvre}/avis', [OeuvreController::class, 'donnerAvis'])
+        ->whereNumber('oeuvre')
+        ->name('oeuvres.avis');
+    Route::get('/salles/create', [SalleController::class, 'create'])->name('salles.create');
+    Route::post('/salles', [SalleController::class, 'store'])->name('salles.store');
+    Route::get('/salles/{salle}/edit', [SalleController::class, 'edit'])
+        ->whereNumber('salle')
+        ->name('salles.edit');
+    Route::put('/salles/{salle}', [SalleController::class, 'update'])
+        ->whereNumber('salle')
+        ->name('salles.update');
+    Route::delete('/salles/{salle}', [SalleController::class, 'destroy'])
+        ->whereNumber('salle')
+        ->name('salles.destroy');
+    // ----- Commentaires -----
+    Route::post('/oeuvres/{oeuvre}/commentaires', [CommentaireController::class, 'store'])
+        ->whereNumber('oeuvre')
+        ->name('commentaires.store');
+    Route::get('/commentaires/{commentaire}/edit', [CommentaireController::class, 'edit'])
+        ->whereNumber('commentaire')
+        ->name('commentaires.edit');
+    Route::put('/commentaires/{commentaire}', [CommentaireController::class, 'update'])
+        ->whereNumber('commentaire')
+        ->name('commentaires.update');
+    Route::delete('/commentaires/{commentaire}', [CommentaireController::class, 'destroy'])
+        ->whereNumber('commentaire')
+        ->name('commentaires.destroy');
+    // ----- Administration des tags (admin uniquement, vérifié par TagPolicy) -----
+    Route::get('/admin/tags', [TagController::class, 'index'])->name('tags.index');
+    Route::post('/admin/tags', [TagController::class, 'store'])->name('tags.store');
+    Route::get('/admin/tags/{tag}/edit', [TagController::class, 'edit'])
+        ->whereNumber('tag')
+        ->name('tags.edit');
+    Route::put('/admin/tags/{tag}', [TagController::class, 'update'])
+        ->whereNumber('tag')
+        ->name('tags.update');
+    Route::delete('/admin/tags/{tag}', [TagController::class, 'destroy'])
+        ->whereNumber('tag')
+        ->name('tags.destroy');
 });
+
+Route::get('/salles', [SalleController::class, 'entree'])->name('salles.entree');
+Route::get('/salles/{salle}', [SalleController::class, 'show'])
+    ->whereNumber('salle')
+    ->name('salles.show');
+
+Route::get('/oeuvres', [OeuvreController::class, 'index'])->name('oeuvres.index');
+Route::get('/oeuvres/{oeuvre}', [OeuvreController::class, 'show'])
+    ->whereNumber('oeuvre')
+    ->name('oeuvres.show');
