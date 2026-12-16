@@ -27,6 +27,7 @@ Route::get('/visite', [VisiteController::class, 'demarrer'])->name('visite.demar
 
 Route::get('/salles/{salle}', [SalleController::class, 'show'])->name('salles.show');
 
+
 Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfilController::class, 'show'])->name('profil.show');
     Route::get('/profil/modifier', [ProfilController::class, 'edit'])->name('profil.edit');
@@ -41,6 +42,9 @@ Route::middleware('auth')->group(function () {
     Route::put('/oeuvres/{oeuvre}', [OeuvreController::class, 'update'])
         ->whereNumber('oeuvre')
         ->name('oeuvres.update');
+    Route::post('/oeuvres/{oeuvre}/avis', [OeuvreController::class, 'donnerAvis'])
+        ->whereNumber('oeuvre')
+        ->name('oeuvres.avis');
 });
 
 Route::get('/oeuvres', [OeuvreController::class, 'index'])->name('oeuvres.index');
