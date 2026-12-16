@@ -177,3 +177,4 @@ de groupe.
 > modification ultérieure du `.env` doit être suivie d'un nouveau `php artisan config:cache` (ou
 > `php artisan config:clear`), sinon les anciennes valeurs restent utilisées silencieusement.
 
+
