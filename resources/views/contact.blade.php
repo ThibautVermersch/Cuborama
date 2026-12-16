@@ -12,27 +12,48 @@
             ['prenom' => 'Florian', 'nom' => 'Valembois'],
             ['prenom' => 'Noémie', 'nom' => 'Riviere'],
         ];
+        // Les 3 textures de cube de l'accueil, utilisées à tour de rôle
+        $cubes = ['herbe', 'bois', 'pierre'];
     @endphp
-    {{-- Police pixel (Google Fonts). Une balise <link rel="stylesheet"> est autorisée dans le body. --}}
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
 
-    <section class="contact">
-        <h1 class="contact__titre">Contact</h1>
+    {{-- mc-accueil : même police + fond terre sous le footer que la page d'accueil --}}
+    <div class="mc-accueil">
+        {{-- Ciel : titre et nom du groupe --}}
+        <section class="mc-ciel">
+            <span class="mc-nuage mc-nuage--1" aria-hidden="true"></span>
+            <span class="mc-nuage mc-nuage--2" aria-hidden="true"></span>
+            <span class="mc-nuage mc-nuage--3" aria-hidden="true"></span>
 
-        {{-- Le nom du groupe sur un panneau en bois --}}
-        <h2 class="contact__groupe">{{ $nomGroupe }}</h2>
+            <div class="mc-hero">
+                <img src="{{ Vite::asset('resources/images/CuboramaPixel.svg') }}" alt="" class="mc-hero__logo">
 
-        <ul class="contact__membres">
-            @foreach ($membres as $membre)
-                <li class="contact__membre">
-                    {{-- Initiale du prénom dans un petit bloc de pierre --}}
-                    <span class="contact__avatar" aria-hidden="true">
-                        {{ mb_substr($membre['prenom'], 0, 1) }}
-                    </span>
-                    <span class="contact__prenom">{{ $membre['prenom'] }}</span>
-                    <span class="contact__nom">{{ $membre['nom'] }}</span>
-                </li>
-            @endforeach
-        </ul>
-    </section>
+                <h1 class="mc-titre">
+                    <span class="mc-titre--terre">CON</span><span class="mc-titre--herbe">TA</span><span class="mc-titre--terre">CT</span>
+                </h1>
+
+                <p class="mc-accroche">L'équipe qui a construit la galerie, bloc par bloc.</p>
+
+                {{-- Nom du groupe sur un panneau en bois --}}
+                <p class="mc-panneau">{{ $nomGroupe }}</p>
+            </div>
+        </section>
+
+        {{-- Sol : bande d'herbe puis la terre qui accueille les membres --}}
+        <div class="mc-herbe" aria-hidden="true"></div>
+
+        <section class="mc-terre">
+            <h2 class="mc-sous-titre">Les membres</h2>
+
+            <ul class="mc-membres">
+                @foreach ($membres as $membre)
+                    <li class="mc-bloc mc-bloc--centre">
+                        {{-- $loop->index vaut 0, 1, 2, 3... ; % 3 donne 0, 1, 2, 0, 1, 2 --}}
+                        <span class="mc-cube mc-cube--{{ $cubes[$loop->index % 3] }}" aria-hidden="true"></span>
+                        <h3>{{ $membre['prenom'] }}</h3>
+                        <p class="mc-membre__nom">{{ $membre['nom'] }}</p>
+                    </li>
+                @endforeach
+            </ul>
+        </section>
+    </div>
 @endsection

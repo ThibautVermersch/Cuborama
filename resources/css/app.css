@@ -1099,3 +1099,59 @@ body:has(.mc-accueil) .site-footer {
         font-size: 1.4rem;
     }
 }
+
+/* ===================== Page contact (même ambiance que l'accueil) ===================== */
+
+/* Nom du groupe : panneau en bois, avec la texture de l'accueil */
+.mc-panneau {
+    margin: 0.5rem 0 0;
+    padding: 0.8rem 1.8rem;
+    background: var(--tex-bois) 0 0 / 40px 40px;
+    border: 4px solid #1e1e1e;
+    box-shadow:
+            inset 4px 4px 0 rgba(255, 255, 255, 0.2),
+            inset -4px -4px 0 rgba(0, 0, 0, 0.3),
+            0 6px 0 rgba(0, 0, 0, 0.25);
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 600;
+    text-shadow: 2px 2px 0 #3a2814;
+    image-rendering: pixelated;
+}
+
+/* Grille des membres : 3 cartes par ligne */
+.mc-membres {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+/* Variante centrée de .mc-bloc (définie pour l'accueil) */
+.mc-bloc--centre {
+    align-items: center;
+    text-align: center;
+}
+
+.mc-membre__nom {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Tablette : 2 colonnes */
+@media (max-width: 800px) {
+    .mc-membres {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile : 1 colonne */
+@media (max-width: 500px) {
+    .mc-membres {
+        grid-template-columns: 1fr;
+    }
+}
