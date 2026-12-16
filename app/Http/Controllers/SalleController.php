@@ -17,13 +17,13 @@ class SalleController extends Controller
             ->with(['oeuvres', 'suivantes'])
             ->firstOrFail();
 
-        return $this->afficher($salle);
+        return $this->show($salle);
     }
 
     /**
      * Vue commune à toutes les salles (show() l'utilisera plus tard).
      */
-    private function afficher(Salle $salle): View
+    private function show(Salle $salle): View
     {
         return view('salles.show', [
             'title' => $salle->nom,
