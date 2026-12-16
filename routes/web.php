@@ -2,6 +2,7 @@
 
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SalleController;
 
 
 Route::get('/', function () {
@@ -20,4 +21,5 @@ Route::get('/home', function () {
     return view('home');
 })->name("home");
 
-
+Route::get('/salles', [SalleController::class, 'entree'])->name('salles.entree');
+Route::get('/salles/{slug}', [SalleController::class, 'show'])->name('salles.show');
