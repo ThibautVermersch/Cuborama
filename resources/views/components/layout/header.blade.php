@@ -9,6 +9,7 @@
 
     <nav class="site-header__nav">
         <a href="{{route('accueil')}}" @class(['is-active' => request()->routeIs('accueil')])>Accueil</a>
+        <a href="{{route('oeuvres.index')}}" @class(['is-active' => request()->routeIs('oeuvres.*')])>Œuvres</a>
         <a href="{{route('contact')}}" @class(['is-active' => request()->routeIs('contact')])>Contact</a>
 
         @auth
