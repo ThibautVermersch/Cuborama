@@ -1,13 +1,15 @@
 <?php
 
+use App\Http\Controllers\AccueilController;
+use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\SalleController;
+use App\Http\Controllers\VisiteController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\SalleController;
+use App\Http\Controllers\OeuvreController;
 
 
-Route::get('/', function () {
-    return view('welcome');
-})->name("accueil");
+Route::get('/', [AccueilController::class, 'index'])->name("accueil");
 
 Route::get('/contact', function () {
     return view('contact');
@@ -20,6 +22,17 @@ Route::get('/test-vite', function () {
 Route::get('/home', function () {
     return view('home');
 })->name("home");
+
+Route::get('/visite', [VisiteController::class, 'demarrer'])->name('visite.demarrer');
+
+Route::get('/salles/{salle}', [SalleController::class, 'show'])->name('salles.show');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profil', [ProfilController::class, 'show'])->name('profil.show');
+    Route::get('/profil/modifier', [ProfilController::class, 'edit'])->name('profil.edit');
+    Route::get('/oeuvres/create', [OeuvreController::class, 'create'])->name('oeuvres.create');
+    Route::post('/oeuvres', [OeuvreController::class, 'store'])->name('oeuvres.store');
+});
 
 Route::get('/salles', [SalleController::class, 'entree'])->name('salles.entree');
 Route::get('/salles/{slug}', [SalleController::class, 'show'])->name('salles.show');
