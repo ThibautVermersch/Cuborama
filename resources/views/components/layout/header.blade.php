@@ -3,8 +3,6 @@
     Usage : <x-layout.header/>
 --}}
 <header>
-    <p>Ma super application</p>
-
     <nav>
         <a href="{{route('accueil')}}">Accueil</a>
         <a href="{{route('test-vite')}}">Test Vite</a>
