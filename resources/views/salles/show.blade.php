@@ -23,15 +23,6 @@
             @endif
         </section>
 
-        @if ($salle->suivantes->isNotEmpty())
-            <section class="salle-section">
-                <h2>Continuer la visite</h2>
-                <ul class="salles-suivantes">
-                    @foreach ($salle->suivantes as $suivante)
-                        <li><a href="{{ route('salles.show', $suivante) }}" class="btn">{{ $suivante->nom }} &rarr;</a></li>
-                    @endforeach
-                </ul>
-            </section>
-        @endif
+        <x-salle.navigation :salles="$salle->suivantes" />
     </div>
 @endsection
