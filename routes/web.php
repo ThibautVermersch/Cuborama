@@ -27,4 +27,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/profil/modifier', [ProfilController::class, 'edit'])->name('profil.edit');
     Route::get('/oeuvres/create', [OeuvreController::class, 'create'])->name('oeuvres.create');
     Route::post('/oeuvres', [OeuvreController::class, 'store'])->name('oeuvres.store');
+    Route::delete('/oeuvres/{oeuvre}', [OeuvreController::class, 'destroy'])
+        ->whereNumber('oeuvre')
+        ->name('oeuvres.destroy');
 });
+
+Route::get('/oeuvres', [OeuvreController::class, 'index'])->name('oeuvres.index');
+Route::get('/oeuvres/{oeuvre}', [OeuvreController::class, 'show'])
+    ->whereNumber('oeuvre')
+    ->name('oeuvres.show');

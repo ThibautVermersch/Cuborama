@@ -5,9 +5,21 @@ namespace App\Http\Controllers;
 use App\Models\Oeuvre;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
 
 class OeuvreController extends Controller
 {
+    /**
+     * Liste de toutes les oeuvres (exposées ou non).
+     */
+    public function index()
+    {
+        // with('salle') : charge les salles en UNE requête au lieu d'une par oeuvre
+        $oeuvres = Oeuvre::with('salle')->orderBy('nom')->get();
+
+        return view('oeuvres.index', ['oeuvres' => $oeuvres]);
+    }
+
     /**
      * Affiche le formulaire de création.
      */
@@ -59,7 +71,64 @@ class OeuvreController extends Controller
         $oeuvre->save();
 
         return redirect()
-            ->route('oeuvres.create')
+            ->route('oeuvres.show', $oeuvre)
             ->with('success', "L'oeuvre « {$oeuvre->nom} » a bien été créée.");
+    }
+
+    /**
+     * Affiche le détail d'une oeuvre.
+     */
+    public function show(Oeuvre $oeuvre)
+    {
+        // load() : charge les relations dont la vue a besoin, en peu de requêtes
+        $oeuvre->load([
+            'salle',
+            'tags',
+            // Seulement les commentaires valides, du plus récent au plus ancien,
+            // avec leur auteur (user) chargé en même temps
+            'commentaires' => fn ($query) => $query->where('valide', true)->latest()->with('user'),
+        ]);
+
+        // loadCount() : compte sans charger tous les likes en mémoire
+        // "likes as nb_likes" : le résultat sera dans $oeuvre->nb_likes
+        $oeuvre->loadCount([
+            'likes as nb_likes' => fn ($query) => $query->where('likes.avis', true),
+            'likes as nb_dislikes' => fn ($query) => $query->where('likes.avis', false),
+        ]);
+
+        return view('oeuvres.show', ['oeuvre' => $oeuvre]);
+    }
+
+    /**
+     * Supprime une oeuvre.
+     */
+    public function destroy(Oeuvre $oeuvre)
+    {
+        // Appelle OeuvrePolicy::delete($user, $oeuvre) : 403 si refusé
+        Gate::authorize('delete', $oeuvre);
+
+        // On garde ces infos AVANT la suppression : après, l'oeuvre n'existe plus
+        $nom = $oeuvre->nom;
+        $fichiers = [$oeuvre->media_url, $oeuvre->thumbnail_url];
+
+        // Les likes, commentaires et liens avec les tags sont supprimés
+        // automatiquement par la base (clés étrangères en onDelete cascade).
+        $oeuvre->delete();
+
+        // On supprime les images du disque SEULEMENT si aucune autre oeuvre ne les utilise :
+        // les oeuvres du seeder partagent les mêmes images (thumbnail-1.jpg, etc.).
+        foreach ($fichiers as $fichier) {
+            $encoreUtilise = Oeuvre::where('media_url', $fichier)
+                ->orWhere('thumbnail_url', $fichier)
+                ->exists();
+
+            if (! $encoreUtilise) {
+                Storage::disk('public')->delete($fichier);
+            }
+        }
+
+        return redirect()
+            ->route('oeuvres.index')
+            ->with('success', "L'oeuvre « {$nom} » a bien été supprimée.");
     }
 }
