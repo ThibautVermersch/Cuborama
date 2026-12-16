@@ -9,6 +9,7 @@
 
     <nav class="site-header__nav">
         <a href="{{route('accueil')}}" @class(['is-active' => request()->routeIs('accueil')])>Accueil</a>
+        <a href="{{route('oeuvres.index')}}" @class(['is-active' => request()->routeIs('oeuvres.*')])>Œuvres</a>
         <a href="{{route('contact')}}" @class(['is-active' => request()->routeIs('contact')])>Contact</a>
 
         @auth
@@ -16,6 +17,7 @@
             <div class="menu-user">
                 <button type="button" @class(['menu-user__bouton', 'is-active' => request()->routeIs('profil.*')])
                         aria-haspopup="true">
+                    <img src="{{ Auth::user()->avatarUrl() }}" alt="" class="menu-user__avatar">
                     {{Auth::user()->name}}
                     <span class="menu-user__fleche" aria-hidden="true">▾</span>
                 </button>
