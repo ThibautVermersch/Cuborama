@@ -1302,3 +1302,40 @@ body:has(.mc-404) .site-footer {
 .commentaire__actions form {
     margin: 0;
 }
+
+/* ===== Administration des tags ===== */
+.admin-tags {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+}
+
+.admin-tags__ajout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+}
+
+.admin-tags__table {
+    width: 100%;
+    border-collapse: collapse;   /* une seule bordure entre deux cellules */
+}
+
+.admin-tags__table th,
+.admin-tags__table td {
+    padding: 0.6rem;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.admin-tags__actions {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.admin-tags__actions form {
+    margin: 0;
+}
