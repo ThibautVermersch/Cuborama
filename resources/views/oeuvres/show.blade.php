@@ -61,6 +61,9 @@
         <p>
             <a href="{{ route('oeuvres.index') }}">← Toutes les œuvres</a>
         </p>
+            @can('update', $oeuvre)
+                <p><a href="{{ route('oeuvres.edit', $oeuvre) }}">Modifier l'œuvre</a></p>
+            @endcan
 
         @include('oeuvres.bouton-supprimer', ['oeuvre' => $oeuvre])
     </article>
