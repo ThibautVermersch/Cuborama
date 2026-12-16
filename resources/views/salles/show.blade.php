@@ -14,5 +14,8 @@
         </section>
 
         <x-salle.navigation :salles="$salle->suivantes" />
+        @can('update', $salle)
+            <a href="{{ route('salles.edit', $salle) }}">Modifier cette salle</a>
+        @endcan
     </div>
 @endsection
