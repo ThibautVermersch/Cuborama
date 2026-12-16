@@ -1,20 +1,33 @@
 {{--
-    En-tête du site : titre et barre de navigation.
+    En-tête du site : logo à gauche et barre de navigation (style "liquid glass").
     Usage : <x-layout.header/>
 --}}
-<header>
-    <nav>
-        <a href="{{route('accueil')}}">Accueil</a>
-        <a href="{{route('test-vite')}}">Test Vite</a>
-        <a href="#">Contact</a>
+<header class="site-header">
+    <a href="{{route('accueil')}}" class="site-header__logo" aria-label="Accueil {{ config('app.name') }}">
+        <img src="{{ Vite::asset('resources/images/CuboramaPixel.svg') }}" alt="Logo Cuborama">
+    </a>
+
+    <nav class="site-header__nav">
+        <a href="{{route('accueil')}}" @class(['is-active' => request()->routeIs('accueil')])>Accueil</a>
+        <a href="{{route('contact')}}" @class(['is-active' => request()->routeIs('contact')])>Contact</a>
 
         @auth
-            <a href="{{route('profil.show')}}">{{Auth::user()->name}}</a>
-            <a href="{{route("logout")}}"
-               onclick="document.getElementById('logout').submit(); return false;">Logout</a>
-            <form id="logout" action="{{route("logout")}}" method="post">
-                @csrf
-            </form>
+            {{-- Menu déroulant de l'utilisateur : s'ouvre au survol ou au clic (focus) --}}
+            <div class="menu-user">
+                <button type="button" @class(['menu-user__bouton', 'is-active' => request()->routeIs('profil.*')])
+                        aria-haspopup="true">
+                    {{Auth::user()->name}}
+                    <span class="menu-user__fleche" aria-hidden="true">▾</span>
+                </button>
+
+                <div class="menu-user__liste">
+                    <a href="{{route('profil.show')}}">Mon profil</a>
+                    <form action="{{route("logout")}}" method="post">
+                        @csrf
+                        <button type="submit" class="menu-user__logout">Logout</button>
+                    </form>
+                </div>
+            </div>
         @else
             <a href="{{route("login")}}">Login</a>
             <a href="{{route("register")}}">Register</a>

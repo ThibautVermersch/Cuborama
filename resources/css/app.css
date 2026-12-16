@@ -1,3 +1,320 @@
+/* ===================== Header (liquid glass) ===================== */
+
+.site-header,
+.site-footer {
+    font-family: 'Instrument Sans', system-ui, sans-serif;
+}
+
+.site-header {
+    position: sticky;
+    top: 0.75rem;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 1100px;
+    margin: 0.75rem auto;
+    padding: 0.5rem 0.75rem 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.18));
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+}
+
+.site-header__logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.site-header__logo img {
+    display: block;
+    width: 52px;
+    height: 52px;
+    transition: transform 0.25s ease;
+}
+
+.site-header__logo:hover img {
+    transform: rotate(-6deg) scale(1.05);
+}
+
+.site-header__nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.site-header__nav a {
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    color: #1d1d1f;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.site-header__nav a:hover,
+.site-header__nav a.is-active {
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.site-header__nav a.site-header__cta {
+    background: rgba(29, 29, 31, 0.88);
+    color: #fff;
+}
+
+.site-header__nav a.site-header__cta:hover {
+    background: #1d1d1f;
+}
+
+/* ----- Menu déroulant de l'utilisateur ----- */
+.menu-user {
+    position: relative;
+}
+
+.menu-user__bouton {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: #1d1d1f;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-user__fleche {
+    font-size: 0.8em;
+    transition: transform 0.2s ease;
+}
+
+.menu-user__bouton:hover,
+.menu-user__bouton.is-active,
+.menu-user:focus-within .menu-user__bouton {
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.menu-user__liste {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 11rem;
+    padding: 0.4rem;
+    border-radius: 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.6));
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    /* caché par défaut, apparaît en glissant */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+/* pont invisible pour ne pas perdre le survol entre le bouton et la liste */
+.menu-user__liste::before {
+    content: "";
+    position: absolute;
+    top: -0.6rem;
+    left: 0;
+    right: 0;
+    height: 0.6rem;
+}
+
+.menu-user:hover .menu-user__liste,
+.menu-user:focus-within .menu-user__liste {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.menu-user:hover .menu-user__fleche,
+.menu-user:focus-within .menu-user__fleche {
+    transform: rotate(180deg);
+}
+
+.menu-user__liste form {
+    margin: 0;
+}
+
+.site-header__nav .menu-user__liste a,
+.menu-user__logout {
+    display: block;
+    width: 100%;
+    padding: 0.55rem 0.9rem;
+    border: none;
+    border-radius: 0.75rem;
+    background: transparent;
+    color: #1d1d1f;
+    font: inherit;
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.site-header__nav .menu-user__liste a:hover {
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: none;
+}
+
+.menu-user__logout {
+    color: #b3261e;
+}
+
+.menu-user__logout:hover {
+    background: rgba(179, 38, 30, 0.1);
+}
+
+@media (max-width: 640px) {
+    .site-header {
+        border-radius: 1.5rem;
+        flex-direction: column;
+        margin: 0.5rem;
+    }
+
+    .site-header__nav {
+        justify-content: center;
+    }
+}
+
+/* ===================== Footer (liquid glass) ===================== */
+
+/* Le footer reste en bas même quand la page est courte */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+body > main {
+    flex: 1;
+}
+
+.site-footer {
+    max-width: 1100px;
+    width: calc(100% - 1.5rem);
+    margin: 3rem auto 0.75rem;
+    padding: 1.5rem 1.75rem 1rem;
+    border-radius: 1.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.15));
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+    color: #1d1d1f;
+    box-sizing: border-box;
+}
+
+.site-footer__haut {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.site-footer__marque {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.site-footer__marque img {
+    width: 48px;
+    height: 48px;
+}
+
+.site-footer__marque span {
+    display: flex;
+    flex-direction: column;
+}
+
+.site-footer__marque small {
+    color: #555;
+    font-size: 0.85rem;
+}
+
+.site-footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.site-footer__nav a {
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    color: #1d1d1f;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.site-footer__nav a:hover {
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.site-footer__bas {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    color: #666;
+    font-size: 0.85rem;
+}
+
+.site-footer__bas p {
+    margin: 0;
+}
+
+@media (max-width: 640px) {
+    .site-footer__haut,
+    .site-footer__bas {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .site-footer__nav {
+        justify-content: center;
+    }
+}
+
 .container {
     display: flex;
     flex-direction: column;
@@ -221,75 +538,6 @@
 }
 
 
-/* ===================== Page d'accueil ===================== */
-
-.accueil {
-    max-width: 1024px;
-    margin: 0 auto;
-    padding: 1.5rem 1rem;
-}
-
-.accueil-hero {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    padding: 3rem 0;
-    text-align: center;
-}
-
-.accueil-hero h1 {
-    margin: 0;
-    font-size: clamp(2rem, 6vw, 3.5rem);
-}
-
-.accueil-logo {
-    width: 128px;
-    height: 128px;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-.accueil-accroche {
-    max-width: 36rem;
-    margin: 0;
-    font-size: 1.125rem;
-    color: #444;
-}
-
-.accueil-hero .btn {
-    align-self: center;
-}
-
-.accueil-chiffres {
-    margin: 0;
-    color: #666;
-    font-size: 0.875rem;
-}
-
-.accueil-etapes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.5rem;
-    margin-top: 1rem;
-}
-
-.accueil-etapes article {
-    padding: 1.25rem;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-}
-
-.accueil-etapes h2 {
-    margin: 0 0 0.5rem;
-    font-size: 1.125rem;
-}
-
-.accueil-etapes p {
-    margin: 0;
-    color: #444;
-}
-
 .btn-lg {
     padding: 0.75rem 1.5rem;
     font-size: 1.125rem;
@@ -402,4 +650,508 @@
 .commentaire__meta {
     font-size: 0.9rem;
     color: #666;
+}
+/* ===================== Page d'accueil (ambiance blocs : herbe, terre, ciel) ===================== */
+
+:root {
+    --mc-terre: #855D48;
+    --mc-terre-sombre: #6B4A39;
+    --mc-herbe: #59AA43;
+    --mc-herbe-sombre: #3E7E2E;
+    --mc-herbe-claire: #7CCB62;
+    --mc-ciel-haut: #6FA8F5;
+    --mc-ciel-bas: #C4E1FF;
+    --mc-pixel: 'Pixelify Sans', 'Courier New', monospace;
+
+    /* Textures pixel (8x8), agrandies avec image-rendering: pixelated */
+    --tex-terre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23855D48'/%3E%3Cg fill='%236B4A39'%3E%3Crect x='1' y='1' width='1' height='1'/%3E%3Crect x='5' y='2' width='1' height='1'/%3E%3Crect x='2' y='5' width='1' height='1'/%3E%3Crect x='6' y='6' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3C/g%3E%3Cg fill='%239C735C'%3E%3Crect x='4' y='0' width='1' height='1'/%3E%3Crect x='0' y='4' width='1' height='1'/%3E%3Crect x='6' y='4' width='1' height='1'/%3E%3Crect x='3' y='7' width='1' height='1'/%3E%3C/g%3E%3C/svg%3E");
+    --tex-herbe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 4' shape-rendering='crispEdges'%3E%3Cg fill='%2359AA43'%3E%3Crect width='8' height='2'/%3E%3Crect x='0' y='2' width='2' height='1'/%3E%3Crect x='3' y='2' width='3' height='1'/%3E%3Crect x='7' y='2' width='1' height='1'/%3E%3Crect x='4' y='3' width='1' height='1'/%3E%3Crect x='0' y='3' width='1' height='1'/%3E%3C/g%3E%3Cg fill='%237CCB62'%3E%3Crect x='1' y='0' width='1' height='1'/%3E%3Crect x='5' y='1' width='1' height='1'/%3E%3C/g%3E%3Cg fill='%233E7E2E'%3E%3Crect x='3' y='1' width='1' height='1'/%3E%3Crect x='7' y='0' width='1' height='1'/%3E%3C/g%3E%3C/svg%3E");
+    --tex-pierre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%238E8E8E'/%3E%3Cg fill='%23737373'%3E%3Crect x='1' y='2' width='2' height='1'/%3E%3Crect x='5' y='5' width='2' height='1'/%3E%3Crect x='4' y='1' width='1' height='1'/%3E%3Crect x='1' y='6' width='1' height='1'/%3E%3C/g%3E%3Cg fill='%23A6A6A6'%3E%3Crect x='6' y='1' width='1' height='1'/%3E%3Crect x='2' y='4' width='1' height='1'/%3E%3Crect x='4' y='7' width='1' height='1'/%3E%3C/g%3E%3C/svg%3E");
+    --tex-bois: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23B08552'/%3E%3Cg fill='%237E5E36'%3E%3Crect y='3' width='8' height='1'/%3E%3Crect y='7' width='8' height='1'/%3E%3Crect x='2' y='0' width='1' height='3'/%3E%3Crect x='6' y='4' width='1' height='3'/%3E%3C/g%3E%3Cg fill='%23C49A64'%3E%3Crect x='4' y='1' width='1' height='1'/%3E%3Crect x='0' y='5' width='1' height='1'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.mc-accueil {
+    font-family: var(--mc-pixel);
+}
+
+/* ----- Ciel ----- */
+.mc-ciel {
+    position: relative;
+    overflow: hidden;
+    /* passe sous le header en verre pour profiter du flou */
+    margin-top: -6rem;
+    padding: 8rem 1rem 4rem;
+    background: linear-gradient(180deg, var(--mc-ciel-haut), var(--mc-ciel-bas));
+}
+
+.mc-nuage {
+    position: absolute;
+    height: 24px;
+    background: #fff;
+    opacity: 0.9;
+    box-shadow: 24px -24px 0 #fff, 48px 0 0 #fff;
+    animation: mc-derive 60s linear infinite;
+}
+
+.mc-nuage--1 { top: 9rem;  left: -10%; width: 96px;  animation-duration: 70s; }
+.mc-nuage--2 { top: 15rem; left: -30%; width: 144px; animation-duration: 95s; animation-delay: -40s; }
+.mc-nuage--3 { top: 6rem;  left: -20%; width: 72px;  animation-duration: 55s; animation-delay: -20s; }
+
+@keyframes mc-derive {
+    from { transform: translateX(0); }
+    to   { transform: translateX(140vw); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mc-nuage { animation: none; left: 10%; }
+    .mc-nuage--2 { left: 70%; }
+    .mc-nuage--3 { left: 45%; }
+}
+
+.mc-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    max-width: 44rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.mc-hero__logo {
+    width: 180px;
+    height: 180px;
+    filter: drop-shadow(0 10px 0 rgba(0, 0, 0, 0.12));
+    animation: mc-flotte 4s ease-in-out infinite;
+}
+
+@keyframes mc-flotte {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+}
+
+.mc-titre {
+    margin: 0;
+    font-size: clamp(2.75rem, 9vw, 5rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.mc-titre--terre { color: var(--mc-terre); }
+.mc-titre--herbe { color: var(--mc-herbe); }
+
+.mc-accroche {
+    margin: 0;
+    max-width: 34rem;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: #1f2a3a;
+}
+
+/* Bouton "bloc d'herbe" avec bord biseauté en pixels */
+.mc-bouton {
+    display: inline-block;
+    margin: 0.5rem 0 0;
+    padding: 0.9rem 2rem;
+    border: 4px solid #1e1e1e;
+    background: var(--mc-herbe);
+    color: #fff;
+    font-family: var(--mc-pixel);
+    font-size: 1.35rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-shadow: 2px 2px 0 var(--mc-herbe-sombre);
+    box-shadow:
+        inset 4px 4px 0 var(--mc-herbe-claire),
+        inset -4px -4px 0 var(--mc-herbe-sombre),
+        0 6px 0 rgba(0, 0, 0, 0.25);
+    image-rendering: pixelated;
+    transition: transform 0.1s, box-shadow 0.1s, filter 0.15s;
+}
+
+.mc-bouton:hover {
+    filter: brightness(1.08);
+}
+
+.mc-bouton:active {
+    transform: translateY(4px);
+    box-shadow:
+        inset 4px 4px 0 var(--mc-herbe-claire),
+        inset -4px -4px 0 var(--mc-herbe-sombre),
+        0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.mc-bouton--inactif {
+    background: #8E8E8E;
+    text-shadow: 2px 2px 0 #555;
+    box-shadow: inset 4px 4px 0 #ABABAB, inset -4px -4px 0 #6A6A6A;
+}
+
+/* Chiffres façon cases d'inventaire */
+.mc-inventaire {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0.5rem 0 0;
+    padding: 6px;
+    list-style: none;
+    background: #C6C6C6;
+    border: 3px solid #1e1e1e;
+    box-shadow: inset 3px 3px 0 #fff, inset -3px -3px 0 #555;
+}
+
+.mc-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 5.5rem;
+    padding: 0.5rem 0.75rem;
+    background: #8B8B8B;
+    box-shadow: inset 3px 3px 0 #373737, inset -3px -3px 0 #fff;
+    color: #fff;
+}
+
+.mc-slot strong {
+    font-size: 1.6rem;
+    line-height: 1;
+    text-shadow: 2px 2px 0 #3f3f3f;
+}
+
+.mc-slot span {
+    font-size: 0.9rem;
+    text-shadow: 1px 1px 0 #3f3f3f;
+}
+
+/* ----- Sol : herbe puis terre ----- */
+.mc-herbe {
+    height: 32px;
+    background: var(--tex-herbe) 0 0 / 64px 32px repeat-x, var(--tex-terre) 0 0 / 64px 64px;
+    image-rendering: pixelated;
+}
+
+.mc-terre {
+    padding: 2.5rem 1rem 4rem;
+    background: var(--tex-terre) 0 -32px / 64px 64px;
+    image-rendering: pixelated;
+}
+
+.mc-sous-titre {
+    margin: 0 0 2rem;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: center;
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);
+}
+
+.mc-etapes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    max-width: 1024px;
+    margin: 0 auto;
+}
+
+.mc-bloc {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    background: rgba(30, 20, 14, 0.72);
+    border: 4px solid #1e1e1e;
+    box-shadow: inset 4px 4px 0 rgba(255, 255, 255, 0.12), inset -4px -4px 0 rgba(0, 0, 0, 0.35);
+    color: #f3ece6;
+    transition: transform 0.15s;
+}
+
+.mc-bloc:hover {
+    transform: translateY(-4px);
+}
+
+.mc-bloc h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.mc-bloc p {
+    margin: 0;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+/* Petit bloc pixel en icône */
+.mc-cube {
+    display: block;
+    width: 56px;
+    height: 56px;
+    border: 3px solid #1e1e1e;
+    image-rendering: pixelated;
+    box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.mc-cube--herbe  { background: var(--tex-herbe) 0 0 / 56px 28px no-repeat, var(--tex-terre) 0 0 / 56px 56px; }
+.mc-cube--pierre { background: var(--tex-pierre) 0 0 / 56px 56px; }
+.mc-cube--bois   { background: var(--tex-bois) 0 0 / 56px 56px; }
+
+/* Sur l'accueil, la terre continue sous le footer en verre */
+body:has(.mc-accueil) {
+    background: var(--tex-terre) 0 0 / 64px 64px;
+}
+
+body:has(.mc-accueil) .site-footer {
+    margin-top: 0;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.6));
+}
+
+/* ----- Exemples d'œuvres (cadres en bois) ----- */
+.mc-sous-titre--exemples {
+    margin-top: 3.5rem;
+}
+
+.mc-exemples {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    max-width: 1024px;
+    margin: 0 auto;
+}
+
+.mc-cadre {
+    margin: 0;
+    padding: 10px;
+    background: var(--tex-bois) 0 0 / 40px 40px;
+    border: 4px solid #1e1e1e;
+    box-shadow: inset 4px 4px 0 rgba(255, 255, 255, 0.2), inset -4px -4px 0 rgba(0, 0, 0, 0.3), 0 8px 0 rgba(0, 0, 0, 0.3);
+    transition: transform 0.15s;
+}
+
+.mc-cadre:hover {
+    transform: translateY(-4px) rotate(-1deg);
+}
+
+.mc-cadre img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 3px solid #1e1e1e;
+}
+
+.mc-cadre figcaption {
+    margin-top: 0.6rem;
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    text-shadow: 2px 2px 0 #3a2814;
+}
+
+
+/* ===== Likes / dislikes ===== */
+.avis {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.avis__bouton {
+    padding: 0.4rem 0.9rem;
+    border: 2px solid #ccc;
+    border-radius: 2rem;
+    background: white;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.avis__bouton:hover {
+    border-color: #888;
+}
+
+.avis__bouton--actif {
+    border-color: #2a7ae2;
+    background: #e3efff;
+}
+
+.avis__aide {
+    font-size: 0.85rem;
+    color: #666;
+}
+/* ===== Page contact : style jeu pixelisé en blocs ===== */
+.contact {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 2rem;
+    text-align: center;
+    font-family: 'Press Start 2P', monospace;    /* monospace si la police ne charge pas */
+    background: linear-gradient(#78b7f0, #b6dcfb);  /* ciel */
+    box-shadow: 0 0 0 6px #1e1e1e;                  /* contour épais, sans flou */
+}
+
+/* Titre : texte blanc avec une ombre "pixel" décalée et nette */
+.contact__titre {
+    color: #ffffff;
+    font-size: 2rem;
+    text-shadow: 4px 4px 0 #3a3a3a;
+}
+
+/* Nom du groupe : panneau en planches de bois */
+.contact__groupe {
+    display: inline-block;
+    margin: 1rem 0 2rem;
+    padding: 1rem 1.5rem;
+    color: #2b1d0e;
+    font-size: 1rem;
+    background-color: #b8945f;
+    /* lignes horizontales = planches */
+    background-image: repeating-linear-gradient(
+            #b8945f 0 14px,
+            #9c7a48 14px 16px
+    );
+    box-shadow:
+            0 0 0 4px #5c4024,        /* bordure foncée */
+            6px 6px 0 4px #00000055;  /* ombre portée nette */
+}
+
+/* Grille : 3 cartes par ligne */
+.contact__membres {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+/* Carte = bloc de terre avec de l'herbe sur le dessus */
+.contact__membre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.2rem 0.5rem;
+    border-top: 16px solid #5d9c2f;          /* la couche d'herbe */
+    background-color: #8b5a2b;               /* la terre */
+    /* damier de petits carrés plus sombres = effet pixel */
+    background-image:
+            linear-gradient(45deg, #0000001f 25%, transparent 25%, transparent 75%, #0000001f 75%),
+            linear-gradient(45deg, #0000001f 25%, transparent 25%, transparent 75%, #0000001f 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+    box-shadow:
+            0 0 0 4px #1e1e1e,        /* contour noir */
+            8px 8px 0 4px #00000066;  /* ombre pixel */
+    transition: transform 0.15s;
+}
+
+/* Au survol, le bloc "saute" un peu */
+.contact__membre:hover {
+    transform: translateY(-6px);
+}
+
+/* Petit bloc de pierre avec l'initiale */
+.contact__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    color: #ffffff;
+    font-size: 1.5rem;
+    background-color: #7d7d7d;
+    background-image: linear-gradient(45deg, #ffffff1a 25%, transparent 25%, transparent 75%, #ffffff1a 75%);
+    background-size: 14px 14px;
+    box-shadow: 0 0 0 4px #3a3a3a;
+    text-shadow: 3px 3px 0 #3a3a3a;
+}
+
+.contact__prenom,
+.contact__nom {
+    display: block;
+    color: #ffffff;
+    font-size: 0.7rem;               /* la police pixel est très large */
+    line-height: 1.6;
+    text-shadow: 2px 2px 0 #2b1d0e;
+    word-break: break-word;          /* évite qu'un long nom dépasse de la carte */
+}
+
+.contact__nom {
+    text-transform: uppercase;
+}
+
+/* Tablette : 2 colonnes */
+@media (max-width: 800px) {
+    .contact__membres {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile : 1 colonne */
+@media (max-width: 500px) {
+    .contact__membres {
+        grid-template-columns: 1fr;
+    }
+
+    .contact__titre {
+        font-size: 1.4rem;
+    }
+}
+
+/* ===================== Page contact (même ambiance que l'accueil) ===================== */
+
+/* Nom du groupe : panneau en bois, avec la texture de l'accueil */
+.mc-panneau {
+    margin: 0.5rem 0 0;
+    padding: 0.8rem 1.8rem;
+    background: var(--tex-bois) 0 0 / 40px 40px;
+    border: 4px solid #1e1e1e;
+    box-shadow:
+            inset 4px 4px 0 rgba(255, 255, 255, 0.2),
+            inset -4px -4px 0 rgba(0, 0, 0, 0.3),
+            0 6px 0 rgba(0, 0, 0, 0.25);
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 600;
+    text-shadow: 2px 2px 0 #3a2814;
+    image-rendering: pixelated;
+}
+
+/* Grille des membres : 3 cartes par ligne */
+.mc-membres {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1024px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+/* Variante centrée de .mc-bloc (définie pour l'accueil) */
+.mc-bloc--centre {
+    align-items: center;
+    text-align: center;
+}
+
+.mc-membre__nom {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Tablette : 2 colonnes */
+@media (max-width: 800px) {
+    .mc-membres {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile : 1 colonne */
+@media (max-width: 500px) {
+    .mc-membres {
+        grid-template-columns: 1fr;
+    }
 }
