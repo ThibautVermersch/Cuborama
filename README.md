@@ -1,6 +1,6 @@
 ## Galerie virtuelle
 
-Groupe test but26_groupeTT
+Groupe LaiKip but26_groupe16
 
 ## Version initiale
 
