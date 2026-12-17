@@ -13,12 +13,30 @@
             @include('oeuvres.plan', ['salle' => $salle])
         </section>
 
-        <x-salle.navigation :salles="$salle->suivantes" />
+        <x-salle.navigation :suivantes="$salle->suivantes" :precedentes="$salle->precedentes" />
         @can('create', App\Models\Salle::class)
             <a href="{{ route('salles.create') }}">Créer une salle</a>
         @endcan
         @can('update', $salle)
             <a href="{{ route('salles.edit', $salle) }}">Modifier cette salle</a>
+        @endcan
+        @if (session('erreur'))
+            <p class="erreur">{{ session('erreur') }}</p>
+        @endif
+        @can('update', $salle)
+            @if ($salle->entree)
+                <p><strong>Cette salle est la salle d'entrée.</strong></p>
+            @else
+                <form
+                        action="{{ route('salles.definir-entree', $salle) }}"
+                        method="POST"
+                        onsubmit="return confirm('Définir cette salle comme salle d\'entrée ? L\'entrée actuelle sera désactivée.');"
+                >
+                    @csrf
+                    @method('PATCH')
+                    <button type="submit">Définir comme salle d'entrée</button>
+                </form>
+            @endif
         @endcan
         @if (session('error'))
             <p class="erreur">{{ session('error') }}</p>

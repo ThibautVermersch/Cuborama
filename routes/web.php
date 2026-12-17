@@ -16,19 +16,15 @@ Route::get('/contact', function () {
     return view('contact');
 })->name("contact");
 
-Route::get('/test-vite', function () {
-    return view('test-vite');
-})->name("test-vite");
-
-Route::get('/home', function () {
-    return view('home');
-})->name("home");
 
 Route::get('/visite', [VisiteController::class, 'demarrer'])->name('visite.demarrer');
 
 Route::middleware('auth')->group(function () {
+    // ----- Profil utilisateur -----
     Route::get('/profil', [ProfilController::class, 'show'])->name('profil.show');
     Route::get('/profil/modifier', [ProfilController::class, 'edit'])->name('profil.edit');
+
+    // ----- Œuvres -----
     Route::get('/oeuvres/create', [OeuvreController::class, 'create'])->name('oeuvres.create');
     Route::post('/oeuvres', [OeuvreController::class, 'store'])->name('oeuvres.store');
     Route::delete('/oeuvres/{oeuvre}', [OeuvreController::class, 'destroy'])
@@ -43,6 +39,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/oeuvres/{oeuvre}/avis', [OeuvreController::class, 'donnerAvis'])
         ->whereNumber('oeuvre')
         ->name('oeuvres.avis');
+
+    // ----- Salles -----
     Route::get('/salles/create', [SalleController::class, 'create'])->name('salles.create');
     Route::post('/salles', [SalleController::class, 'store'])->name('salles.store');
     Route::get('/salles/{salle}/edit', [SalleController::class, 'edit'])
@@ -54,6 +52,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/salles/{salle}', [SalleController::class, 'destroy'])
         ->whereNumber('salle')
         ->name('salles.destroy');
+    Route::patch('/salles/{salle}/entree', [SalleController::class, 'definirEntree'])
+        ->whereNumber('salle')
+        ->name('salles.definir-entree');
+
     // ----- Commentaires -----
     Route::post('/oeuvres/{oeuvre}/commentaires', [CommentaireController::class, 'store'])
         ->whereNumber('oeuvre')
@@ -67,6 +69,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/commentaires/{commentaire}', [CommentaireController::class, 'destroy'])
         ->whereNumber('commentaire')
         ->name('commentaires.destroy');
+
     // ----- Administration des tags (admin uniquement, vérifié par TagPolicy) -----
     Route::get('/admin/tags', [TagController::class, 'index'])->name('tags.index');
     Route::post('/admin/tags', [TagController::class, 'store'])->name('tags.store');
@@ -79,6 +82,14 @@ Route::middleware('auth')->group(function () {
     Route::delete('/admin/tags/{tag}', [TagController::class, 'destroy'])
         ->whereNumber('tag')
         ->name('tags.destroy');
+
+    // ----- Exposer / retirer une oeuvre d'une salle -----
+    Route::post('/oeuvres/{oeuvre}/exposition', [OeuvreController::class, 'exposer'])
+        ->whereNumber('oeuvre')
+        ->name('oeuvres.exposer');
+    Route::delete('/oeuvres/{oeuvre}/exposition', [OeuvreController::class, 'retirer'])
+        ->whereNumber('oeuvre')
+        ->name('oeuvres.retirer');
 });
 
 Route::get('/salles', [SalleController::class, 'entree'])->name('salles.entree');
