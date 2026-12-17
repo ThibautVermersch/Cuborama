@@ -29,13 +29,13 @@
                     @endcan
                     <form action="{{route("logout")}}" method="post">
                         @csrf
-                        <button type="submit" class="menu-user__logout">Logout</button>
+                        <button type="submit" class="menu-user__logout">Déconnexion</button>
                     </form>
                 </div>
             </div>
         @else
-            <a href="{{route("login")}}">Login</a>
-            <a href="{{route("register")}}">Register</a>
+            <a href="{{route("login")}}">Connexion</a>
+            <a href="{{route("register")}}">Inscription</a>
         @endauth
     </nav>
 </header>
