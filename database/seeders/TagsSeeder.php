@@ -23,10 +23,9 @@ class TagsSeeder extends Seeder {
             'Impressionnant',
         ];
 
+        // firstOrCreate : relancer le seeder (ex. au déploiement) ne crée pas de tags en double
         foreach ($intitules as $intitule) {
-            $tag = new Tag();
-            $tag->intitule = $intitule;
-            $tag->save();
+            Tag::firstOrCreate(['intitule' => $intitule]);
         }
     }
 }
