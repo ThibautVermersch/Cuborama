@@ -13,15 +13,15 @@
             @include('oeuvres.plan', ['salle' => $salle])
         </section>
 
-        <x-salle.navigation :salles="$salle->suivantes" />
+        <x-salle.navigation :suivantes="$salle->suivantes" :precedentes="$salle->precedentes" />
         @can('create', App\Models\Salle::class)
             <a href="{{ route('salles.create') }}">Créer une salle</a>
         @endcan
         @can('update', $salle)
             <a href="{{ route('salles.edit', $salle) }}">Modifier cette salle</a>
         @endcan
-        @if (session('error'))
-            <p class="erreur">{{ session('error') }}</p>
+        @if (session('erreur'))
+            <p class="erreur">{{ session('erreur') }}</p>
         @endif
         @can('delete', $salle)
             @unless ($salle->entree)
