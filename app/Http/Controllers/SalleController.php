@@ -31,7 +31,7 @@ class SalleController extends Controller
      */
     public function show(Salle $salle): View
     {
-        $salle->load(['oeuvres', 'suivantes']);
+        $salle->load(['oeuvres', 'suivantes', 'precedentes']);
 
         return view('salles.show', [
             'title' => $salle->nom,
@@ -244,7 +244,7 @@ class SalleController extends Controller
         if ($salle->entree) {
             return redirect()
                 ->route('salles.show', $salle)
-                ->with('error', "La salle d'entrée ne peut pas être supprimée.");
+                ->with('erreur', "La salle d'entrée ne peut pas être supprimée.");
         }
 
         $nom = $salle->nom;
