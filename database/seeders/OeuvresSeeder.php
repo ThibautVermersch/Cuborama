@@ -30,8 +30,9 @@ class OeuvresSeeder extends Seeder {
             ['nom' => 'Forêt Sakura',     'auteur' => 'Pristine_war_8590',    'image' => 'foret sakura.webp',     'theme' => 'Paysages',     'tags' => ['Naturelles']],
             ['nom' => 'Lumière',          'auteur' => 'MinecraftPhotography', 'image' => 'lumière.jpg',           'theme' => 'Construction', 'tags' => ['Impressionnant', 'Technique']],
             ['nom' => 'Montagne château', 'auteur' => 'MinecraftPhotography', 'image' => 'montagne chateau.webp', 'theme' => 'Construction', 'tags' => ['Impressionnant', 'Technique']],
-            ['nom' => 'Sakura',           'auteur' => 'MinecraftPhotography', 'image' => 'sakura.jpg',            'theme' => null,           'tags' => ['Naturelles']],
-            ['nom' => 'Ville',            'auteur' => 'Wasalpha',             'image' => 'ville.jpg',             'theme' => null,           'tags' => ['Impressionnant', 'Technique']],
+            ['nom' => 'Château montagne', 'auteur' => 'Inconnu',              'image' => 'chateau montagne.webp', 'theme' => 'Construction', 'tags' => ['Construction', 'Impressionnant', 'Technique']],
+            ['nom' => 'Sakura',           'auteur' => 'MinecraftPhotography', 'image' => 'sakura.jpg',            'theme' => 'Paysages',     'tags' => ['Naturelles']],
+            ['nom' => 'Ville',            'auteur' => 'Wasalpha',             'image' => 'ville.jpg',             'theme' => 'Construction', 'tags' => ['Impressionnant', 'Technique']],
         ];
 
         foreach ($oeuvres as $infos) {
