@@ -23,22 +23,19 @@ class SallePolicy
         return $this->peutGerer($user, $salle);
     }
 
+    public function gererParcours(User $user, Salle $salle): bool
+    {
+        return $this->peutGerer($user, $salle);
+    }
+
     private function peutGerer(User $user, Salle $salle): bool
     {
         if ($user->role === Role::ADMIN) {
             return true;
         }
 
-        if ($user->role !== Role::COMMISSAIRE) {
-            return false;
-        }
-
-        $salle = $salle->salle;
-        if ($salle === null) {
-            return false;
-        }
-
-        // (int) : selon la base, l'id peut arriver en texte ; null devient 0, qui n'est jamais un id.
-        return $salle->editable && (int) $salle->user_id === $user->id;
+        // (int) : null devient 0, qui n'est jamais un id d'utilisateur
+        return $user->role === Role::COMMISSAIRE
+            && (int) $salle->commissaire_id === $user->id;
     }
 }
