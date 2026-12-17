@@ -40,7 +40,18 @@ class Salle extends Model
 
     public $timestamps = false;
 
-    protected $fillable = ['nom', 'theme', 'description', 'plan_url'];
+    protected $fillable = ['nom', 'theme', 'description', 'plan_url', 'dimension'];
+
+    /**
+     * Dimensions possibles : chaque salle a son décor (ciel de l'Aether, Nether, End).
+     * Une salle sans dimension garde l'affichage classique.
+     * Le décor suit la salle, même si elle n'est plus l'entrée ou si le parcours change.
+     */
+    public const DIMENSIONS = [
+        'aether' => "L'Aether (ciel et îles flottantes)",
+        'nether' => 'Le Nether',
+        'end'    => "L'End",
+    ];
 
     protected function casts(): array
     {

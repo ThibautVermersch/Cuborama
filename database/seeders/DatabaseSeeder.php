@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder {
         $this->call(UserSeeder::class);
         $this->call(TagsSeeder::class);
         $this->call(OeuvresSeeder::class);
-        $this->call(SalleAccueilSeeder::class);
+        // Paysages (Nether, n°1) et Constructions (End, n°2), puis la salle d'accueil (Aether, via SalleAccueilSeeder)
+        $this->call(SallesDimensionsSeeder::class);
     }
 }
