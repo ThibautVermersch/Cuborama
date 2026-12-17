@@ -1,11 +1,13 @@
 {{--
-    Pied de page du site (style "liquid glass", assorti au header).
+    Pied de page du site, façon panneau d'inventaire Minecraft (assorti au header en barre d'inventaire).
     Usage : <x-layout.footer/>
 --}}
 <footer class="site-footer">
     <div class="site-footer__haut">
         <a href="{{ route('accueil') }}" class="site-footer__marque">
-            <img src="{{ Vite::asset('resources/images/Logo_cuborama_aplats.svg') }}" alt="Logo Cuborama">
+            <span class="site-footer__case">
+                <img src="{{ Vite::asset('resources/images/Logo_cuborama_aplats.svg') }}" alt="Logo Cuborama">
+            </span>
             <span>
                 <strong class="site-footer__nom">Cuborama</strong>
                 <small>Une galerie d'art à visiter salle après salle.</small>
@@ -25,5 +27,6 @@
     <div class="site-footer__bas">
         <p>© {{ date('Y') }} Cuborama — Marathon du web</p>
         <p>IUT de Lens</p>
+        <p><a href="#" class="site-footer__mention">Mentions légales</a></p>
     </div>
 </footer>
