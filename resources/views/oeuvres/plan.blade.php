@@ -13,7 +13,7 @@
 <div class="plan-salle">
     {{-- Storage::url() transforme "images/salles/salle-1.jpeg" en ".../storage/images/salles/salle-1.jpeg" --}}
     <img class="plan-salle__fond"
-         src="{{ \Illuminate\Support\Facades\Storage::url($salle->plan_url) }}"
+         src="{{ $salle->planUrl() }}"
          alt="Plan de la salle {{ $salle->nom }}">
 
     @foreach ($oeuvresExposees as $oeuvre)

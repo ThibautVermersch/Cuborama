@@ -9,24 +9,20 @@
     $tagsCoches = old('tags', $tagsCoches ?? []);
 @endphp
 
-<fieldset class="champ-tags">
-    <legend>Tags</legend>
-
-    @forelse ($tags as $tag)
-        <label class="champ-tags__tag">
-            <input type="checkbox" name="tags[]" value="{{ $tag->id }}"
-                    @checked(in_array($tag->id, $tagsCoches))>
-            {{ $tag->intitule }}
-        </label>
-    @empty
-        <p class="aide">
+<x-mc.groupe titre="Tags" :erreurs="['tags', 'tags.*']">
+    @if ($tags->isEmpty())
+        <p class="mc-champ__aide">
             Aucun tag n'existe encore.
             @can('viewAny', App\Models\Tag::class)
                 <a href="{{ route('tags.index') }}">Créer des tags</a>
             @endcan
         </p>
-    @endforelse
-
-    @error('tags') <p class="erreur">{{ $message }}</p> @enderror
-    @error('tags.*') <p class="erreur">{{ $message }}</p> @enderror
-</fieldset>
+    @else
+        <div class="mc-cases">
+            @foreach ($tags as $tag)
+                <x-mc.checkbox name="tags[]" :value="$tag->id" :label="$tag->intitule"
+                               :checked="in_array($tag->id, $tagsCoches)" />
+            @endforeach
+        </div>
+    @endif
+</x-mc.groupe>
