@@ -20,15 +20,13 @@
     <div class="mc-accueil">
         {{-- Ciel : titre et nom du groupe --}}
         <section class="mc-ciel">
-            <span class="mc-nuage mc-nuage--1" aria-hidden="true"></span>
-            <span class="mc-nuage mc-nuage--2" aria-hidden="true"></span>
-            <span class="mc-nuage mc-nuage--3" aria-hidden="true"></span>
+            <x-nuages/>
 
             <div class="mc-hero">
                 <img src="{{ Vite::asset('resources/images/CuboramaPixel.svg') }}" alt="" class="mc-hero__logo">
 
                 <h1 class="mc-titre">
-                    <span class="mc-titre--terre">CON</span><span class="mc-titre--herbe">TA</span><span class="mc-titre--terre">CT</span>
+                    <span class="mc-titre--terre">CON</span><span class="mc-titre--herbe">TA</span><span class="mc-titre--ombre">CT</span>
                 </h1>
 
                 <p class="mc-accroche">L'équipe qui a construit la galerie, bloc par bloc.</p>
