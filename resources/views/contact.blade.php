@@ -5,12 +5,12 @@
         $nomGroupe = "Groupe 16 : LaiKip";
 
         $membres = [
-            ['prenom' => 'Thomas', 'nom' => 'Barloy'],
-            ['prenom' => 'Maxence', 'nom' => 'Beauvais'],
-            ['prenom' => 'Thibaut', 'nom' => 'Vermersch'],
-            ['prenom' => 'Lohan', 'nom' => 'De Gorter'],
-            ['prenom' => 'Florian', 'nom' => 'Valembois'],
-            ['prenom' => 'Noémie', 'nom' => 'Riviere'],
+            ['prenom' => 'Thomas', 'nom' => 'Barloy', 'photo' => 'resources/images/photos/Thomas.jpg'],
+            ['prenom' => 'Maxence', 'nom' => 'Beauvais', 'photo' => 'resources/images/photos/Maxence.jpg'],
+            ['prenom' => 'Thibaut', 'nom' => 'Vermersch', 'photo' => 'resources/images/photos/Thibaut.jpg'],
+            ['prenom' => 'Lohan', 'nom' => 'De Gorter', 'photo' => 'resources/images/photos/Lohan.jpg'],
+            ['prenom' => 'Florian', 'nom' => 'Valembois', 'photo' => 'resources/images/photos/Florian.jpg'],
+            ['prenom' => 'Noémie', 'nom' => 'Riviere', 'photo' => 'resources/images/photos/Noémie.jpg'],
         ];
         // Les 3 textures de cube de l'accueil, utilisées à tour de rôle
         $cubes = ['herbe', 'bois', 'pierre'];
@@ -46,7 +46,15 @@
                 @foreach ($membres as $membre)
                     <li class="mc-bloc mc-bloc--centre">
                         {{-- $loop->index vaut 0, 1, 2, 3... ; % 3 donne 0, 1, 2, 0, 1, 2 --}}
-                        <span class="mc-cube mc-cube--{{ $cubes[$loop->index % 3] }}" aria-hidden="true"></span>
+                        <div class="mc-tableau__cadre mc-membre__cadre">
+                            <img
+                                    src="{{ Vite::asset($membre['photo']) }}"
+                                    alt="Photo de {{ $membre['prenom'] }} {{ $membre['nom'] }}"
+                                    width="90"
+                                    height="260"
+                                    loading="lazy"
+                            >
+                        </div>
                         <h3>{{ $membre['prenom'] }}</h3>
                         <p class="mc-membre__nom">{{ $membre['nom'] }}</p>
                     </li>
