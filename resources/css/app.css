@@ -2055,3 +2055,489 @@ body.mc-entree { overflow: hidden; }
         justify-content: center;
     }
 }
+
+/* ===================== Formulaires Minecraft (composants <x-mc.*>) ===================== */
+/* Écran "Créer un nouveau monde" : fond de terre assombri, champs noirs, boutons en pierre.
+   Les cadres viennent des SVG de resources/images/formulaire/SVG (dessinés à l'échelle 2 :
+   1 unité du viewBox = 2 px de l'image). border-image découpe les bords et les garde à
+   épaisseur fixe, le centre ("fill") s'étire à la taille de l'élément. */
+
+.mc-ecran,
+.mc-ecran *,
+.mc-ecran *::before,
+.mc-ecran *::after {
+    box-sizing: border-box; /* les champs à 100 % ne dépassent pas */
+}
+
+/* Toute la page prend le fond de terre assombri : plus de séparation avec le formulaire */
+body:has(.mc-ecran) {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.62)),
+        var(--tex-terre) 0 0 / 64px 64px;
+    image-rendering: pixelated;
+}
+
+/* header et footer en verre plus opaques pour rester lisibles sur le fond sombre */
+body:has(.mc-ecran) .site-header,
+body:has(.mc-ecran) .site-footer {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.65));
+    image-rendering: auto;
+}
+
+.mc-ecran {
+    max-width: 880px;
+    margin: 1.5rem auto 3rem;
+    padding: 0 0 1rem;
+    color: #fff;
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
+}
+
+/* l'attribut hidden doit gagner sur les display: flex / inline-flex des composants */
+.mc-ecran [hidden] {
+    display: none !important;
+}
+
+/* ----- Étapes (un onglet = une section du formulaire) ----- */
+.mc-etape {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+/* sans JavaScript, les onglets d'étapes ne servent à rien : toutes les étapes s'affichent */
+.mc-ecran:not(.mc-ecran--js) .mc-onglets--etapes {
+    display: none;
+}
+
+.mc-etapes__fin {
+    display: contents;
+}
+
+.mc-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    padding: 2rem clamp(1rem, 8%, 80px) 0;
+}
+
+.mc-form__titre {
+    margin: 0;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.6rem;
+    font-weight: 600;
+    text-align: center;
+    text-shadow: 2px 2px 0 #3F3F3F;
+}
+
+.mc-form__champs {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+/* Boutons du bas : côte à côte comme "Créer le nouveau monde" / "Annuler" */
+.mc-form__actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1rem;
+}
+
+/* ----- Onglets (couleurs de onglets-creation.svg) ----- */
+.mc-onglets {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 0 16px;
+    border-bottom: 2px solid #616161;
+    flex-wrap: wrap;
+}
+
+.mc-onglet {
+    flex: 1 1 0;
+    min-width: max-content;
+    margin-top: 10px;
+    padding: 0.7rem 1.25rem;
+    background: rgba(128, 128, 128, 0.45); /* onglet inactif : gris clair comme dans 03-2-plan.svg */
+    border: 2px solid #616161;
+    border-bottom: none;
+    color: #E0E0E0;
+    font-family: inherit;
+    font-size: 1.05rem;
+    text-align: center;
+    text-decoration: none;
+    text-shadow: 2px 2px 0 #3F3F3F;
+    cursor: pointer;
+}
+
+.mc-onglet:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+}
+
+.mc-onglet:hover {
+    color: #FFFFA0;
+}
+
+.mc-onglet--actif {
+    position: relative;
+    margin-top: 0;
+    margin-bottom: -2px; /* recouvre la barre grise, comme dans le SVG */
+    padding-top: 1rem;
+    padding-bottom: calc(0.7rem + 2px);
+    background: rgba(0, 0, 0, 0.67);
+    border-color: #999;
+    color: #fff;
+}
+
+/* petit trait blanc sous le texte de l'onglet actif */
+.mc-onglet--actif::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    width: 52px;
+    height: 3px;
+    background: #fff;
+    transform: translateX(-50%);
+}
+
+/* ----- Champs ----- */
+.mc-champ {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.mc-champ__label {
+    color: #A0A0A0; /* gris des libellés de Minecraft */
+    font-size: 1rem;
+    text-shadow: 2px 2px 0 #282828;
+}
+
+.mc-champ__aide {
+    margin: 0;
+    color: #A0A0A0;
+    font-size: 0.85rem;
+}
+
+.mc-champ__erreur {
+    margin: 0;
+    color: #FF5555; /* rouge "§c" de Minecraft */
+    font-size: 0.9rem;
+    text-shadow: 2px 2px 0 #3F1515;
+}
+
+.mc-input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border-style: solid;
+    border-width: 3px;
+    border-image: url("../images/formulaire/SVG/champ.svg") 6 / 3px stretch; /* sans "fill" : le fond noir reste visible (flèche du select) */
+    background: #000;
+    color: #E0E0E0;
+    caret-color: #fff;
+    color-scheme: dark; /* icône du calendrier des champs date en clair */
+    font-family: inherit;
+    font-size: 1.05rem;
+    outline: none;
+    image-rendering: pixelated;
+}
+
+/* pas de petites flèches sur les champs nombre */
+.mc-input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.mc-input[type="number"]::-webkit-inner-spin-button,
+.mc-input[type="number"]::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+}
+
+.mc-input::placeholder {
+    color: #707070;
+}
+
+.mc-input:focus,
+.mc-input:focus-visible {
+    border-image-source: url("../images/formulaire/SVG/champ-focus.svg");
+}
+
+.mc-input--court {
+    width: 144px;
+    border-image-source: url("../images/formulaire/SVG/coordonnee.svg");
+}
+
+.mc-input--erreur,
+.mc-input--erreur:focus {
+    border-image-source: none; /* "border-image: none" est mal minifié par le build */
+    border-color: #FF5555;
+}
+
+.mc-textarea {
+    min-height: 112px;
+    border-image-source: url("../images/formulaire/SVG/description.svg");
+    resize: vertical;
+}
+
+/* Liste déroulante : même champ + flèche en pixels */
+.mc-select {
+    appearance: none;
+    padding-right: 2.5rem;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 3' shape-rendering='crispEdges'%3E%3Cpath fill='%23E0E0E0' d='M0 0h5v1H4v1H3v1H2V2H1V1H0z'/%3E%3C/svg%3E") right 0.9rem center / 15px 9px no-repeat,
+        #000;
+    cursor: pointer;
+}
+
+.mc-select option {
+    background: #000;
+    color: #E0E0E0;
+}
+
+/* ----- Cases à cocher (case-vide.svg / case-cochee.svg) ----- */
+.mc-cases {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 0.9rem 1.25rem;
+}
+
+.mc-case {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #E0E0E0;
+    cursor: pointer;
+    text-shadow: 2px 2px 0 #282828;
+}
+
+.mc-case__input {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    appearance: none;
+    background: url("../images/formulaire/SVG/case-vide.svg") 0 0 / 100% 100%;
+    image-rendering: pixelated;
+    cursor: pointer;
+}
+
+.mc-case__input:checked {
+    background-image: url("../images/formulaire/SVG/case-cochee.svg");
+}
+
+.mc-case__input:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.mc-case:hover span {
+    color: #FFFFA0;
+}
+
+/* ----- Boutons en pierre (04-bouton.svg et ses états) ----- */
+/* Bords du SVG : 4 unités en haut, à gauche et à droite, 6 en bas (ombre) → 8/8/12/8 px de l'image */
+.mc-bouton-svg {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.4rem 1.25rem;
+    border-style: solid;
+    border-width: 4px 4px 6px 4px;
+    border-image: url("../images/formulaire/SVG/04-bouton.svg") 8 8 12 8 fill / 4px 4px 6px 4px stretch;
+    background: none;
+    color: #fff;
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    text-shadow: 2px 2px 0 #383838;
+    cursor: pointer;
+    image-rendering: pixelated;
+}
+
+.mc-bouton-svg:hover,
+.mc-bouton-svg:focus-visible {
+    border-image-source: url("../images/formulaire/SVG/bouton-survol.svg");
+    color: #FFFFA0;
+    outline: none;
+}
+
+.mc-bouton-svg:active {
+    border-image-source: url("../images/formulaire/SVG/bouton-appuye.svg");
+}
+
+.mc-bouton-svg:disabled,
+.mc-bouton-svg[aria-disabled="true"] {
+    border-image-source: url("../images/formulaire/SVG/bouton-inactif.svg");
+    color: #A0A0A0;
+    text-shadow: none;
+    cursor: not-allowed;
+}
+
+.mc-bouton-svg--large {
+    width: 100%;
+}
+
+/* ----- Envoi de fichier : bouton "Parcourir…" + nom du fichier ----- */
+.mc-fichier {
+    display: grid;
+    grid-template-columns: minmax(140px, 30%) 1fr;
+    gap: 1rem;
+    cursor: pointer;
+}
+
+.mc-fichier__nom {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: #A0A0A0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.mc-fichier:hover .mc-fichier__bouton {
+    border-image-source: url("../images/formulaire/SVG/bouton-survol.svg");
+    color: #FFFFA0;
+}
+
+/* l'input reste accessible au clavier mais invisible : c'est le label qui sert de bouton */
+.mc-fichier__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.mc-fichier:has(.mc-fichier__input:focus-visible) .mc-fichier__bouton {
+    border-image-source: url("../images/formulaire/SVG/bouton-survol.svg");
+    color: #FFFFA0;
+}
+
+/* ----- Message de succès (vert "§a" de Minecraft) ----- */
+.mc-form__message {
+    margin: 0;
+    padding: 0.6rem 1rem;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid #55FF55;
+    color: #55FF55;
+    text-align: center;
+    text-shadow: 2px 2px 0 #153F15;
+}
+
+.mc-ecran a:not(.mc-bouton-svg):not(.mc-onglet) {
+    color: #FFFFA0;
+}
+
+/* ----- Groupe de champs (fieldset) ----- */
+.mc-groupe {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    margin: 0;
+    padding: 1rem 1.1rem 1.1rem;
+    border: 2px solid #616161;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.mc-groupe legend {
+    padding: 0 0.4rem;
+}
+
+/* Une œuvre à placer : case + miniature, puis X et Y */
+.mc-ligne-oeuvre {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: end;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 2px solid rgba(97, 97, 97, 0.5);
+}
+
+.mc-ligne-oeuvre:last-of-type {
+    border-bottom: none;
+}
+
+.mc-ligne-oeuvre .mc-case {
+    align-self: center;
+}
+
+.mc-ligne-oeuvre .mc-input--court {
+    width: 110px;
+}
+
+.mc-case__texte {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.mc-case__miniature {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border: 2px solid #101010;
+    outline: 2px solid #AAA;
+}
+
+/* Grande zone noire d'aperçu sous le bouton Parcourir (maquette 03-2-plan) */
+.mc-fichier__zone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    height: clamp(180px, 40vw, 340px);
+    padding: 6px;
+    resize: none;
+}
+
+.mc-fichier__zone img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Image actuelle (plan, avatar, image d'œuvre) au-dessus du bouton Parcourir */
+.mc-fichier__apercu {
+    display: block;
+    max-width: 260px;
+    max-height: 200px;
+    object-fit: contain;
+    border: 3px solid #101010;
+    outline: 2px solid #AAA;
+    background: #000;
+}
+
+@media (max-width: 600px) {
+    .mc-ecran {
+        margin: 1rem 0.5rem 2rem;
+    }
+
+    .mc-fichier {
+        grid-template-columns: 1fr;
+    }
+
+    .mc-input--court {
+        width: 100%;
+    }
+
+    .mc-ligne-oeuvre {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .mc-ligne-oeuvre .mc-case {
+        grid-column: 1 / -1;
+    }
+
+    .mc-ligne-oeuvre .mc-input--court {
+        width: 100%;
+    }
+}

@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 /**
  * App\Models\Salle
@@ -75,5 +77,26 @@ class Salle extends Model
 
     public function premiere() {
         return $this->entree;
+    }
+
+    /**
+     * Chemin du plan sur le disque "public" (ex. "plans/abc.png").
+     * Les anciennes salles ont pu enregistrer une URL ("/storage/plans/…" ou
+     * "http://…/storage/plans/…") : on en retire tout ce qui précède "/storage/".
+     */
+    public function cheminPlan(): string
+    {
+        return Str::contains($this->plan_url, '/storage/')
+            ? Str::after($this->plan_url, '/storage/')
+            : $this->plan_url;
+    }
+
+    /**
+     * URL à mettre dans <img src="…"> pour afficher le plan.
+     * Usage : <img src="{{ $salle->planUrl() }}">
+     */
+    public function planUrl(): string
+    {
+        return Storage::disk('public')->url($this->cheminPlan());
     }
 }
