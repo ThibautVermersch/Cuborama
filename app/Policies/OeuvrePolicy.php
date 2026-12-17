@@ -3,6 +3,7 @@
 namespace App\Policies;
 
 use App\Models\Oeuvre;
+use App\Models\Salle;
 use App\Models\User;
 use App\Role;
 
@@ -37,10 +38,39 @@ class OeuvrePolicy
     }
 
     /**
-     * Règle commune à la modification et à la suppression :
-     *  - l'admin peut toujours ;
-     *  - un commissaire seulement si l'oeuvre est dans SA salle et que la salle est editable ;
-     *  - une oeuvre sans salle est réservée à l'admin.
+     * Exposer CETTE oeuvre dans CETTE salle :
+     *  - l'oeuvre ne doit être exposée nulle part (une seule salle à la fois) ;
+     *  - l'utilisateur doit pouvoir gérer la salle de destination.
+     * Appel : Gate::authorize('exposer', [$oeuvre, $salle])
+     */
+    public function exposer(User $user, Oeuvre $oeuvre, Salle $salle): bool
+    {
+        if ($oeuvre->salle_id !== null) {
+            return false;
+        }
+
+        return $this->peutGererSalle($user, $salle);
+    }
+
+    /**
+     * Retirer CETTE oeuvre de sa salle :
+     *  - l'oeuvre doit être exposée ;
+     *  - l'utilisateur doit pouvoir gérer la salle où elle se trouve.
+     */
+    public function retirer(User $user, Oeuvre $oeuvre): bool
+    {
+        $salle = $oeuvre->salle;
+        if ($salle === null) {
+            return false;
+        }
+
+        return $this->peutGererSalle($user, $salle);
+    }
+
+    /**
+     * Règle commune à la modification et à la suppression d'une oeuvre :
+     *  - une oeuvre sans salle est réservée à l'admin ;
+     *  - sinon, il faut pouvoir gérer sa salle.
      */
     private function peutGerer(User $user, Oeuvre $oeuvre): bool
     {
@@ -48,12 +78,26 @@ class OeuvrePolicy
             return true;
         }
 
-        if ($user->role !== Role::COMMISSAIRE) {
+        $salle = $oeuvre->salle;
+        if ($salle === null) {
             return false;
         }
 
-        $salle = $oeuvre->salle;
-        if ($salle === null) {
+        return $this->peutGererSalle($user, $salle);
+    }
+
+    /**
+     * Qui peut gérer le contenu d'une salle ?
+     *  - l'admin, toujours ;
+     *  - un commissaire, seulement si c'est SA salle et qu'elle est editable.
+     */
+    private function peutGererSalle(User $user, Salle $salle): bool
+    {
+        if ($user->role === Role::ADMIN) {
+            return true;
+        }
+
+        if ($user->role !== Role::COMMISSAIRE) {
             return false;
         }
 

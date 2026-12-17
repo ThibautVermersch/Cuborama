@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Oeuvre;
+use App\Models\Tag;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
+use App\Models\Salle;
 
 class OeuvreController extends Controller
 {
@@ -28,7 +30,9 @@ class OeuvreController extends Controller
         // Appelle OeuvrePolicy::create() : erreur 403 si l'utilisateur n'a pas le droit
         Gate::authorize('create', Oeuvre::class);
 
-        return view('oeuvres.create');
+        return view('oeuvres.create', [
+            'tags' => Tag::orderBy('intitule')->get(),   // tous les tags, pour les cases à cocher
+        ]);
     }
 
     /**
@@ -49,6 +53,8 @@ class OeuvreController extends Controller
             'date_creation' => ['nullable', 'date'],
             'media'         => ['required', 'image', 'max:4096'],     // 4 Mo max
             'thumbnail'     => ['required', 'image', 'max:1024'],     // 1 Mo max
+            'tags'          => ['nullable', 'array'],                 // tags[] : tableau d'ids
+            'tags.*'        => ['integer', 'exists:tags,id'],         // chaque id doit exister
         ]);
 
         $oeuvre = new Oeuvre();
@@ -69,6 +75,10 @@ class OeuvreController extends Controller
         $oeuvre->coord_y = null;
 
         $oeuvre->save();
+
+        // Les tags se rattachent APRÈS le save() : il faut que l'oeuvre ait un id
+        // sync() : la table oeuvre_tag contiendra exactement ces ids (aucun si rien n'est coché)
+        $oeuvre->tags()->sync($donnees['tags'] ?? []);
 
         return redirect()
             ->route('oeuvres.show', $oeuvre)
@@ -105,11 +115,21 @@ class OeuvreController extends Controller
             }
         }
 
+        // Salles dans lesquelles l'utilisateur connecté a le droit d'exposer CETTE oeuvre
+        // (vide si pas connecté, si l'oeuvre est déjà exposée, ou si aucune salle ne lui appartient)
+        $sallesPossibles = collect();
+        if ($request->user() !== null && $oeuvre->salle_id === null) {
+            $sallesPossibles = Salle::orderBy('nom')->get()
+                ->filter(fn (Salle $salle) => $request->user()->can('exposer', [$oeuvre, $salle]));
+        }
+
         return view('oeuvres.show', [
             'oeuvre' => $oeuvre,
             'monAvis' => $monAvis,
+            'sallesPossibles' => $sallesPossibles,
         ]);
     }
+
     /**
      * Like / dislike / annulation de l'avis de l'utilisateur connecté.
      */
@@ -141,6 +161,50 @@ class OeuvreController extends Controller
         return redirect()->to(route('oeuvres.show', $oeuvre) . '#avis');
     }
 
+    public function exposer(Request $request, Oeuvre $oeuvre)
+    {
+        $donnees = $request->validate([
+            'salle_id' => ['required', 'integer', 'exists:salles,id'],
+            // Coordonnées OBLIGATOIRES, en pourcentage du plan (centre de l'oeuvre)
+            'coord_x'  => ['required', 'integer', 'between:0,100'],
+            'coord_y'  => ['required', 'integer', 'between:0,100'],
+        ]);
+
+        $salle = Salle::findOrFail($donnees['salle_id']);
+
+        // Vérifie que l'oeuvre n'est exposée nulle part ET que l'utilisateur gère cette salle
+        Gate::authorize('exposer', [$oeuvre, $salle]);
+
+        $oeuvre->salle_id = $salle->id;
+        $oeuvre->coord_x = $donnees['coord_x'];
+        $oeuvre->coord_y = $donnees['coord_y'];
+        $oeuvre->save();
+
+        return redirect()
+            ->to(route('oeuvres.show', $oeuvre) . '#exposition')
+            ->with('success', "L'oeuvre est maintenant exposée dans la salle « {$salle->nom} ».");
+    }
+
+    /**
+     * Retire une oeuvre de sa salle : elle continue d'exister, mais n'est plus exposée.
+     */
+    public function retirer(Oeuvre $oeuvre)
+    {
+        Gate::authorize('retirer', $oeuvre);
+
+        $nomSalle = $oeuvre->salle->nom;
+
+        $oeuvre->salle_id = null;
+        $oeuvre->coord_x = null;
+        $oeuvre->coord_y = null;
+        $oeuvre->save();
+
+        return redirect()
+            ->to(route('oeuvres.show', $oeuvre) . '#exposition')
+            ->with('success', "L'oeuvre a été retirée de la salle « {$nomSalle} ».");
+    }
+
+
     /**
      * Affiche le formulaire de modification.
      */
@@ -149,7 +213,10 @@ class OeuvreController extends Controller
         // Appelle OeuvrePolicy::update($user, $oeuvre) : 403 si refusé
         Gate::authorize('update', $oeuvre);
 
-        return view('oeuvres.edit', ['oeuvre' => $oeuvre]);
+        return view('oeuvres.edit', [
+            'oeuvre' => $oeuvre,
+            'tags' => Tag::orderBy('intitule')->get(),
+        ]);
     }
 
     /**
@@ -169,6 +236,8 @@ class OeuvreController extends Controller
             'date_creation' => ['nullable', 'date'],
             'media'         => ['nullable', 'image', 'max:4096'],
             'thumbnail'     => ['nullable', 'image', 'max:1024'],
+            'tags'          => ['nullable', 'array'],
+            'tags.*'        => ['integer', 'exists:tags,id'],
         ]);
 
         $oeuvre->nom = $donnees['nom'];
@@ -195,6 +264,9 @@ class OeuvreController extends Controller
         // c'est le rôle du ticket "Exposer / retirer une oeuvre d'une salle".
 
         $oeuvre->save();
+
+        // Ajoute les tags cochés, retire les tags décochés, en une seule ligne
+        $oeuvre->tags()->sync($donnees['tags'] ?? []);
 
         foreach ($anciennesImages as $chemin) {
             $this->supprimerImageSiInutilisee($chemin);
