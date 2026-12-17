@@ -14,6 +14,9 @@
         </section>
 
         <x-salle.navigation :salles="$salle->suivantes" />
+        @can('create', App\Models\Salle::class)
+            <a href="{{ route('salles.create') }}">Créer une salle</a>
+        @endcan
         @can('update', $salle)
             <a href="{{ route('salles.edit', $salle) }}">Modifier cette salle</a>
         @endcan
