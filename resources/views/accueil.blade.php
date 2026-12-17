@@ -2,7 +2,7 @@
 
 @section('contenu')
     <div class="mc-accueil">
-        {{-- Ciel : logo, accroche et bouton de visite --}}
+        {{-- Ciel : logo, accroche, portail de visite et arbres --}}
         <section class="mc-ciel">
             <span class="mc-nuage mc-nuage--1" aria-hidden="true"></span>
             <span class="mc-nuage mc-nuage--2" aria-hidden="true"></span>
@@ -23,25 +23,26 @@
                     Une galerie à explorer bloc par bloc, en deux salles :
                     des paysages à couper le souffle et des constructions démesurées.
                 </p>
-
-                @if ($visiteOuverte)
-                    <a href="{{ route('visite.demarrer') }}" class="mc-bouton">Démarrer la visite</a>
-                @else
-                    <p class="mc-bouton mc-bouton--inactif">La visite ouvrira bientôt</p>
-                @endif
-
-                {{-- Les chiffres façon "inventaire" --}}
-                <ul class="mc-inventaire" aria-label="La galerie en chiffres">
-                    <li class="mc-slot">
-                        <strong>{{ $nbSalles }}</strong>
-                        <span>{{ Str::plural('salle', $nbSalles) }}</span>
-                    </li>
-                    <li class="mc-slot">
-                        <strong>{{ $nbOeuvres }}</strong>
-                        <span>{{ Str::plural('œuvre', $nbOeuvres) }}</span>
-                    </li>
-                </ul>
             </div>
+
+            {{-- Le portail : cliquer dessus lance l'animation puis démarre la visite --}}
+            <div class="mc-portail-zone">
+                @if ($visiteOuverte)
+                    <p class="mc-portail-message">Cliquez sur le portail pour commencer la visite</p>
+                    <span class="mc-portail-fleche" aria-hidden="true">▼</span>
+                    <a href="{{ route('visite.demarrer') }}" class="mc-portail" id="portail-visite">
+                        <img src="{{ Vite::asset('resources/images/accueil/portail.svg') }}" alt="Entrer dans le portail et commencer la visite">
+                    </a>
+                @else
+                    <p class="mc-portail-message">La visite ouvrira bientôt</p>
+                    <span class="mc-portail mc-portail--eteint">
+                        <img src="{{ Vite::asset('resources/images/accueil/portail.svg') }}" alt="Portail encore fermé">
+                    </span>
+                @endif
+            </div>
+
+            <img src="{{ Vite::asset('resources/images/accueil/arbre.svg') }}" alt="" class="mc-arbre mc-arbre--gauche" aria-hidden="true">
+            <img src="{{ Vite::asset('resources/images/accueil/arbre.svg') }}" alt="" class="mc-arbre mc-arbre--droite" aria-hidden="true">
         </section>
 
         {{-- Sol : bande d'herbe puis la terre qui accueille les étapes --}}
@@ -86,4 +87,27 @@
             </div>
         </section>
     </div>
+
+    {{-- Voile bleu qui envahit l'écran quand on entre dans le portail --}}
+    <div class="mc-transition" aria-hidden="true"></div>
+
+    <script>
+        (() => {
+            const portail = document.getElementById('portail-visite');
+            if (!portail) return;
+
+            portail.addEventListener('click', (e) => {
+                // Sans animation si l'utilisateur la désactive, ou si ctrl/cmd-clic (nouvel onglet)
+                if (e.ctrlKey || e.metaKey || e.shiftKey
+                    || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+                e.preventDefault();
+                document.body.classList.add('mc-entree');
+                setTimeout(() => { window.location.href = portail.href; }, 1400);
+            });
+
+            // Retour arrière (cache du navigateur) : on remet la page dans son état normal
+            window.addEventListener('pageshow', () => document.body.classList.remove('mc-entree'));
+        })();
+    </script>
 @endsection
