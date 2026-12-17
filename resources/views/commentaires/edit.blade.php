@@ -1,38 +1,25 @@
 @extends("layout.app")
 
 @section("contenu")
-    <h1>Modifier le commentaire</h1>
+    @php
+        // Notes de 5 à 0, affichées "5/5", "4/5"…
+        $notes = [];
+        for ($i = 5; $i >= 0; $i--) {
+            $notes[$i] = "$i/5";
+        }
+    @endphp
 
-    <form action="{{ route('commentaires.update', $commentaire) }}" method="POST" class="form-commentaire">
-        @csrf
-        @method('PUT')
+    <x-mc.form :action="route('commentaires.update', $commentaire)" method="PUT" titre="Modifier le commentaire">
+        <x-mc.input name="titre" label="Titre" :value="$commentaire->titre" maxlength="100" required />
 
-        <div>
-            <label for="titre">Titre</label>
-            <input type="text" id="titre" name="titre" value="{{ old('titre', $commentaire->titre) }}" maxlength="100" required>
-            @error('titre') <p class="erreur">{{ $message }}</p> @enderror
-        </div>
+        <x-mc.select name="note" label="Note" :options="$notes" :value="$commentaire->note ?? 5" required />
 
-        <div>
-            <label for="note">Note</label>
-            <select id="note" name="note" required>
-                @for ($i = 5; $i >= 0; $i--)
-                    <option value="{{ $i }}" @selected((string) old('note', $commentaire->note ?? 5) === (string) $i)>
-                        {{ $i }}/5
-                    </option>
-                @endfor
-            </select>
-            @error('note') <p class="erreur">{{ $message }}</p> @enderror
-        </div>
+        <x-mc.textarea name="contenu" label="Commentaire" :value="$commentaire->contenu" rows="6" required
+                       aide="Balises autorisées : <b> <i> <u> <p> <ul> <li> <br>" />
 
-        <div>
-            <label for="contenu">Commentaire</label>
-            <textarea id="contenu" name="contenu" rows="6" required>{{ old('contenu', $commentaire->contenu) }}</textarea>
-            <p class="aide">Balises autorisées : &lt;b&gt; &lt;i&gt; &lt;u&gt; &lt;p&gt; &lt;ul&gt; &lt;li&gt; &lt;br&gt;</p>
-            @error('contenu') <p class="erreur">{{ $message }}</p> @enderror
-        </div>
-
-        <button type="submit">Enregistrer</button>
-        <a href="{{ route('oeuvres.show', $commentaire->oeuvre_id) }}#commentaires">Annuler</a>
-    </form>
+        <x-slot:actions>
+            <x-mc.bouton :href="route('oeuvres.show', $commentaire->oeuvre_id) . '#commentaires'">Annuler</x-mc.bouton>
+            <x-mc.bouton type="submit">Enregistrer</x-mc.bouton>
+        </x-slot:actions>
+    </x-mc.form>
 @endsection
