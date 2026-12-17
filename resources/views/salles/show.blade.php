@@ -23,6 +23,24 @@
         @if (session('erreur'))
             <p class="erreur">{{ session('erreur') }}</p>
         @endif
+        @can('update', $salle)
+            @if ($salle->entree)
+                <p><strong>Cette salle est la salle d'entrée.</strong></p>
+            @else
+                <form
+                        action="{{ route('salles.definir-entree', $salle) }}"
+                        method="POST"
+                        onsubmit="return confirm('Définir cette salle comme salle d\'entrée ? L\'entrée actuelle sera désactivée.');"
+                >
+                    @csrf
+                    @method('PATCH')
+                    <button type="submit">Définir comme salle d'entrée</button>
+                </form>
+            @endif
+        @endcan
+        @if (session('error'))
+            <p class="erreur">{{ session('error') }}</p>
+        @endif
         @can('delete', $salle)
             @unless ($salle->entree)
                 <form
