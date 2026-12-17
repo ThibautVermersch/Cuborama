@@ -2581,6 +2581,19 @@ body:has(.mc-ecran) .site-footer {
     .mc-ligne-oeuvre .mc-input--court {
         width: 100%;
     }
+
+    /* Photo de membre dans un cadre "painting" (le cadre vient de .mc-tableau__cadre) */
+    .mc-membre__cadre {
+        --taille: 140px;                         /* seule valeur à changer pour agrandir/réduire */
+        box-sizing: border-box;
+        width: var(--taille);                    /* remplace le width: 100% des œuvres */
+        padding: calc(var(--taille) * 0.0417);   /* épaisseur du bois : 8/192, comme pour les œuvres */
+    }
+
+    /* Le cadre est en pixel art (pixelated hérité de .mc-tableau__cadre), pas la photo */
+    .mc-membre__cadre img {
+        image-rendering: auto;
+    }
 }
 
 /* ===================== Gestion des tags : "progrès" Minecraft ===================== */
