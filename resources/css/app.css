@@ -136,11 +136,15 @@
     backdrop-filter: blur(18px) saturate(180%);
     -webkit-backdrop-filter: blur(18px) saturate(180%);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    /* caché par défaut, apparaît en glissant */
+    /* caché par défaut : la liste se déplie depuis le bouton (coin haut droit) */
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-6px);
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    transform: translateY(-8px) scale(0.92);
+    transform-origin: top right;
+    transition:
+        opacity 0.18s ease,
+        transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), /* léger rebond */
+        visibility 0.28s;
 }
 
 /* pont invisible pour ne pas perdre le survol entre le bouton et la liste */
@@ -157,7 +161,32 @@
 .menu-user:focus-within .menu-user__liste {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+}
+
+/* les éléments arrivent l'un après l'autre */
+.menu-user__liste > * {
+    opacity: 0;
+    transform: translateX(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.menu-user:hover .menu-user__liste > *,
+.menu-user:focus-within .menu-user__liste > * {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.menu-user:hover .menu-user__liste > :nth-child(1),
+.menu-user:focus-within .menu-user__liste > :nth-child(1) { transition-delay: 0.05s; }
+.menu-user:hover .menu-user__liste > :nth-child(2),
+.menu-user:focus-within .menu-user__liste > :nth-child(2) { transition-delay: 0.1s; }
+.menu-user:hover .menu-user__liste > :nth-child(3),
+.menu-user:focus-within .menu-user__liste > :nth-child(3) { transition-delay: 0.15s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-user__liste,
+    .menu-user__liste > * { transition: opacity 0.15s ease; transform: none !important; }
 }
 
 .menu-user:hover .menu-user__fleche,
@@ -172,6 +201,7 @@
 .site-header__nav .menu-user__liste a,
 .menu-user__logout {
     display: block;
+    box-sizing: border-box; /* padding inclus dans les 100 % : ne dépasse plus du cadre */
     width: 100%;
     padding: 0.55rem 0.9rem;
     border: none;
