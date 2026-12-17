@@ -4,9 +4,7 @@
     <div class="mc-accueil">
         {{-- Ciel : logo, accroche, portail de visite et arbres --}}
         <section class="mc-ciel">
-            <span class="mc-nuage mc-nuage--1" aria-hidden="true"></span>
-            <span class="mc-nuage mc-nuage--2" aria-hidden="true"></span>
-            <span class="mc-nuage mc-nuage--3" aria-hidden="true"></span>
+            <x-nuages/>
 
             <div class="mc-hero">
                 @if (session('erreur'))
@@ -16,7 +14,7 @@
                 <img src="{{ Vite::asset('resources/images/CuboramaPixel.svg') }}" alt="" class="mc-hero__logo">
 
                 <h1 class="mc-titre">
-                    <span class="mc-titre--terre">CUB</span><span class="mc-titre--herbe">OR</span><span class="mc-titre--terre">AMA</span>
+                    <span class="mc-titre--terre">CUB</span><span class="mc-titre--herbe">OR</span><span class="mc-titre--ombre">AMA</span>
                 </h1>
 
                 <p class="mc-accroche">
@@ -31,12 +29,12 @@
                     <p class="mc-portail-message">Cliquez sur le portail pour commencer la visite</p>
                     <span class="mc-portail-fleche" aria-hidden="true">▼</span>
                     <a href="{{ route('visite.demarrer') }}" class="mc-portail" id="portail-visite">
-                        <img src="{{ Vite::asset('resources/images/accueil/portail.svg') }}" alt="Entrer dans le portail et commencer la visite">
+                        <img src="{{ Vite::asset('resources/images/accueil/portail-aether.svg') }}" alt="Entrer dans le portail et commencer la visite">
                     </a>
                 @else
                     <p class="mc-portail-message">La visite ouvrira bientôt</p>
                     <span class="mc-portail mc-portail--eteint">
-                        <img src="{{ Vite::asset('resources/images/accueil/portail.svg') }}" alt="Portail encore fermé">
+                        <img src="{{ Vite::asset('resources/images/accueil/portail-aether.svg') }}" alt="Portail encore fermé">
                     </span>
                 @endif
             </div>
