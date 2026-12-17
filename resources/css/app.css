@@ -1,101 +1,213 @@
-/* ===================== Header (liquid glass) ===================== */
+/* ===================== Charte graphique Cuborama ===================== */
+/* Palette des trois faces du cube, fonds et polices : à réutiliser partout via ces variables. */
+
+/* Boston Caps : police du nom CUBORAMA (titres de marque), fichier dans resources/fonts/BostonCaps/ */
+@font-face {
+    font-family: 'Boston Caps';
+    src: url("../fonts/BostonCaps/BostonCaps-Regular.otf") format('opentype'),
+         url("../fonts/BostonCaps/BostonCaps-Regular.ttf") format('truetype');
+    font-weight: 400;
+    font-display: swap;
+}
+
+:root {
+    /* Herbe / « OR » — le sommet du cube */
+    --herbe: #59AA43;
+    --herbe-2: #75BF50;
+    --herbe-claire: #8BCF61;
+    --herbe-sombre: #489538;
+    --herbe-5: #68B54A;
+
+    /* Terre / « CUB » — la face éclairée */
+    --terre: #855D48;
+    --terre-2: #98694E;
+    --terre-claire: #A87857;
+    --terre-sombre: #754E39;
+    --terre-5: #90634B;
+
+    /* Ombre / « AMA » — la face sombre */
+    --ombre: #684431;
+    --ombre-2: #784F38;
+    --ombre-3: #855D48;
+    --ombre-sombre: #523525;
+    --ombre-5: #5C3C2B;
+
+    /* Fonds */
+    --fond-blanc: #FFFFFF;
+    --fond-creme: #F6F5EE;
+    --fond-sombre: #19251D;
+    --fond-accent: #C9EF99;
+
+    /* Typographie */
+    --font-marque: 'Boston Caps', Impact, 'Arial Narrow', sans-serif;
+    --font-texte: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+body {
+    background: var(--fond-creme);
+    color: var(--fond-sombre);
+    font-family: var(--font-texte);
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-texte);
+    font-weight: 700;
+    color: inherit;
+}
+
+a {
+    color: var(--herbe-sombre);
+}
+
+/* Nom de marque en Boston Caps */
+.marque {
+    font-family: var(--font-marque);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+/* ===================== Header (barre d'inventaire) ===================== */
+/* Cases dessinées d'après resources/images/header/navbar_inventaire.svg :
+   case.svg (logo), case-double.svg (liens) et selection.svg (case sélectionnée).
+   1 pixel du dessin = var(--hb-px) à l'écran ; les cadres s'étirent à la largeur du texte (border-image). */
 
 .site-header,
 .site-footer {
-    font-family: 'Instrument Sans', system-ui, sans-serif;
+    font-family: var(--font-texte);
 }
 
 .site-header {
+    --hb-px: 3px;
     position: sticky;
     top: 0.75rem;
     z-index: 100;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0; /* la case du logo touche les autres, comme dans la maquette */
     max-width: 1100px;
     margin: 0.75rem auto;
-    padding: 0.5rem 0.75rem 0.5rem 1rem;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.18));
-    backdrop-filter: blur(18px) saturate(180%);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
-    box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+    padding: 0 0.5rem;
 }
 
-.site-header__logo {
+/* --- Une case de l'inventaire (logo, liens, bouton du profil) --- */
+.site-header__logo,
+.site-header__nav > a,
+.menu-user__bouton {
+    position: relative;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
+    justify-content: center;
+    height: calc(22 * var(--hb-px));
+    border: calc(3 * var(--hb-px)) solid transparent;
+    border-image: url("../images/header/case-double.svg") 3 stretch;
+    background: rgba(29, 31, 24, 0.55) padding-box; /* intérieur sombre, comme une case vide */
+    image-rendering: pixelated;
+}
+
+/* Cadre de sélection : déborde d'un pixel autour de la case */
+.site-header__logo::after,
+.site-header__nav > a::after,
+.menu-user__bouton::after {
+    content: "";
+    position: absolute;
+    inset: calc(-4 * var(--hb-px));
+    border: calc(4 * var(--hb-px)) solid transparent;
+    border-image: url("../images/header/selection.svg") 4 stretch;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.12s ease;
+}
+
+/* --- Case du logo : sélectionnée par défaut --- */
+.site-header__logo {
     flex-shrink: 0;
+    width: calc(22 * var(--hb-px));
+    border-image-source: url("../images/header/case.svg");
+}
+
+.site-header__logo::after {
+    opacity: 1;
+}
+
+/* Sur une page du header (Accueil, Œuvres, Contact, profil…), la sélection est sur sa case */
+.site-header__nav > a.is-active::after,
+.menu-user__bouton.is-active::after {
+    opacity: 1;
+}
+
+.site-header:has(.is-active) .site-header__logo::after {
+    opacity: 0;
 }
 
 .site-header__logo img {
     display: block;
-    width: 52px;
-    height: 52px;
-    transition: transform 0.25s ease;
+    width: calc(16 * var(--hb-px));
+    height: calc(16 * var(--hb-px));
 }
 
-.site-header__logo:hover img {
-    transform: rotate(-6deg) scale(1.05);
+/* La sélection suit la case survolée, comme dans la barre du jeu */
+.site-header:has(.site-header__nav > a:hover, .menu-user__bouton:hover, .menu-user:focus-within) .site-header__logo::after,
+.site-header:has(.site-header__nav > a:hover) .menu-user__bouton.is-active::after,
+.site-header:has(.menu-user__bouton:hover, .menu-user:focus-within) .site-header__nav > a.is-active::after,
+.site-header:has(.site-header__nav > a:hover) .site-header__nav > a.is-active:not(:hover)::after {
+    opacity: 0;
 }
 
+.site-header__nav > a:hover::after,
+.site-header__nav > a:focus-visible::after,
+.menu-user__bouton:hover::after,
+.menu-user:focus-within .menu-user__bouton::after {
+    opacity: 1;
+}
+
+/* --- Les liens --- */
 .site-header__nav {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.25rem;
+    justify-content: flex-end;
+    gap: 0; /* les cases se touchent */
 }
 
-.site-header__nav a {
-    padding: 0.5rem 1rem;
-    border-radius: 999px;
-    color: #1d1d1f;
-    font-weight: 500;
-    text-decoration: none;
-    transition: background 0.2s ease, box-shadow 0.2s ease;
-}
-
-.site-header__nav a:hover,
-.site-header__nav a.is-active {
-    background: rgba(255, 255, 255, 0.6);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
-.site-header__nav a.site-header__cta {
-    background: rgba(29, 29, 31, 0.88);
+.site-header__nav > a,
+.menu-user__bouton {
+    min-width: calc(44 * var(--hb-px));
+    padding: 0 0.9rem;
     color: #fff;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    text-shadow: 2px 2px 0 #3f3f3f;
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
 }
 
-.site-header__nav a.site-header__cta:hover {
-    background: #1d1d1f;
+/* Page en cours : case éclairée et texte vert clair de la charte */
+.site-header__nav > a.is-active,
+.menu-user__bouton.is-active {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: var(--fond-accent);
 }
 
-/* ----- Menu déroulant de l'utilisateur ----- */
+/* ----- Menu déroulant de l'utilisateur (panneau d'inventaire) ----- */
 .menu-user {
     position: relative;
 }
 
 .menu-user__bouton {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.5rem 1rem;
-    border: none;
-    border-radius: 999px;
-    background: transparent;
-    color: #1d1d1f;
-    font: inherit;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 0.2s ease, box-shadow 0.2s ease;
+    gap: 0.5rem;
+}
+
+.menu-user__avatar {
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+    border: 2px solid #1d1f18;
+    outline: 2px solid #a0a28f;
 }
 
 .menu-user__fleche {
@@ -103,51 +215,72 @@
     transition: transform 0.2s ease;
 }
 
-.menu-user__bouton:hover,
-.menu-user__bouton.is-active,
-.menu-user:focus-within .menu-user__bouton {
-    background: rgba(255, 255, 255, 0.6);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
 .menu-user__liste {
     position: absolute;
-    top: calc(100% + 0.5rem);
+    top: calc(100% + 0.75rem);
     right: 0;
     display: flex;
     flex-direction: column;
-    min-width: 11rem;
-    padding: 0.4rem;
-    border-radius: 1.1rem;
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.6));
-    backdrop-filter: blur(18px) saturate(180%);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    /* caché par défaut, apparaît en glissant */
+    gap: 4px;
+    min-width: 12rem;
+    padding: 8px;
+    background: #C6C6C6;
+    border: 3px solid #1d1f18;
+    box-shadow:
+        inset 3px 3px 0 #fff,
+        inset -3px -3px 0 #555750,
+        0 8px 0 rgba(0, 0, 0, 0.25);
+    /* caché par défaut : la liste se déplie depuis le bouton (coin haut droit) */
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-6px);
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    transform: translateY(-8px) scale(0.92);
+    transform-origin: top right;
+    transition:
+        opacity 0.18s ease,
+        transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), /* léger rebond */
+        visibility 0.28s;
 }
 
 /* pont invisible pour ne pas perdre le survol entre le bouton et la liste */
 .menu-user__liste::before {
     content: "";
     position: absolute;
-    top: -0.6rem;
+    top: -1rem;
     left: 0;
     right: 0;
-    height: 0.6rem;
+    height: 1rem;
 }
 
 .menu-user:hover .menu-user__liste,
 .menu-user:focus-within .menu-user__liste {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+}
+
+/* les éléments arrivent l'un après l'autre */
+.menu-user__liste > * {
+    opacity: 0;
+    transform: translateX(8px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.menu-user:hover .menu-user__liste > *,
+.menu-user:focus-within .menu-user__liste > * {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.menu-user:hover .menu-user__liste > :nth-child(1),
+.menu-user:focus-within .menu-user__liste > :nth-child(1) { transition-delay: 0.05s; }
+.menu-user:hover .menu-user__liste > :nth-child(2),
+.menu-user:focus-within .menu-user__liste > :nth-child(2) { transition-delay: 0.1s; }
+.menu-user:hover .menu-user__liste > :nth-child(3),
+.menu-user:focus-within .menu-user__liste > :nth-child(3) { transition-delay: 0.15s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-user__liste,
+    .menu-user__liste > * { transition: opacity 0.15s ease; transform: none !important; }
 }
 
 .menu-user:hover .menu-user__fleche,
@@ -159,45 +292,54 @@
     margin: 0;
 }
 
+/* Chaque entrée du menu : un emplacement gris de l'inventaire */
 .site-header__nav .menu-user__liste a,
 .menu-user__logout {
     display: block;
+    box-sizing: border-box;
     width: 100%;
     padding: 0.55rem 0.9rem;
     border: none;
-    border-radius: 0.75rem;
-    background: transparent;
-    color: #1d1d1f;
+    background: #8B8B8B;
+    box-shadow: inset 2px 2px 0 #373737, inset -2px -2px 0 #fff;
+    color: #fff;
     font: inherit;
-    font-weight: 500;
+    font-weight: 700;
     text-align: left;
     text-decoration: none;
+    text-shadow: 2px 2px 0 #3f3f3f;
     cursor: pointer;
-    box-shadow: none;
 }
 
-.site-header__nav .menu-user__liste a:hover {
-    background: rgba(255, 255, 255, 0.8);
-    box-shadow: none;
+.site-header__nav .menu-user__liste a:hover,
+.menu-user__logout:hover {
+    background: var(--herbe);
 }
 
 .menu-user__logout {
-    color: #b3261e;
+    color: #ffd0cc;
 }
 
 .menu-user__logout:hover {
-    background: rgba(179, 38, 30, 0.1);
+    background: #b3261e;
+    color: #fff;
 }
 
 @media (max-width: 640px) {
     .site-header {
-        border-radius: 1.5rem;
+        --hb-px: 2px;
         flex-direction: column;
-        margin: 0.5rem;
+        gap: 0.5rem;
     }
 
     .site-header__nav {
         justify-content: center;
+    }
+
+    .site-header__nav > a,
+    .menu-user__bouton {
+        padding: 0 0.6rem;
+        font-size: 0.9rem;
     }
 }
 
@@ -229,7 +371,7 @@ body > main {
         0 8px 32px rgba(0, 0, 0, 0.1),
         inset 0 1px 0 rgba(255, 255, 255, 0.8),
         inset 0 -1px 0 rgba(0, 0, 0, 0.05);
-    color: #1d1d1f;
+    color: var(--fond-sombre);
     box-sizing: border-box;
 }
 
@@ -259,6 +401,14 @@ body > main {
     flex-direction: column;
 }
 
+.site-footer__nom {
+    font-family: var(--font-marque);
+    font-weight: 400;
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
 .site-footer__marque small {
     color: #555;
     font-size: 0.85rem;
@@ -273,7 +423,7 @@ body > main {
 .site-footer__nav a {
     padding: 0.4rem 0.9rem;
     border-radius: 999px;
-    color: #1d1d1f;
+    color: var(--fond-sombre);
     font-weight: 500;
     text-decoration: none;
     transition: background 0.2s ease, box-shadow 0.2s ease;
@@ -385,7 +535,7 @@ body > main {
 }
 
 .form-input:focus {
-    outline: 2px solid #3b6fd8;
+    outline: 2px solid var(--herbe);
     outline-offset: 1px;
 }
 
@@ -417,7 +567,7 @@ body > main {
     padding: 0.5rem 1rem;
     border: none;
     border-radius: 6px;
-    background: #3b6fd8;
+    background: var(--herbe);
     color: #fff;
     font: inherit;
     text-decoration: none;
@@ -425,7 +575,7 @@ body > main {
 }
 
 .btn:hover {
-    background: #2c58b0;
+    background: var(--herbe-sombre);
 }
 
 .btn-sm {
@@ -562,7 +712,7 @@ body > main {
 
 .salle-theme {
     margin: 0;
-    color: #3b6fd8;
+    color: var(--herbe);
     font-weight: 600;
     text-transform: uppercase;
     font-size: 0.875rem;
@@ -654,14 +804,14 @@ body > main {
 /* ===================== Page d'accueil (ambiance blocs : herbe, terre, ciel) ===================== */
 
 :root {
-    --mc-terre: #855D48;
-    --mc-terre-sombre: #6B4A39;
-    --mc-herbe: #59AA43;
-    --mc-herbe-sombre: #3E7E2E;
-    --mc-herbe-claire: #7CCB62;
+    --mc-terre: var(--terre);
+    --mc-terre-sombre: var(--terre-sombre);
+    --mc-herbe: var(--herbe);
+    --mc-herbe-sombre: var(--herbe-sombre);
+    --mc-herbe-claire: var(--herbe-claire);
     --mc-ciel-haut: #6FA8F5;
     --mc-ciel-bas: #C4E1FF;
-    --mc-pixel: 'Pixelify Sans', 'Courier New', monospace;
+    --mc-pixel: var(--font-texte); /* la charte remplace la police pixel par Helvetica */
 
     /* Textures pixel (8x8), agrandies avec image-rendering: pixelated */
     --tex-terre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23855D48'/%3E%3Cg fill='%236B4A39'%3E%3Crect x='1' y='1' width='1' height='1'/%3E%3Crect x='5' y='2' width='1' height='1'/%3E%3Crect x='2' y='5' width='1' height='1'/%3E%3Crect x='6' y='6' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3C/g%3E%3Cg fill='%239C735C'%3E%3Crect x='4' y='0' width='1' height='1'/%3E%3Crect x='0' y='4' width='1' height='1'/%3E%3Crect x='6' y='4' width='1' height='1'/%3E%3Crect x='3' y='7' width='1' height='1'/%3E%3C/g%3E%3C/svg%3E");
@@ -697,9 +847,55 @@ body > main {
 .mc-nuage--2 { top: 15rem; left: -30%; width: 144px; animation-duration: 95s; animation-delay: -40s; }
 .mc-nuage--3 { top: 6rem;  left: -20%; width: 72px;  animation-duration: 55s; animation-delay: -20s; }
 
+/* Soleil en haut à gauche du ciel (derrière les nuages) */
+.mc-soleil {
+    position: absolute;
+    top: 1.5rem;
+    left: 4%;
+    z-index: 0;
+    width: min(170px, 14vw);
+    height: auto;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+@media (max-width: 700px) {
+    /* sur mobile le header occupe toute la largeur en haut : le soleil se place juste dessous */
+    .mc-soleil {
+        top: 6rem;
+        left: 4%;
+        width: 22vw;
+    }
+}
+
+/* Nuages en images (composant <x-nuages/>) */
+.mc-nuage-img {
+    position: absolute;
+    left: -45vw;
+    z-index: 0;
+    width: var(--largeur);
+    height: auto;
+    pointer-events: none;
+    animation-name: mc-derive;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+/* Sur mobile, les nuages sont deux fois plus grands */
+@media (max-width: 700px) {
+    .mc-nuage-img {
+        width: calc(var(--largeur) * 2);
+        left: -90vw;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mc-nuage-img { animation: none; left: auto; right: 5%; }
+}
+
 @keyframes mc-derive {
     from { transform: translateX(0); }
-    to   { transform: translateX(140vw); }
+    to   { transform: translateX(150vw); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -710,6 +906,7 @@ body > main {
 
 .mc-hero {
     position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -733,14 +930,16 @@ body > main {
 
 .mc-titre {
     margin: 0;
+    font-family: var(--font-marque); /* nom de marque : Boston Caps */
     font-size: clamp(2.75rem, 9vw, 5rem);
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-weight: 400;
+    letter-spacing: 0.02em;
     line-height: 1;
-    text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
+    text-transform: uppercase;
 }
 
-.mc-titre--terre { color: var(--mc-terre); }
+.mc-titre--terre { color: var(--terre); }
+.mc-titre--ombre { color: var(--ombre); }
 .mc-titre--herbe { color: var(--mc-herbe); }
 
 .mc-accroche {
@@ -881,7 +1080,7 @@ body > main {
 
 .mc-bloc p {
     margin: 0;
-    font-family: 'Instrument Sans', system-ui, sans-serif;
+    font-family: var(--font-texte);
     line-height: 1.5;
 }
 
@@ -901,7 +1100,11 @@ body > main {
 
 /* Sur l'accueil, la terre continue sous le footer en verre */
 body:has(.mc-accueil) {
-    background: var(--tex-terre) 0 0 / 64px 64px;
+    /* en haut : du ciel (visible au-dessus de la section quand le header est haut, sur mobile) ;
+       en dessous : la terre qui continue sous le footer */
+    background:
+        linear-gradient(var(--mc-ciel-haut), var(--mc-ciel-haut)) 0 0 / 100% 100vh no-repeat,
+        var(--tex-terre) 0 0 / 64px 64px;
 }
 
 body:has(.mc-accueil) .site-footer {
@@ -986,7 +1189,7 @@ body:has(.mc-accueil) .site-footer {
     margin: 2rem auto;
     padding: 2rem;
     text-align: center;
-    font-family: 'Press Start 2P', monospace;    /* monospace si la police ne charge pas */
+    font-family: var(--font-texte);
     background: linear-gradient(#78b7f0, #b6dcfb);  /* ciel */
     box-shadow: 0 0 0 6px #1e1e1e;                  /* contour épais, sans flou */
 }
@@ -1153,5 +1356,1188 @@ body:has(.mc-accueil) .site-footer {
 @media (max-width: 500px) {
     .mc-membres {
         grid-template-columns: 1fr;
+    }
+}
+/* ===================== Page 404 (portail en ruine) ===================== */
+/* Volontairement hors charte (fond violet, police pixel) : sera revu dans un prochain ticket. */
+
+body:has(.mc-404) {
+    background: radial-gradient(ellipse at 50% 35%, #4a1530 0%, #24091a 55%, #120410 100%);
+}
+
+/* footer plus opaque pour rester lisible sur le fond sombre */
+body:has(.mc-404) .site-footer {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.65));
+}
+
+.mc-404 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+    overflow: hidden;
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
+    color: #f3e9ff;
+}
+
+.mc-404__portail {
+    width: min(300px, 70vw);
+    height: auto;
+    filter: drop-shadow(0 0 40px rgba(155, 92, 240, 0.35)) drop-shadow(0 20px 20px rgba(0, 0, 0, 0.5));
+    animation: mc-flotte 5s ease-in-out infinite;
+}
+
+.mc-404__texte {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    max-width: 34rem;
+    text-align: center;
+}
+
+.mc-404__code {
+    margin: 0;
+    font-size: clamp(3rem, 9vw, 5rem);
+    font-weight: 700;
+    line-height: 1;
+    color: #b57bff;
+    text-shadow: 5px 5px 0 #3a1466, 0 0 30px rgba(181, 123, 255, 0.6);
+}
+
+.mc-404__texte h1,
+.mc-404 .mc-bouton {
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
+}
+
+.mc-404__texte h1 {
+    margin: 0;
+    font-size: clamp(1.6rem, 4vw, 2.3rem);
+    font-weight: 600;
+    line-height: 1.2;
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+}
+
+.mc-404__texte p:not(.mc-404__code) {
+    margin: 0;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: #d8c8ea;
+}
+
+/* Particules violettes (petits carrés) qui montent */
+.mc-404__particule {
+    position: absolute;
+    bottom: -10px;
+    left: calc(8% * var(--i));
+    width: 8px;
+    height: 8px;
+    background: #b57bff;
+    box-shadow: 0 0 8px #b57bff;
+    opacity: 0;
+    animation: mc-particule calc(5s + var(--i) * 0.4s) linear infinite;
+    animation-delay: calc(var(--i) * -0.9s);
+}
+
+.mc-404__particule:nth-child(3n) { width: 6px; height: 6px; background: #8a4fe0; }
+.mc-404__particule:nth-child(4n) { background: #e0c3ff; }
+
+@keyframes mc-particule {
+    0%   { transform: translateY(0); opacity: 0; }
+    15%  { opacity: 0.9; }
+    100% { transform: translateY(-110vh) translateX(20px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mc-404__portail,
+    .mc-404__particule { animation: none; }
+}
+
+
+
+/* ===== Commentaires ===== */
+.form-commentaire {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    max-width: 40rem;
+    margin: 1rem 0 2rem;
+}
+
+.form-commentaire div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.form-commentaire button {
+    align-self: flex-start;
+}
+
+.aide {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.commentaire__note {
+    color: #e0a800;
+    letter-spacing: 0.1em;
+}
+
+.commentaire__actions {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.commentaire__actions form {
+    margin: 0;
+}
+
+/* ===== Administration des tags ===== */
+.admin-tags {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+}
+
+.admin-tags__ajout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+}
+
+.admin-tags__table {
+    width: 100%;
+    border-collapse: collapse;   /* une seule bordure entre deux cellules */
+}
+
+.admin-tags__table th,
+.admin-tags__table td {
+    padding: 0.6rem;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.admin-tags__actions {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.admin-tags__actions form {
+    margin: 0;
+}
+/* ===================== Accueil : portail de visite et arbres ===================== */
+
+/* le ciel occupe tout l'écran, les arbres et le portail se posent sur l'herbe */
+.mc-ciel:has(.mc-portail-zone) {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: calc(100vh - 32px); /* laisse voir la bande d'herbe */
+    padding-bottom: 0;
+    box-sizing: border-box;
+}
+
+.mc-ciel:has(.mc-portail-zone) {
+    padding-top: 6.5rem;
+}
+
+.mc-ciel:has(.mc-portail-zone) .mc-hero {
+    gap: 0.6rem;
+}
+
+.mc-ciel:has(.mc-portail-zone) .mc-hero__logo {
+    width: clamp(96px, 13vh, 130px); /* charte : le cube pixelisé dès 96 px */
+    height: auto;
+}
+
+.mc-ciel:has(.mc-portail-zone) .mc-titre {
+    font-size: clamp(2.2rem, min(7vw, 7vh), 4rem);
+}
+
+.mc-ciel:has(.mc-portail-zone) .mc-accroche {
+    font-size: 1.05rem;
+}
+
+.mc-portail-zone {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.mc-portail-message {
+    margin: 0;
+    padding: 0.5rem 1rem;
+    background: rgba(0, 0, 0, 0.55);
+    border: 3px solid #1e1e1e;
+    color: #fff;
+    font-size: 1.2rem;
+    text-align: center;
+    text-shadow: 2px 2px 0 #3f3f3f;
+}
+
+.mc-portail-fleche {
+    margin: 0.3rem 0;
+    color: #fff;
+    font-size: 1.2rem;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+    animation: mc-rebond 1s ease-in-out infinite;
+}
+
+@keyframes mc-rebond {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(6px); }
+}
+
+.mc-portail {
+    display: block;
+    width: min(340px, 38vh, 70vw);
+    margin-bottom: -6px; /* pose le portail sur l'herbe */
+    cursor: pointer;
+    transform-origin: 50% 50%; /* centre du trou du portail */
+    position: relative;
+    transition: transform 0.2s ease;
+    /* Le SVG du portail est très lourd : on le fait rendre une seule fois comme une image
+       (calque à part) pour que le zoom ne le redessine pas à chaque frame. */
+    will-change: transform;
+}
+
+/* Lueur derrière le portail : un halo séparé, pas un filtre sur le SVG (trop coûteux) */
+.mc-portail::before {
+    content: "";
+    position: absolute;
+    inset: 12% 18% 8%;
+    z-index: -1;
+    border-radius: 20%;
+    background: rgba(80, 150, 255, 0.55);
+    filter: blur(28px);
+    animation: mc-lueur 2.5s ease-in-out infinite;
+}
+
+.mc-portail img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: -5%; /* l'image a une marge vide en bas : on pose le cadre sur l'herbe */
+}
+
+.mc-portail:hover,
+.mc-portail:focus-visible {
+    transform: scale(1.05);
+    outline: none;
+}
+
+@keyframes mc-lueur {
+    0%, 100% { opacity: 0.55; transform: scale(1); }
+    50%      { opacity: 1;    transform: scale(1.08); }
+}
+
+.mc-portail--eteint {
+    cursor: default;
+    filter: grayscale(0.8) brightness(0.9);
+}
+
+.mc-portail--eteint::before {
+    display: none;
+}
+
+.mc-portail--eteint:hover {
+    transform: none;
+}
+
+/* --- Les arbres : images carrées animées, le pied de l'arbre est à 4,5 % du bas de l'image --- */
+.mc-arbre {
+    position: absolute;
+    bottom: calc(var(--taille) * -0.045 - 4px); /* pose le pied du tronc sur l'herbe */
+    z-index: 1;
+    width: var(--taille);
+    height: auto;
+    pointer-events: none;
+}
+
+/* À gauche du portail (le plus grand devant, les autres un peu en retrait) */
+.mc-arbre--sapin    { --taille: min(230px, 19vw); left: 0;   z-index: 0; filter: brightness(0.92); }
+.mc-arbre--chene    { --taille: min(300px, 24vw); left: 6%; }
+.mc-arbre--bouleau  { --taille: min(250px, 20vw); left: 19%; z-index: 0; filter: brightness(0.95); }
+
+/* À droite du portail */
+.mc-arbre--erable   { --taille: min(250px, 20vw); right: 19%; z-index: 0; filter: brightness(0.95); }
+.mc-arbre--cerisier { --taille: min(300px, 25vw); right: 5%; }
+.mc-arbre--pommier  { --taille: min(230px, 19vw); right: -1%; z-index: 0; filter: brightness(0.92); }
+
+@media (max-width: 700px) {
+    .mc-arbre--sapin,
+    .mc-arbre--bouleau,
+    .mc-arbre--erable,
+    .mc-arbre--pommier { display: none; }
+    .mc-arbre--chene    { --taille: 38vw; left: -8%; }
+    .mc-arbre--cerisier { --taille: 38vw; right: -8%; }
+}
+
+/* --- L'abeille : traverse le ciel, fait demi-tour et revient --- */
+.mc-abeille {
+    position: absolute;
+    top: 42%;
+    left: 0;
+    z-index: 1;
+    width: min(90px, 8vw);
+    pointer-events: none;
+    animation: mc-vol 24s ease-in-out infinite;
+}
+
+/* Sur mobile, l'abeille est plus grande et vole moins loin (l'écran est étroit) */
+@media (max-width: 700px) {
+    .mc-abeille {
+        width: 17vw;
+        animation-name: mc-vol-mobile;
+    }
+}
+
+@keyframes mc-vol-mobile {
+    0%   { transform: translate(2vw, 0) scaleX(-1); }
+    25%  { transform: translate(30vw, -50px) scaleX(-1); }
+    48%  { transform: translate(78vw, 10px) scaleX(-1); }
+    50%  { transform: translate(78vw, 10px) scaleX(1); }
+    75%  { transform: translate(45vw, -40px) scaleX(1); }
+    98%  { transform: translate(2vw, 0) scaleX(1); }
+    100% { transform: translate(2vw, 0) scaleX(-1); }
+}
+
+.mc-abeille img {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation: mc-bourdonne 1.2s ease-in-out infinite;
+}
+
+/* L'image regarde vers la gauche : on la retourne quand elle vole vers la droite */
+@keyframes mc-vol {
+    0%   { transform: translate(4vw, 0) scaleX(-1); }
+    25%  { transform: translate(35vw, -60px) scaleX(-1); }
+    48%  { transform: translate(86vw, 10px) scaleX(-1); }
+    50%  { transform: translate(86vw, 10px) scaleX(1); }
+    75%  { transform: translate(55vw, -50px) scaleX(1); }
+    98%  { transform: translate(4vw, 0) scaleX(1); }
+    100% { transform: translate(4vw, 0) scaleX(-1); }
+}
+
+@keyframes mc-bourdonne {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mc-abeille,
+    .mc-abeille img { animation: none; }
+    .mc-abeille { transform: translateX(15vw); }
+}
+
+/* ----- Animation d'entrée dans le portail ----- */
+.mc-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+    opacity: 0;
+    background:
+        radial-gradient(circle at 50% 50%, rgba(210, 230, 255, 0.9) 0%, rgba(90, 143, 240, 0.85) 25%, #1f4fb0 60%, #0b2156 100%);
+}
+
+/* le portail peut déborder de la section pendant l'aspiration */
+html:has(.mc-portail) { scrollbar-gutter: stable; }
+body.mc-entree { overflow: hidden; }
+.mc-entree .mc-ciel { overflow: visible; }
+
+.mc-entree .mc-transition {
+    pointer-events: all;
+    animation: mc-voile 1.4s ease-in forwards;
+}
+
+.mc-entree .mc-portail {
+    animation: mc-aspiration 1.4s cubic-bezier(0.55, 0, 0.9, 0.4) forwards;
+}
+
+.mc-entree .mc-hero,
+.mc-entree .mc-portail-message,
+.mc-entree .mc-portail-fleche,
+.mc-entree .site-header {
+    transition: opacity 0.4s ease, transform 0.6s ease;
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+.mc-entree .mc-arbre--sapin,
+.mc-entree .mc-arbre--chene,
+.mc-entree .mc-arbre--bouleau { transition: transform 1.2s ease-in; transform: translateX(-60vw) scale(1.5); }
+.mc-entree .mc-arbre--erable,
+.mc-entree .mc-arbre--cerisier,
+.mc-entree .mc-arbre--pommier { transition: transform 1.2s ease-in; transform: translateX(60vw) scale(1.5); }
+.mc-entree .mc-abeille { transition: opacity 0.4s ease; opacity: 0; }
+
+@keyframes mc-aspiration {
+    0%   { transform: scale(1) rotate(0); }
+    30%  { transform: scale(1.4) rotate(-3deg); }
+    100% { transform: scale(14) rotate(8deg); }
+}
+
+@keyframes mc-voile {
+    0%   { opacity: 0; }
+    45%  { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mc-portail::before,
+    .mc-portail-fleche { animation: none; }
+}
+
+/* ===== Cases à cocher des tags ===== */
+.champ-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 0.5rem;
+    padding: 0.8rem;
+}
+
+.champ-tags legend {
+    font-weight: 600;
+    padding: 0 0.3rem;
+}
+
+.champ-tags__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.8rem;
+    border: 2px solid #ddd;
+    border-radius: 1rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* :has() : la pastille change de couleur quand SA case est cochée */
+.champ-tags__tag:has(input:checked) {
+    border-color: #2a7ae2;
+    background: #e3efff;
+}
+
+/* ===== Exposer une œuvre dans une salle ===== */
+.form-exposer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+    margin: 0.5rem 0 1.5rem;
+}
+
+.form-exposer div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.form-exposer .aide {
+    flex-basis: 100%;   /* le texte d'aide passe sur sa propre ligne */
+}
+/* ===================== Page profil (ambiance blocs, comme l'accueil) ===================== */
+/* Réutilise .mc-ciel, .mc-herbe, .mc-terre, .mc-bloc, .mc-cadre, .mc-inventaire, .mc-bouton, .mc-panneau */
+
+.mc-profil__avatar {
+    width: 128px;
+    height: 128px;
+    object-fit: cover;
+    border: 4px solid #1e1e1e;
+    background: #8B8B8B;
+    box-shadow:
+        inset 4px 4px 0 rgba(255, 255, 255, 0.2),
+        0 8px 0 rgba(0, 0, 0, 0.25);
+    image-rendering: pixelated;
+    animation: mc-flotte 4s ease-in-out infinite;
+}
+
+.mc-profil__nom {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.1;
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+    overflow-wrap: anywhere;
+}
+
+.mc-profil__role {
+    margin: 0;
+    padding: 0.4rem 1.2rem;
+    font-size: 1.1rem;
+}
+
+.mc-profil .mc-accroche {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.mc-profil__section {
+    max-width: 1024px;
+    margin: 0 auto 3.5rem;
+}
+
+.mc-profil__section:last-child {
+    margin-bottom: 0;
+}
+
+.mc-profil__vide {
+    margin: 0 auto;
+    max-width: 32rem;
+    padding: 1rem 1.5rem;
+    background: rgba(30, 20, 14, 0.72);
+    border: 4px solid #1e1e1e;
+    color: #f3ece6;
+    font-style: italic;
+    text-align: center;
+}
+
+/* Salles : un bloc par ligne, cube + infos + bouton */
+.mc-profil__salles,
+.mc-profil__commentaires,
+.mc-profil__oeuvres {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mc-profil__salles,
+.mc-profil__commentaires {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.mc-profil__salle {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.mc-profil__salle div {
+    flex: 1;
+}
+
+.mc-profil__salle .mc-cube {
+    flex-shrink: 0;
+}
+
+.mc-profil__bouton-sm {
+    margin: 0;
+    padding: 0.45rem 1.1rem;
+    font-size: 1rem;
+}
+
+/* Œuvres : grille de cadres en bois */
+.mc-profil__oeuvres {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 1.5rem;
+}
+
+.mc-profil__lien-oeuvre {
+    display: block;
+    text-decoration: none;
+}
+
+.mc-profil__lien-oeuvre:focus-visible .mc-tableau__cadre {
+    outline: 4px solid var(--fond-accent);
+    outline-offset: 2px;
+}
+
+/* Tableau façon "painting" Minecraft : le cadre est l'image resources/images/painting.png
+   (256 px, pixels de 8 px). On ne garde que le bois (x et y de 32 à 224) pour retirer
+   la bordure grise : l'image est agrandie à 256/192 = 133.33 % et centrée.
+   Le bois fait 8 px de chaque côté (32 → 40 et 216 → 224) : le padding de 8/192 = 4.17 %
+   fait recouvrir toute la toile grise (40 → 216) par l'œuvre, il ne reste que le marron. */
+.mc-tableau {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0;
+}
+
+.mc-tableau__cadre {
+    width: 100%;
+    padding: 4.17%;
+    background: url("../images/painting.png") 50% 50% / 133.33% 133.33% no-repeat;
+    image-rendering: pixelated;
+    filter: drop-shadow(6px 6px 0 rgba(0, 0, 0, 0.35));
+    transition: transform 0.15s;
+}
+
+.mc-tableau__cadre img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: #C6C3BB; /* couleur de la toile vierge si l'image manque */
+}
+
+.mc-profil__lien-oeuvre:hover .mc-tableau__cadre {
+    transform: translateY(-4px) rotate(-1deg);
+}
+
+/* Nom de l'œuvre : infobulle d'objet Minecraft (fond violet nuit, bord dégradé violet) */
+.mc-tableau__nom {
+    max-width: 100%;
+    padding: 0.35rem 0.7rem;
+    background: rgba(16, 0, 16, 0.94);
+    border: 2px solid #100010;
+    box-shadow: inset 0 0 0 2px #3A0B8C, inset 0 -4px 0 -2px #25005A;
+    color: #fff;
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-shadow: 2px 2px 0 #3F3F3F;
+    overflow-wrap: anywhere;
+    transition: color 0.15s;
+}
+
+/* Au survol, le nom passe en jaune, comme un objet sélectionné */
+.mc-profil__lien-oeuvre:hover .mc-tableau__nom,
+.mc-profil__lien-oeuvre:focus-visible .mc-tableau__nom {
+    color: #FFFF55;
+    text-shadow: 2px 2px 0 #3F3F15;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mc-profil__lien-oeuvre:hover .mc-tableau__cadre { transform: none; }
+}
+
+/* Commentaires : blocs sombres */
+.mc-profil__commentaires .mc-bloc {
+    gap: 0.4rem;
+}
+
+.mc-profil__commentaires .mc-bloc:hover {
+    transform: none;
+}
+
+.mc-profil__meta {
+    color: var(--fond-accent);
+    font-size: 0.875rem;
+}
+
+.mc-profil__meta strong {
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    .mc-profil__salle {
+        flex-wrap: wrap;
+    }
+
+    .mc-profil .mc-inventaire {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* ===================== Formulaires Minecraft (composants <x-mc.*>) ===================== */
+/* Écran "Créer un nouveau monde" : fond de terre assombri, champs noirs, boutons en pierre.
+   Les cadres viennent des SVG de resources/images/formulaire/SVG (dessinés à l'échelle 2 :
+   1 unité du viewBox = 2 px de l'image). border-image découpe les bords et les garde à
+   épaisseur fixe, le centre ("fill") s'étire à la taille de l'élément. */
+
+.mc-ecran,
+.mc-ecran *,
+.mc-ecran *::before,
+.mc-ecran *::after {
+    box-sizing: border-box; /* les champs à 100 % ne dépassent pas */
+}
+
+/* Toute la page prend le fond de terre assombri : plus de séparation avec le formulaire */
+body:has(.mc-ecran) {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.62)),
+        var(--tex-terre) 0 0 / 64px 64px;
+    image-rendering: pixelated;
+}
+
+/* header et footer en verre plus opaques pour rester lisibles sur le fond sombre */
+body:has(.mc-ecran) .site-header,
+body:has(.mc-ecran) .site-footer {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.65));
+    image-rendering: auto;
+}
+
+.mc-ecran {
+    max-width: 880px;
+    margin: 1.5rem auto 3rem;
+    padding: 0 0 1rem;
+    color: #fff;
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
+}
+
+/* l'attribut hidden doit gagner sur les display: flex / inline-flex des composants */
+.mc-ecran [hidden] {
+    display: none !important;
+}
+
+/* ----- Étapes (un onglet = une section du formulaire) ----- */
+.mc-etape {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+/* sans JavaScript, les onglets d'étapes ne servent à rien : toutes les étapes s'affichent */
+.mc-ecran:not(.mc-ecran--js) .mc-onglets--etapes {
+    display: none;
+}
+
+.mc-etapes__fin {
+    display: contents;
+}
+
+.mc-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    padding: 2rem clamp(1rem, 8%, 80px) 0;
+}
+
+.mc-form__titre {
+    margin: 0;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.6rem;
+    font-weight: 600;
+    text-align: center;
+    text-shadow: 2px 2px 0 #3F3F3F;
+}
+
+.mc-form__champs {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+/* Boutons du bas : côte à côte comme "Créer le nouveau monde" / "Annuler" */
+.mc-form__actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1rem;
+}
+
+/* ----- Onglets (couleurs de onglets-creation.svg) ----- */
+.mc-onglets {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 0 16px;
+    border-bottom: 2px solid #616161;
+    flex-wrap: wrap;
+}
+
+.mc-onglet {
+    flex: 1 1 0;
+    min-width: max-content;
+    margin-top: 10px;
+    padding: 0.7rem 1.25rem;
+    background: rgba(128, 128, 128, 0.45); /* onglet inactif : gris clair comme dans 03-2-plan.svg */
+    border: 2px solid #616161;
+    border-bottom: none;
+    color: #E0E0E0;
+    font-family: inherit;
+    font-size: 1.05rem;
+    text-align: center;
+    text-decoration: none;
+    text-shadow: 2px 2px 0 #3F3F3F;
+    cursor: pointer;
+}
+
+.mc-onglet:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+}
+
+.mc-onglet:hover {
+    color: #FFFFA0;
+}
+
+.mc-onglet--actif {
+    position: relative;
+    margin-top: 0;
+    margin-bottom: -2px; /* recouvre la barre grise, comme dans le SVG */
+    padding-top: 1rem;
+    padding-bottom: calc(0.7rem + 2px);
+    background: rgba(0, 0, 0, 0.67);
+    border-color: #999;
+    color: #fff;
+}
+
+/* petit trait blanc sous le texte de l'onglet actif */
+.mc-onglet--actif::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    width: 52px;
+    height: 3px;
+    background: #fff;
+    transform: translateX(-50%);
+}
+
+/* ----- Champs ----- */
+.mc-champ {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.mc-champ__label {
+    color: #A0A0A0; /* gris des libellés de Minecraft */
+    font-size: 1rem;
+    text-shadow: 2px 2px 0 #282828;
+}
+
+.mc-champ__aide {
+    margin: 0;
+    color: #A0A0A0;
+    font-size: 0.85rem;
+}
+
+.mc-champ__erreur {
+    margin: 0;
+    color: #FF5555; /* rouge "§c" de Minecraft */
+    font-size: 0.9rem;
+    text-shadow: 2px 2px 0 #3F1515;
+}
+
+.mc-input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border-style: solid;
+    border-width: 3px;
+    border-image: url("../images/formulaire/SVG/champ.svg") 6 / 3px stretch; /* sans "fill" : le fond noir reste visible (flèche du select) */
+    background: #000;
+    color: #E0E0E0;
+    caret-color: #fff;
+    color-scheme: dark; /* icône du calendrier des champs date en clair */
+    font-family: inherit;
+    font-size: 1.05rem;
+    outline: none;
+    image-rendering: pixelated;
+}
+
+/* pas de petites flèches sur les champs nombre */
+.mc-input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.mc-input[type="number"]::-webkit-inner-spin-button,
+.mc-input[type="number"]::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+}
+
+.mc-input::placeholder {
+    color: #707070;
+}
+
+.mc-input:focus,
+.mc-input:focus-visible {
+    border-image-source: url("../images/formulaire/SVG/champ-focus.svg");
+}
+
+.mc-input--court {
+    width: 144px;
+    border-image-source: url("../images/formulaire/SVG/coordonnee.svg");
+}
+
+.mc-input--erreur,
+.mc-input--erreur:focus {
+    border-image-source: none; /* "border-image: none" est mal minifié par le build */
+    border-color: #FF5555;
+}
+
+.mc-textarea {
+    min-height: 112px;
+    border-image-source: url("../images/formulaire/SVG/description.svg");
+    resize: vertical;
+}
+
+/* Liste déroulante : même champ + flèche en pixels */
+.mc-select {
+    appearance: none;
+    padding-right: 2.5rem;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 3' shape-rendering='crispEdges'%3E%3Cpath fill='%23E0E0E0' d='M0 0h5v1H4v1H3v1H2V2H1V1H0z'/%3E%3C/svg%3E") right 0.9rem center / 15px 9px no-repeat,
+        #000;
+    cursor: pointer;
+}
+
+.mc-select option {
+    background: #000;
+    color: #E0E0E0;
+}
+
+/* ----- Cases à cocher (case-vide.svg / case-cochee.svg) ----- */
+.mc-cases {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 0.9rem 1.25rem;
+}
+
+.mc-case {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #E0E0E0;
+    cursor: pointer;
+    text-shadow: 2px 2px 0 #282828;
+}
+
+.mc-case__input {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    appearance: none;
+    background: url("../images/formulaire/SVG/case-vide.svg") 0 0 / 100% 100%;
+    image-rendering: pixelated;
+    cursor: pointer;
+}
+
+.mc-case__input:checked {
+    background-image: url("../images/formulaire/SVG/case-cochee.svg");
+}
+
+.mc-case__input:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.mc-case:hover span {
+    color: #FFFFA0;
+}
+
+/* ----- Boutons en pierre (04-bouton.svg et ses états) ----- */
+/* Bords du SVG : 4 unités en haut, à gauche et à droite, 6 en bas (ombre) → 8/8/12/8 px de l'image */
+.mc-bouton-svg {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.4rem 1.25rem;
+    border-style: solid;
+    border-width: 4px 4px 6px 4px;
+    border-image: url("../images/formulaire/SVG/04-bouton.svg") 8 8 12 8 fill / 4px 4px 6px 4px stretch;
+    background: none;
+    color: #fff;
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    text-shadow: 2px 2px 0 #383838;
+    cursor: pointer;
+    image-rendering: pixelated;
+}
+
+.mc-bouton-svg:hover,
+.mc-bouton-svg:focus-visible {
+    border-image-source: url("../images/formulaire/SVG/bouton-survol.svg");
+    color: #FFFFA0;
+    outline: none;
+}
+
+.mc-bouton-svg:active {
+    border-image-source: url("../images/formulaire/SVG/bouton-appuye.svg");
+}
+
+.mc-bouton-svg:disabled,
+.mc-bouton-svg[aria-disabled="true"] {
+    border-image-source: url("../images/formulaire/SVG/bouton-inactif.svg");
+    color: #A0A0A0;
+    text-shadow: none;
+    cursor: not-allowed;
+}
+
+.mc-bouton-svg--large {
+    width: 100%;
+}
+
+/* ----- Envoi de fichier : bouton "Parcourir…" + nom du fichier ----- */
+.mc-fichier {
+    display: grid;
+    grid-template-columns: minmax(140px, 30%) 1fr;
+    gap: 1rem;
+    cursor: pointer;
+}
+
+.mc-fichier__nom {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: #A0A0A0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.mc-fichier:hover .mc-fichier__bouton {
+    border-image-source: url("../images/formulaire/SVG/bouton-survol.svg");
+    color: #FFFFA0;
+}
+
+/* l'input reste accessible au clavier mais invisible : c'est le label qui sert de bouton */
+.mc-fichier__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.mc-fichier:has(.mc-fichier__input:focus-visible) .mc-fichier__bouton {
+    border-image-source: url("../images/formulaire/SVG/bouton-survol.svg");
+    color: #FFFFA0;
+}
+
+/* ----- Message de succès (vert "§a" de Minecraft) ----- */
+.mc-form__message {
+    margin: 0;
+    padding: 0.6rem 1rem;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid #55FF55;
+    color: #55FF55;
+    text-align: center;
+    text-shadow: 2px 2px 0 #153F15;
+}
+
+.mc-ecran a:not(.mc-bouton-svg):not(.mc-onglet) {
+    color: #FFFFA0;
+}
+
+/* ----- Groupe de champs (fieldset) ----- */
+.mc-groupe {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    margin: 0;
+    padding: 1rem 1.1rem 1.1rem;
+    border: 2px solid #616161;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.mc-groupe legend {
+    padding: 0 0.4rem;
+}
+
+/* Une œuvre à placer : case + miniature, puis X et Y */
+.mc-ligne-oeuvre {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: end;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 2px solid rgba(97, 97, 97, 0.5);
+}
+
+.mc-ligne-oeuvre:last-of-type {
+    border-bottom: none;
+}
+
+.mc-ligne-oeuvre .mc-case {
+    align-self: center;
+}
+
+.mc-ligne-oeuvre .mc-input--court {
+    width: 110px;
+}
+
+.mc-case__texte {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.mc-case__miniature {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border: 2px solid #101010;
+    outline: 2px solid #AAA;
+}
+
+/* Grande zone noire d'aperçu sous le bouton Parcourir (maquette 03-2-plan) */
+.mc-fichier__zone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    height: clamp(180px, 40vw, 340px);
+    padding: 6px;
+    resize: none;
+}
+
+.mc-fichier__zone img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Image actuelle (plan, avatar, image d'œuvre) au-dessus du bouton Parcourir */
+.mc-fichier__apercu {
+    display: block;
+    max-width: 260px;
+    max-height: 200px;
+    object-fit: contain;
+    border: 3px solid #101010;
+    outline: 2px solid #AAA;
+    background: #000;
+}
+
+@media (max-width: 600px) {
+    .mc-ecran {
+        margin: 1rem 0.5rem 2rem;
+    }
+
+    .mc-fichier {
+        grid-template-columns: 1fr;
+    }
+
+    .mc-input--court {
+        width: 100%;
+    }
+
+    .mc-ligne-oeuvre {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .mc-ligne-oeuvre .mc-case {
+        grid-column: 1 / -1;
+    }
+
+    .mc-ligne-oeuvre .mc-input--court {
+        width: 100%;
     }
 }
