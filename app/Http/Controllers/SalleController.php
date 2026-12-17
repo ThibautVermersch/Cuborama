@@ -100,7 +100,7 @@ class SalleController extends Controller
                 'nom'         => $donnees['nom'],
                 'theme'       => $donnees['theme'],
                 'description' => $donnees['description'],
-                'plan_url'    => Storage::url($chemin),
+                'plan_url'    => $chemin,   // chemin relatif, comme les images des œuvres
             ]);
             $salle->entree = false;   // la salle d'entrée est unique, elle n'est jamais créée ici
             $salle->save();
@@ -179,7 +179,7 @@ class SalleController extends Controller
 
         $donnees = $request->validate($regles, [], $attributs);
 
-        $ancienPlan = $salle->plan_url;
+        $ancienPlan = $salle->cheminPlan();
 
         // 4. Tout est enregistré ensemble, ou rien
         DB::transaction(function () use ($request, $donnees, $cochees, $salle) {
@@ -204,7 +204,7 @@ class SalleController extends Controller
 
             if ($request->hasFile('plan')) {
                 $chemin = $request->file('plan')->store('plans', 'public');
-                $salle->plan_url = Storage::url($chemin);
+                $salle->plan_url = $chemin;
             }
 
             $salle->save();
@@ -227,8 +227,10 @@ class SalleController extends Controller
         });
 
         // 5. Ancien plan supprimé seulement si un nouveau l'a remplacé
-        if ($request->hasFile('plan') && Str::startsWith($ancienPlan, '/storage/')) {
-            Storage::disk('public')->delete(Str::after($ancienPlan, '/storage/'));
+        // (seuls les plans envoyés par le formulaire, dans "plans/", sont effacés :
+        //  les images de démo sont partagées entre plusieurs salles)
+        if ($request->hasFile('plan') && Str::startsWith($ancienPlan, 'plans/')) {
+            Storage::disk('public')->delete($ancienPlan);
         }
 
         return redirect()
@@ -248,7 +250,7 @@ class SalleController extends Controller
         }
 
         $nom = $salle->nom;
-        $planUrl = $salle->plan_url;
+        $cheminPlan = $salle->cheminPlan();
 
         DB::transaction(function () use ($salle) {
             // Les œuvres ne sont pas supprimées : elles redeviennent libres
@@ -263,8 +265,8 @@ class SalleController extends Controller
         });
 
         // Le fichier du plan n'est effacé qu'une fois la suppression réussie
-        if (Str::startsWith($planUrl, '/storage/')) {
-            Storage::disk('public')->delete(Str::after($planUrl, '/storage/'));
+        if (Str::startsWith($cheminPlan, 'plans/')) {
+            Storage::disk('public')->delete($cheminPlan);
         }
 
         return redirect()
