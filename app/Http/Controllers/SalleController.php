@@ -31,11 +31,20 @@ class SalleController extends Controller
      */
     public function show(Salle $salle): View
     {
+        Gate::allows('gererParcours', $salle);
         $salle->load(['oeuvres', 'suivantes', 'precedentes']);
 
+        $sallesAjoutables = Gate::allows('update', $salle)
+            ? Salle::where('id', '!=', $salle->id)
+                ->whereNotIn('id', $salle->suivantes->pluck('id'))
+                ->orderBy('nom')
+                ->get()
+            : collect();
+
         return view('salles.show', [
-            'title' => $salle->nom,
-            'salle' => $salle,
+            'title'            => $salle->nom,
+            'salle'            => $salle,
+            'sallesAjoutables' => $sallesAjoutables,
         ]);
     }
 
@@ -44,7 +53,7 @@ class SalleController extends Controller
         Gate::authorize('create', Salle::class);
         return view('salles.create', [
             'title'        => 'Créer une salle',
-            'salles'       => Salle::orderBy('nom')->get(),
+            'salles' => Salle::orderBy('nom')->get(),
             'oeuvresLibres' => Oeuvre::whereNull('salle_id')->orderBy('nom')->get(),
         ]);
     }
@@ -117,6 +126,10 @@ class SalleController extends Controller
 
             return $salle;
         });
+        $salle->entree = false;
+        $salle->commissaire_id = $request->user()->id;   // le créateur devient propriétaire
+        $salle->editable = true;                          // modifiable par son commissaire dès la création
+        $salle->save();
 
         return redirect()
             ->route('salles.show', $salle)
@@ -136,7 +149,7 @@ class SalleController extends Controller
             'title'              => 'Modifier la salle ' . $salle->nom,
             'salle'              => $salle,
             // toutes les salles sauf celle-ci (une salle ne peut pas être sa propre suivante)
-            'salles'             => Salle::where('id', '!=', $salle->id)->orderBy('nom')->get(),
+            'salles' => Salle::where('id', '!=', $salle->id)->orderBy('nom')->get(),
             // œuvres de cette salle + œuvres libres
             'oeuvresDisponibles' => Oeuvre::whereNull('salle_id')
                 ->orWhere('salle_id', $salle->id)
@@ -299,5 +312,41 @@ class SalleController extends Controller
         return redirect()
             ->route('salles.show', $salle)
             ->with('success', 'La salle « ' . $salle->nom . ' » est maintenant la salle d\'entrée.');
+    }
+
+    /**
+     * Ajoute une salle suivante : POST /salles/{salle}/suivantes
+     */
+    public function ajouterSuivante(Request $request, Salle $salle): RedirectResponse
+    {
+        Gate::authorize('gerer-parcours', $salle);
+
+        $donnees = $request->validate([
+            'suivante_id' => ['required', 'integer', 'exists:salles,id', Rule::notIn([$salle->id])],
+        ], [
+            'suivante_id.required' => 'Choisissez une salle.',
+            'suivante_id.exists'   => 'Cette salle n\'existe pas.',
+            'suivante_id.not_in'   => 'Une salle ne peut pas être sa propre suivante.',
+        ]);
+
+        $salle->suivantes()->syncWithoutDetaching([$donnees['suivante_id']]);
+
+        return redirect()
+            ->route('salles.show', $salle)
+            ->with('success', 'Le lien a été ajouté au parcours.');
+    }
+
+    /**
+     * Retire une salle suivante : DELETE /salles/{salle}/suivantes/{suivante}
+     */
+    public function retirerSuivante(Salle $salle, Salle $suivante): RedirectResponse
+    {
+        Gate::authorize('gerer-parcours', $salle);
+
+        $salle->suivantes()->detach($suivante->id);
+
+        return redirect()
+            ->route('salles.show', $salle)
+            ->with('success', 'Le lien a été retiré du parcours.');
     }
 }

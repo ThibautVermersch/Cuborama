@@ -55,6 +55,12 @@ Route::middleware('auth')->group(function () {
     Route::patch('/salles/{salle}/entree', [SalleController::class, 'definirEntree'])
         ->whereNumber('salle')
         ->name('salles.definir-entree');
+    Route::post('/salles/{salle}/suivantes', [SalleController::class, 'ajouterSuivante'])
+        ->whereNumber('salle')
+        ->name('salles.suivantes.store');
+    Route::delete('/salles/{salle}/suivantes/{suivante}', [SalleController::class, 'retirerSuivante'])
+        ->whereNumber(['salle', 'suivante'])
+        ->name('salles.suivantes.destroy');
 
     // ----- Commentaires -----
     Route::post('/oeuvres/{oeuvre}/commentaires', [CommentaireController::class, 'store'])
