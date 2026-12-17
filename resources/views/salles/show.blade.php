@@ -14,6 +14,10 @@
         </section>
 
         <x-salle.navigation :suivantes="$salle->suivantes" :precedentes="$salle->precedentes" />
+
+        @can('gererParcours', $salle)
+            <x-salle.gestion-parcours :salle="$salle" :disponibles="$sallesAjoutables" />
+        @endcan
         @can('create', App\Models\Salle::class)
             <a href="{{ route('salles.create') }}">Créer une salle</a>
         @endcan
