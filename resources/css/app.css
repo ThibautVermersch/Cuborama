@@ -2153,8 +2153,8 @@ body:has(.mc-ecran) {
     image-rendering: pixelated;
 }
 
-/* header et footer en verre plus opaques pour rester lisibles sur le fond sombre */
-body:has(.mc-ecran) .site-header,
+/* footer en verre plus opaque pour rester lisible sur le fond sombre
+   (pas le header : ses cases d'inventaire ont leur propre fond, un fond blanc les entoure d'un contour) */
 body:has(.mc-ecran) .site-footer {
     background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.65));
     image-rendering: auto;

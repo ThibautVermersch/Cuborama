@@ -15,6 +15,9 @@ fi
 npm run build
 sudo fixRights $LOGNAME
 if [ -f "./.env" ] ; then
+  # Applique les migrations qui manquent dans la base du serveur (ne supprime aucune donnée).
+  # --force : obligatoire en production, sinon Laravel demande une confirmation.
+  php artisan migrate --force
   php artisan view:clear
   php artisan cache:clear
   php artisan config:clear
