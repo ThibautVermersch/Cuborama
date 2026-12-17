@@ -2704,3 +2704,60 @@ body:has(.mc-ecran) .site-footer {
     clip-path: inset(50%);
     white-space: nowrap;
 }
+
+/* ===================== Œuvres : galerie (liste) et fiche (show) ===================== */
+/* Réutilise l'ambiance de l'accueil (.mc-ciel, .mc-herbe, .mc-terre), les tableaux du
+   profil (.mc-tableau, cadre painting.png) et les composants de formulaire (.mc-*). */
+
+/* ----- Galerie ----- */
+.mc-galerie__message {
+    max-width: 1024px;
+    margin: 0 auto 2rem;
+}
+
+.mc-galerie__grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2.5rem 1.75rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.mc-galerie__oeuvre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.mc-galerie__oeuvre .mc-profil__lien-oeuvre {
+    width: 100%;
+}
+
+/* Infobulle sous le tableau : nom, auteur en gris, salle en vert (ou rouge) */
+.mc-galerie__auteur,
+.mc-galerie__salle {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+.mc-galerie__auteur {
+    color: #AAAAAA;
+}
+
+.mc-galerie__salle {
+    color: #55FF55;
+    text-shadow: 2px 2px 0 #153F15;
+}
+
+.mc-galerie__salle--non {
+    color: #FF5555;
+    text-shadow: 2px 2px 0 #3F1515;
+}
+
+/* Le survol de la carte ne doit pas passer l'auteur et la salle en jaune */
+.mc-profil__lien-oeuvre:hover .mc-galerie__auteur { color: #AAAAAA; text-shadow: 2px 2px 0 #2A2A2A; }
