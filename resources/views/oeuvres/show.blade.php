@@ -38,6 +38,64 @@
             <p>Aucun tag.</p>
         @endforelse
 
+            <h2 id="exposition">Exposition</h2>
+
+            @if ($oeuvre->salle !== null)
+                {{-- ----- L'oeuvre est exposée ----- --}}
+                <p>
+                    Exposée dans la salle <strong>{{ $oeuvre->salle->nom }}</strong>
+                    (position : {{ $oeuvre->coord_x }} % / {{ $oeuvre->coord_y }} %).
+                </p>
+
+                @can('retirer', $oeuvre)
+                    <form action="{{ route('oeuvres.retirer', $oeuvre) }}" method="POST"
+                          onsubmit="return confirm('Retirer cette œuvre de sa salle ? Elle ne sera plus visible dans la visite.')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit">Retirer de la salle</button>
+                    </form>
+                @endcan
+            @else
+                {{-- ----- L'oeuvre n'est pas exposée ----- --}}
+                <p>Cette œuvre n'est exposée dans aucune salle.</p>
+
+                @if ($sallesPossibles->isNotEmpty())
+                    <form action="{{ route('oeuvres.exposer', $oeuvre) }}" method="POST" class="form-exposer">
+                        @csrf
+
+                        <div>
+                            <label for="salle_id">Salle</label>
+                            <select id="salle_id" name="salle_id" required>
+                                @foreach ($sallesPossibles as $salle)
+                                    <option value="{{ $salle->id }}" @selected((string) old('salle_id') === (string) $salle->id)>
+                                        {{ $salle->nom }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            @error('salle_id') <p class="erreur">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label for="coord_x">Position horizontale (%)</label>
+                            <input type="number" id="coord_x" name="coord_x" min="0" max="100" step="1"
+                                   value="{{ old('coord_x', 50) }}" required>
+                            @error('coord_x') <p class="erreur">{{ $message }}</p> @enderror
+                        </div>
+
+                        <div>
+                            <label for="coord_y">Position verticale (%)</label>
+                            <input type="number" id="coord_y" name="coord_y" min="0" max="100" step="1"
+                                   value="{{ old('coord_y', 50) }}" required>
+                            @error('coord_y') <p class="erreur">{{ $message }}</p> @enderror
+                        </div>
+
+                        <p class="aide">0 % = bord gauche / haut, 50 % = centre, 100 % = bord droit / bas.</p>
+
+                        <button type="submit">Exposer dans cette salle</button>
+                    </form>
+                @endif
+            @endif
+
             <h2 id="avis">Avis</h2>
             @auth
                 <form action="{{ route('oeuvres.avis', $oeuvre) }}" method="POST" class="avis">
