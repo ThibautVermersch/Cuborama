@@ -1371,3 +1371,22 @@ body:has(.mc-404) .site-footer {
     border-color: #2a7ae2;
     background: #e3efff;
 }
+
+/* ===== Exposer une œuvre dans une salle ===== */
+.form-exposer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+    margin: 0.5rem 0 1.5rem;
+}
+
+.form-exposer div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.form-exposer .aide {
+    flex-basis: 100%;   /* le texte d'aide passe sur sa propre ligne */
+}
