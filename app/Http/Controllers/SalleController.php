@@ -41,6 +41,7 @@ class SalleController extends Controller
 
     public function create(): View
     {
+        Gate::authorize('create', Salle::class);
         return view('salles.create', [
             'title'        => 'Créer une salle',
             'salles'       => Salle::orderBy('nom')->get(),
@@ -50,6 +51,7 @@ class SalleController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        Gate::authorize('create', Salle::class);
         // 1. Œuvres cochées dans le formulaire (on ne garde que les ids valides)
         $cochees = collect($request->input('oeuvres', []))
             ->filter(fn ($o, $id) => is_numeric($id) && is_array($o) && ! empty($o['ajouter']))
