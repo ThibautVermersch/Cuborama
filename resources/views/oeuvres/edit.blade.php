@@ -56,6 +56,7 @@
             <input type="file" id="thumbnail" name="thumbnail" accept="image/*">
             @error('thumbnail') <p class="erreur">{{ $message }}</p> @enderror
         </div>
+        @include('oeuvres.champ-tags', ['tagsCoches' => $oeuvre->tags->pluck('id')->all()])
 
         <button type="submit">Enregistrer les modifications</button>
         <a href="{{ route('oeuvres.show', $oeuvre) }}">Annuler</a>

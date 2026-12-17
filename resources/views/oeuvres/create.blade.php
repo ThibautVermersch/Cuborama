@@ -54,7 +54,7 @@
             <input type="file" id="thumbnail" name="thumbnail" accept="image/*" required>
             @error('thumbnail') <p class="erreur">{{ $message }}</p> @enderror
         </div>
-
+        @include('oeuvres.champ-tags')
         <button type="submit">Créer l'œuvre</button>
     </form>
 @endsection

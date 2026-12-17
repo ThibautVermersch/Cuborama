@@ -51,6 +51,9 @@ Route::middleware('auth')->group(function () {
     Route::put('/salles/{salle}', [SalleController::class, 'update'])
         ->whereNumber('salle')
         ->name('salles.update');
+    Route::delete('/salles/{salle}', [SalleController::class, 'destroy'])
+        ->whereNumber('salle')
+        ->name('salles.destroy');
     // ----- Commentaires -----
     Route::post('/oeuvres/{oeuvre}/commentaires', [CommentaireController::class, 'store'])
         ->whereNumber('oeuvre')
