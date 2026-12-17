@@ -10,6 +10,13 @@ export default defineConfig({
                 'resources/css/test-vite.css', 'resources/js/test-vite.js'],
             refresh: true,
             fonts: [
+                // Polices de la page 404 (hors charte pour l'instant)
+                bunny('Instrument Sans', {
+                    weights: [400],
+                }),
+                bunny('Pixelify Sans', {
+                    weights: [600, 700],
+                }),
                 bunny('Redacted Script', {
                     weights: [400],
                 }),

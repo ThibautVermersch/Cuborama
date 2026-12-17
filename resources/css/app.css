@@ -1292,9 +1292,10 @@ body:has(.mc-accueil) .site-footer {
     }
 }
 /* ===================== Page 404 (portail en ruine) ===================== */
+/* Volontairement hors charte (fond violet, police pixel) : sera revu dans un prochain ticket. */
 
 body:has(.mc-404) {
-    background: radial-gradient(ellipse at 50% 35%, #2c3d31 0%, var(--fond-sombre) 55%, #0f1712 100%);
+    background: radial-gradient(ellipse at 50% 35%, #4a1530 0%, #24091a 55%, #120410 100%);
 }
 
 /* header et footer plus opaques pour rester lisibles sur le fond sombre */
@@ -1314,8 +1315,8 @@ body:has(.mc-404) .site-footer {
     margin: 0 auto;
     padding: 2rem 1rem 3rem;
     overflow: hidden;
-    font-family: var(--mc-pixel);
-    color: var(--fond-creme);
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
+    color: #f3e9ff;
 }
 
 .mc-404__portail {
@@ -1339,8 +1340,13 @@ body:has(.mc-404) .site-footer {
     font-size: clamp(3rem, 9vw, 5rem);
     font-weight: 700;
     line-height: 1;
-    color: var(--fond-accent);
-    text-shadow: 5px 5px 0 var(--herbe-sombre), 0 0 30px rgba(201, 239, 153, 0.45);
+    color: #b57bff;
+    text-shadow: 5px 5px 0 #3a1466, 0 0 30px rgba(181, 123, 255, 0.6);
+}
+
+.mc-404__texte h1,
+.mc-404 .mc-bouton {
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
 }
 
 .mc-404__texte h1 {
@@ -1353,10 +1359,10 @@ body:has(.mc-404) .site-footer {
 
 .mc-404__texte p:not(.mc-404__code) {
     margin: 0;
-    font-family: var(--font-texte);
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 1.1rem;
     line-height: 1.5;
-    color: #d9e3d3;
+    color: #d8c8ea;
 }
 
 /* Particules violettes (petits carrés) qui montent */
