@@ -343,7 +343,7 @@ a {
     }
 }
 
-/* ===================== Footer (liquid glass) ===================== */
+/* ===================== Footer (panneau d'inventaire Minecraft) ===================== */
 
 /* Le footer reste en bas même quand la page est courte */
 body {
@@ -356,23 +356,24 @@ body > main {
     flex: 1;
 }
 
+/* Le panneau : gris de l'inventaire, bord noir et relief clair en haut à gauche / sombre en bas à droite.
+   Il est opaque : il reste lisible sur tous les fonds (ciel, terre, Nether, End…). */
 .site-footer {
+    position: relative;
+    z-index: 3;
+    box-sizing: border-box;
     max-width: 1100px;
     width: calc(100% - 1.5rem);
     margin: 3rem auto 0.75rem;
-    padding: 1.5rem 1.75rem 1rem;
-    border-radius: 1.75rem;
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    background:
-        linear-gradient(160deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.15));
-    backdrop-filter: blur(18px) saturate(180%);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    padding: 1.25rem 1.5rem 1rem;
+    background: #C6C6C6;
+    border: 3px solid #1d1f18;
     box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.1),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.05);
-    color: var(--fond-sombre);
-    box-sizing: border-box;
+        inset 4px 4px 0 #FFFFFF,
+        inset -4px -4px 0 #555555,
+        0 8px 0 rgba(0, 0, 0, 0.35);
+    color: #3F3F3F; /* gris foncé des textes de l'inventaire */
+    image-rendering: pixelated;
 }
 
 .site-footer__haut {
@@ -386,70 +387,112 @@ body > main {
 .site-footer__marque {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.9rem;
     color: inherit;
     text-decoration: none;
 }
 
-.site-footer__marque img {
-    width: 48px;
-    height: 48px;
+/* Le logo dans une case d'inventaire (creusée) */
+.site-footer__case {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: #8B8B8B;
+    box-shadow: inset 3px 3px 0 #373737, inset -3px -3px 0 #FFFFFF;
 }
 
-.site-footer__marque span {
+.site-footer__case img {
+    width: 44px;
+    height: 44px;
+}
+
+.site-footer__marque:hover .site-footer__case {
+    background: #A0A0A0; /* case survolée, comme dans le jeu */
+}
+
+.site-footer__marque > span:last-child {
     display: flex;
     flex-direction: column;
 }
 
 .site-footer__nom {
+    color: #3F3F3F;
     font-family: var(--font-marque);
     font-weight: 400;
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     letter-spacing: 0.02em;
     text-transform: uppercase;
 }
 
 .site-footer__marque small {
-    color: #555;
-    font-size: 0.85rem;
+    color: #555555;
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
+    font-size: 0.9rem;
 }
 
+/* Les liens : boutons en pierre, comme ceux des formulaires (04-bouton.svg et ses états) */
 .site-footer__nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem;
+    gap: 0.5rem;
 }
 
 .site-footer__nav a {
-    padding: 0.4rem 0.9rem;
-    border-radius: 999px;
-    color: var(--fond-sombre);
-    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0.3rem 1rem;
+    border-style: solid;
+    border-width: 4px 4px 6px 4px;
+    border-image: url("../images/formulaire/SVG/04-bouton.svg") 8 8 12 8 fill / 4px 4px 6px 4px stretch;
+    color: #FFFFFF;
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
+    font-weight: 600;
     text-decoration: none;
-    transition: background 0.2s ease, box-shadow 0.2s ease;
+    text-shadow: 2px 2px 0 #383838;
 }
 
-.site-footer__nav a:hover {
-    background: rgba(255, 255, 255, 0.6);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 2px 8px rgba(0, 0, 0, 0.08);
+.site-footer__nav a:hover,
+.site-footer__nav a:focus-visible {
+    border-image-source: url("../images/formulaire/SVG/bouton-survol.svg");
+    color: #FFFFA0;
+    outline: none;
 }
 
+.site-footer__nav a:active {
+    border-image-source: url("../images/formulaire/SVG/bouton-appuye.svg");
+}
+
+/* Bas du panneau : séparateur creusé, puis les mentions */
 .site-footer__bas {
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1.25rem;
-    padding-top: 0.9rem;
-    border-top: 1px solid rgba(0, 0, 0, 0.08);
-    color: #666;
-    font-size: 0.85rem;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1.1rem;
+    padding-top: 0.8rem;
+    border-top: 2px solid #8B8B8B;
+    box-shadow: inset 0 2px 0 #FFFFFF;
+    color: #555555;
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
+    font-size: 0.9rem;
 }
 
 .site-footer__bas p {
     margin: 0;
+}
+
+.site-footer__mention {
+    color: #3F3F3F;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.site-footer__mention:hover,
+.site-footer__mention:focus-visible {
+    color: #000000;
 }
 
 @media (max-width: 640px) {
@@ -876,6 +919,7 @@ body > main {
     width: var(--largeur);
     height: auto;
     pointer-events: none;
+    will-change: transform; /* la dérive ne redessine pas le nuage à chaque image */
     animation-name: mc-derive;
     animation-timing-function: linear;
     animation-iteration-count: infinite;
@@ -1109,7 +1153,6 @@ body:has(.mc-accueil) {
 
 body:has(.mc-accueil) .site-footer {
     margin-top: 0;
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.6));
 }
 
 /* ----- Exemples d'œuvres (cadres en bois) ----- */
@@ -1365,10 +1408,6 @@ body:has(.mc-404) {
     background: radial-gradient(ellipse at 50% 35%, #4a1530 0%, #24091a 55%, #120410 100%);
 }
 
-/* footer plus opaque pour rester lisible sur le fond sombre */
-body:has(.mc-404) .site-footer {
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.65));
-}
 
 .mc-404 {
     position: relative;
@@ -1502,41 +1541,6 @@ body:has(.mc-404) .site-footer {
 }
 
 /* ===== Administration des tags ===== */
-.admin-tags {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 1.5rem 1rem;
-}
-
-.admin-tags__ajout {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 1.5rem;
-}
-
-.admin-tags__table {
-    width: 100%;
-    border-collapse: collapse;   /* une seule bordure entre deux cellules */
-}
-
-.admin-tags__table th,
-.admin-tags__table td {
-    padding: 0.6rem;
-    border-bottom: 1px solid #ddd;
-    text-align: left;
-}
-
-.admin-tags__actions {
-    display: flex;
-    gap: 0.8rem;
-    align-items: center;
-}
-
-.admin-tags__actions form {
-    margin: 0;
-}
 /* ===================== Accueil : portail de visite et arbres ===================== */
 
 /* le ciel occupe tout l'écran, les arbres et le portail se posent sur l'herbe */
@@ -2153,12 +2157,6 @@ body:has(.mc-ecran) {
     image-rendering: pixelated;
 }
 
-/* footer en verre plus opaque pour rester lisible sur le fond sombre
-   (pas le header : ses cases d'inventaire ont leur propre fond, un fond blanc les entoure d'un contour) */
-body:has(.mc-ecran) .site-footer {
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.65));
-    image-rendering: auto;
-}
 
 .mc-ecran {
     max-width: 880px;
@@ -2616,4 +2614,1355 @@ body:has(.mc-ecran) .site-footer {
     .mc-ligne-oeuvre .mc-input--court {
         width: 100%;
     }
+
+    /* Photo de membre dans un cadre "painting" (le cadre vient de .mc-tableau__cadre) */
+    .mc-membre__cadre {
+        --taille: 140px;                         /* seule valeur à changer pour agrandir/réduire */
+        box-sizing: border-box;
+        width: var(--taille);                    /* remplace le width: 100% des œuvres */
+        padding: calc(var(--taille) * 0.0417);   /* épaisseur du bois : 8/192, comme pour les œuvres */
+    }
+
+    /* Le cadre est en pixel art (pixelated hérité de .mc-tableau__cadre), pas la photo */
+    .mc-membre__cadre img {
+        image-rendering: auto;
+    }
+}
+
+/* ===================== Gestion des tags : "progrès" Minecraft ===================== */
+/* Chaque tag est une notification "Progrès réalisé !" : cadre sombre, case d'inventaire
+   avec le nombre d'œuvres en emojis, titre jaune et nom du tag en blanc. */
+
+.mc-progres-liste {
+    max-width: 880px;
+    margin: -1rem auto 3rem;
+    padding: 0 clamp(1rem, 8%, 80px);
+    box-sizing: border-box; /* même largeur que le formulaire au-dessus */
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
+}
+
+.mc-progres-liste *,
+.mc-progres-liste *::before,
+.mc-progres-liste *::after {
+    box-sizing: border-box;
+}
+
+.mc-progres-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mc-progres {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+        "icone texte"
+        "actions actions";
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding: 0.8rem 0.9rem;
+    background: #212121;
+    border: 2px solid #000;
+    box-shadow:
+        inset 2px 2px 0 #555,          /* liseré clair du cadre */
+        inset -2px -2px 0 #0E0E0E,
+        0 6px 0 rgba(0, 0, 0, 0.35);
+    color: #fff;
+    transition: transform 0.15s;
+}
+
+.mc-progres:hover {
+    transform: translateY(-3px);
+}
+
+/* Case d'inventaire (comme .mc-slot de l'accueil) */
+.mc-progres__icone {
+    grid-area: icone;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 52px;
+    height: 52px;
+    padding: 0 6px;
+    background: #8B8B8B;
+    box-shadow: inset 3px 3px 0 #373737, inset -3px -3px 0 #fff;
+    font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+    font-size: 1.5rem;
+    line-height: 1;
+    letter-spacing: -0.05em;
+}
+
+.mc-progres__texte {
+    grid-area: texte;
+    min-width: 0;
+}
+
+.mc-progres__titre {
+    margin: 0;
+    color: #FFFF55; /* jaune "§e" des progrès */
+    font-size: 0.95rem;
+    text-shadow: 2px 2px 0 #3F3F15;
+}
+
+.mc-progres__nom {
+    margin: 0.15rem 0 0;
+    color: #fff;
+    font-family: inherit;
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-shadow: 2px 2px 0 #3F3F3F;
+    overflow-wrap: anywhere;
+}
+
+.mc-progres__actions {
+    grid-area: actions;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+}
+
+.mc-progres__actions form {
+    display: grid;
+    margin: 0;
+}
+
+/* Petit bouton en pierre pour les actions des tags */
+.mc-bouton-svg--petit {
+    min-height: 34px;
+    padding: 0.2rem 0.75rem;
+    font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mc-progres:hover { transform: none; }
+}
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.mc-lecteur-ecran {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ===================== Œuvres : galerie (liste) et fiche (show) ===================== */
+/* Réutilise l'ambiance de l'accueil (.mc-ciel, .mc-herbe, .mc-terre), les tableaux du
+   profil (.mc-tableau, cadre painting.png) et les composants de formulaire (.mc-*). */
+
+/* ----- Galerie ----- */
+.mc-galerie__message {
+    max-width: 1024px;
+    margin: 0 auto 2rem;
+}
+
+.mc-galerie__grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2.5rem 1.75rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.mc-galerie__oeuvre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.mc-galerie__oeuvre .mc-profil__lien-oeuvre {
+    width: 100%;
+}
+
+/* Infobulle sous le tableau : nom, auteur en gris, salle en vert (ou rouge) */
+.mc-galerie__auteur,
+.mc-galerie__salle {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+.mc-galerie__auteur {
+    color: #AAAAAA;
+}
+
+.mc-galerie__salle {
+    color: #55FF55;
+    text-shadow: 2px 2px 0 #153F15;
+}
+
+.mc-galerie__salle--non {
+    color: #FF5555;
+    text-shadow: 2px 2px 0 #3F1515;
+}
+
+/* Le survol de la carte ne doit pas passer l'auteur et la salle en jaune */
+.mc-profil__lien-oeuvre:hover .mc-galerie__auteur { color: #AAAAAA; text-shadow: 2px 2px 0 #2A2A2A; }
+
+/* ----- Fiche d'une œuvre : vitrine dans le ciel ----- */
+.mc-fiche__vitrine {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 2.5rem;
+    max-width: 1024px;
+    margin: 0 auto;
+}
+
+.mc-fiche__tableau .mc-tableau__cadre img {
+    aspect-ratio: auto;   /* on garde les proportions de l'œuvre */
+    max-height: 70vh;
+    object-fit: contain;
+    background: #C6C3BB;
+}
+
+/* Infobulle d'objet Minecraft (même style que le nom des tableaux, en plus grand) */
+.mc-infobulle {
+    padding: 1rem 1.2rem 1.1rem;
+    background: rgba(16, 0, 16, 0.94);
+    border: 3px solid #100010;
+    box-shadow: inset 0 0 0 3px #3A0B8C, 0 8px 0 rgba(0, 0, 0, 0.3);
+    color: #fff;
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
+    text-shadow: 2px 2px 0 #3F3F3F;
+}
+
+.mc-infobulle__nom {
+    margin: 0;
+    color: #55FFFF; /* nom d'objet renommé (aqua) */
+    font-family: inherit;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-weight: 700;
+    line-height: 1.15;
+    text-shadow: 2px 2px 0 #153F3F;
+    overflow-wrap: anywhere;
+}
+
+.mc-infobulle__gris {
+    margin: 0.3rem 0 0;
+    color: #AAAAAA;
+}
+
+.mc-infobulle__infos {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 0.9rem;
+    margin: 1rem 0;
+}
+
+.mc-infobulle__infos dt {
+    color: #AAAAAA;
+}
+
+.mc-infobulle__infos dd {
+    margin: 0;
+    color: #fff;
+    overflow-wrap: anywhere;
+}
+
+.mc-infobulle__vert  { color: #55FF55 !important; text-shadow: 2px 2px 0 #153F15; }
+.mc-infobulle__rouge { color: #FF5555 !important; text-shadow: 2px 2px 0 #3F1515; }
+
+/* Tags = lignes d'enchantement (gris, comme "Tranchant V") */
+.mc-infobulle__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: #AAAAAA;
+}
+
+.mc-infobulle__tags li::before {
+    content: "✦ ";
+    color: #FF55FF;
+}
+
+.mc-infobulle__avis {
+    margin: 1rem 0 0;
+    padding-top: 0.7rem;
+    border-top: 2px solid #3A0B8C;
+}
+
+.mc-infobulle__succes {
+    margin: 0 0 0.8rem;
+    color: #55FF55;
+    text-shadow: 2px 2px 0 #153F15;
+}
+
+.mc-fiche__actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    max-width: 1024px;
+    margin: 2rem auto 0;
+}
+
+.mc-fiche__actions .bouton-supprimer {
+    display: flex;
+}
+
+.mc-fiche__actions .mc-bouton-svg {
+    min-width: 200px;
+    min-height: 44px;
+    font-size: 1.05rem; /* "Supprimer" à la même taille que les autres boutons */
+}
+
+/* ----- Fiche : sections dans la terre ----- */
+.mc-fiche__terre {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.mc-fiche__section {
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+    scroll-margin-top: 6rem; /* les ancres #avis, #commentaires passent sous le header */
+}
+
+.mc-fiche__section .mc-sous-titre {
+    margin-bottom: 1.25rem;
+}
+
+.mc-fiche__section .mc-bloc:hover {
+    transform: none;
+}
+
+.mc-fiche__texte p {
+    line-height: 1.6;
+}
+
+/* Formulaires (exposer, commenter) : dans un panneau sombre comme .mc-bloc, pour rester lisibles */
+.mc-fiche__section .mc-ecran {
+    margin: 1rem auto 0;
+    padding: 0;
+    background: rgba(30, 20, 14, 0.72);
+    border: 4px solid #1e1e1e;
+    box-shadow: inset 4px 4px 0 rgba(255, 255, 255, 0.12), inset -4px -4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.mc-fiche__form {
+    padding: 1.5rem;
+}
+
+.mc-fiche__form .mc-form__actions {
+    margin-top: 0;
+}
+
+.mc-fiche__coordonnees {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.mc-fiche__avis {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.mc-fiche__avis .mc-bouton-svg {
+    min-width: 140px;
+    font-size: 1.2rem;
+}
+
+/* Avis choisi : le bouton reste enfoncé (bouton-appuye.svg) */
+.mc-bouton-svg--enfonce {
+    border-image-source: url("../images/formulaire/SVG/bouton-appuye.svg");
+    color: #FFFFA0;
+}
+
+.mc-fiche__aide {
+    margin: 0.75rem 0 0;
+    color: #E0E0E0;
+    text-align: center;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.mc-fiche__commentaires {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.mc-fiche__commentaires .mc-bloc {
+    gap: 0.4rem;
+}
+
+.mc-fiche__note {
+    color: #FFFF55;
+    letter-spacing: 0.1em;
+}
+
+.mc-fiche__contenu {
+    line-height: 1.5;
+}
+
+.mc-fiche__contenu > :first-child { margin-top: 0; }
+.mc-fiche__contenu > :last-child { margin-bottom: 0; }
+
+.mc-fiche__commentaire-actions {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.4rem;
+}
+
+.mc-fiche__commentaire-actions form {
+    display: flex;
+    margin: 0;
+}
+
+.mc-terre a:not(.mc-bouton-svg):not(.mc-bouton) {
+    color: #FFFFA0;
+}
+
+@media (max-width: 800px) {
+    .mc-fiche__vitrine {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===================== Salle d'entrée : le ciel de l'Aether ===================== */
+/* La salle d'entrée n'a pas d'œuvres : le ciel est son décor (salles/entree.blade.php).
+   Îles flottantes tirées au hasard (<x-aether.iles/>), gestion au style des formulaires (x-mc.*)
+   et, tout en bas, le portail du Nether posé sur une île, qui mène à la salle Paysages. */
+
+/* Texte lu par les lecteurs d'écran mais invisible */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+body:has(.aether) {
+    /* haut : bleu du ciel (visible au-dessus de la section quand le header est haut, sur mobile) ;
+       bas : la couleur du bas du ciel, qui continue sous le footer */
+    background:
+        linear-gradient(#7cc6ff, #7cc6ff) 0 0 / 100% 100vh no-repeat,
+        #f1f9ff;
+}
+
+.aether {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    overflow: hidden;
+    min-height: 100vh;
+    box-sizing: border-box;
+    /* passe sous le header pour que le ciel commence tout en haut */
+    margin-top: -6rem;
+    padding: 8rem 1rem 3rem;
+    background:
+        radial-gradient(ellipse 60% 35% at 50% 0%, rgba(255, 244, 196, 0.85), transparent 70%), /* lumière dorée */
+        linear-gradient(180deg, #7cc6ff 0%, #b5e2ff 35%, #dff3ff 70%, #f1f9ff 100%);
+}
+
+/* Îles flottantes */
+.aether-ile {
+    position: absolute;
+    z-index: 0;
+    width: var(--largeur);
+    height: auto;
+    pointer-events: none;
+    will-change: transform; /* flottement déplacé par la carte graphique, sans redessiner l'île */
+    animation-name: aether-flotte;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+
+@keyframes aether-flotte {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-18px); }
+}
+
+@media (max-width: 700px) {
+    .aether-ile {
+        width: calc(var(--largeur) * 1.6);
+        opacity: 0.55; /* reste en décor derrière le texte sur petit écran */
+    }
+}
+
+/* ----- Texte de bienvenue : panneau sombre des formulaires, titre jaune comme les titres du jeu ----- */
+.aether-bienvenue {
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+    width: min(640px, 100%);
+    padding: 1.5rem clamp(1rem, 5%, 2rem);
+    background: rgba(0, 0, 0, 0.72);
+    border: 2px solid #616161;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.35), 0 18px 40px rgba(40, 90, 140, 0.25);
+    color: #E0E0E0;
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    text-shadow: 2px 2px 0 #282828;
+}
+
+.aether-bienvenue p {
+    margin: 0 0 1rem;
+}
+
+.aether-bienvenue__titre {
+    margin: 0 0 0.75rem;
+    color: #FFFF55; /* jaune "§e" */
+    font-family: inherit;
+    font-size: 1.6rem;
+    font-weight: 600;
+    text-align: center;
+    text-shadow: 2px 2px 0 #3F3F15;
+}
+
+.aether-bienvenue__titre .marque {
+    font-size: 1.15em;
+}
+
+.aether-bienvenue__etapes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.aether-bienvenue__etapes li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+}
+
+/* Puce : un petit bloc d'herbe en pixels */
+.aether-bienvenue__puce {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    background: linear-gradient(var(--herbe) 0 40%, var(--terre) 40%);
+    box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Message d'erreur (rouge "§c" des formulaires) */
+.aether-alerte {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    padding: 0.6rem 1rem;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #FF5555;
+    color: #FF5555;
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
+    text-shadow: 2px 2px 0 #3F1515;
+}
+
+/* ----- Gestion de la salle : panneau sombre comme les écrans de formulaire ----- */
+.aether-gestion {
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: min(640px, 100%);
+    padding: 1.5rem clamp(1rem, 5%, 2rem);
+    background: rgba(0, 0, 0, 0.72);
+    border: 2px solid #616161;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.35), 0 18px 40px rgba(40, 90, 140, 0.25);
+    color: #fff;
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
+}
+
+.aether-gestion *,
+.aether-gestion *::before,
+.aether-gestion *::after {
+    box-sizing: border-box;
+}
+
+.aether-gestion__titre {
+    margin: 0;
+    font-family: inherit;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    text-shadow: 2px 2px 0 #3F3F3F;
+}
+
+.aether-gestion__statut {
+    margin: 0;
+    color: #55FF55; /* vert "§a" */
+    text-align: center;
+    text-shadow: 2px 2px 0 #153F15;
+}
+
+.aether-gestion__verrou {
+    margin: 0;
+    color: #FFAA00; /* orange "§6" */
+    text-align: center;
+    text-shadow: 2px 2px 0 #3F2A00;
+}
+
+/* Une salle suivante : son nom à gauche, "Retirer" à droite */
+.aether-gestion__ligne {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.3rem 0;
+    color: #E0E0E0;
+    text-shadow: 2px 2px 0 #282828;
+}
+
+/* Ajout : la liste déroulante prend la place, le bouton se cale en bas à droite */
+.aether-gestion__ajout {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 1rem;
+}
+
+.aether-gestion__actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+}
+
+.aether-gestion__actions form {
+    display: contents;
+}
+
+@media (max-width: 500px) {
+    .aether-gestion__ajout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ----- Sortie : le portail du Nether posé sur une île, tout en bas ----- */
+.aether-sortie {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: auto; /* repoussé en bas de l'écran */
+}
+
+.aether-sortie__message {
+    margin: 0;
+    padding: 0.5rem 1rem;
+    background: rgba(25, 37, 29, 0.75);
+    border: 3px solid #1e1e1e;
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+    text-shadow: 2px 2px 0 #3f3f3f;
+}
+
+.aether-sortie__fleche {
+    margin: 0.3rem 0;
+    color: #6b2fbf;
+    font-size: 1.2rem;
+    animation: mc-rebond 1s ease-in-out infinite;
+}
+
+/* Plusieurs salles suivantes : un portail par salle, côte à côte */
+.aether-sorties {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 3rem;
+}
+
+.aether-sorties--plusieurs .aether-socle {
+    --l: min(400px, 80vw);
+}
+
+/* Nom de la salle visée, sous l'île */
+.aether-socle__nom {
+    margin: 0.4rem 0 0;
+    color: var(--fond-sombre);
+    font-weight: 700;
+    text-align: center;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* L'île (05-Jumelles.svg, 1200 × 900) : son dessus d'herbe est à 34,7 % de sa hauteur,
+   entre les deux cascades. Le portail (nether.webp, carré, cadre jusqu'à 94,9 % de sa hauteur)
+   est posé dessus : l'île et le portail flottent ensemble. */
+.aether-socle {
+    --l: min(560px, 86vw);                  /* largeur de l'île */
+    position: relative;
+    width: var(--l);
+    padding-top: calc(var(--l) * 0.09);     /* place pour le haut du portail */
+    animation: aether-flotte 7s ease-in-out infinite;
+    will-change: transform;
+}
+
+.aether-socle__ile {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+}
+
+.aether-portail {
+    position: absolute;
+    /* haut du portail = dessus de l'île (0,09 + 0,75 × --dessus-socle de --l)
+       − hauteur du cadre (0,949 × 0,36 de --l). --dessus-socle : 0,347 pour les îles Jumelles
+       de l'Aether et du Nether, réglé par dimension sinon. */
+    top: calc(var(--l) * (0.09 + 0.75 * var(--dessus-socle, 0.347) - 0.3416));
+    left: 50%;
+    z-index: 1;
+    display: block;
+    width: calc(var(--l) * 0.36);
+    margin-left: calc(var(--l) * -0.18);
+    cursor: pointer;
+    transform-origin: 50% 50%;
+    transition: transform 0.2s ease;
+    will-change: transform; /* l'image est zoomée pendant la traversée */
+}
+
+.aether-portail img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Lueur violette derrière le portail */
+.aether-portail::before {
+    content: "";
+    position: absolute;
+    inset: 12% 18% 8%;
+    z-index: -1;
+    background: rgba(150, 70, 255, 0.55);
+    filter: blur(28px);
+    animation: mc-lueur 2.5s ease-in-out infinite;
+}
+
+.aether-portail:hover,
+.aether-portail:focus-visible {
+    transform: scale(1.05);
+    outline: none;
+}
+
+.aether-portail--eteint {
+    cursor: default;
+    filter: grayscale(0.85) brightness(0.85);
+}
+
+.aether-portail--eteint::before {
+    display: none;
+}
+
+.aether-portail--eteint:hover {
+    transform: none;
+}
+
+/* ----- Traversée du portail : zoom dans le portail puis voile violet ----- */
+.aether-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(235, 205, 255, 0.9) 0%, rgba(160, 80, 240, 0.85) 25%, #4b1696 60%, #1d0640 100%);
+}
+
+html:has(.aether-portail) { scrollbar-gutter: stable; }
+body.aether-traversee { overflow: hidden; }
+.aether-traversee .aether { overflow: visible; }
+.aether-traversee .aether-socle { animation-play-state: paused; }
+
+.aether-traversee .aether-transition {
+    pointer-events: all;
+    animation: mc-voile 1.3s ease-in forwards;
+}
+
+.aether-traversee .aether-portail--traverse {
+    z-index: 5;
+    animation: mc-aspiration 1.3s cubic-bezier(0.55, 0, 0.9, 0.4) forwards;
+}
+
+.aether-traversee .aether-portail:not(.aether-portail--traverse),
+.aether-traversee .aether-socle__nom {
+    transition: opacity 0.4s ease;
+    opacity: 0;
+}
+
+.aether-traversee .aether-gestion,
+.aether-traversee .aether-sortie__message,
+.aether-traversee .aether-sortie__fleche,
+.aether-traversee .aether-socle__ile,
+.aether-traversee .site-header {
+    transition: opacity 0.4s ease;
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aether-ile,
+    .aether-socle,
+    .aether-portail::before,
+    .aether-sortie__fleche { animation: none; }
+}
+
+/* ===================== Salle du Nether ===================== */
+/* Reprend la mise en page de .aether (panneaux, gestion, portails) avec un décor du Nether.
+   Chaque œuvre est posée sur sa propre île, alignées de gauche à droite et fixes (salles/nether.blade.php). */
+
+body:has(.nether) {
+    background:
+        linear-gradient(#2a0707, #2a0707) 0 0 / 100% 100vh no-repeat,
+        #140303;
+}
+
+
+.aether.nether {
+    background:
+        radial-gradient(ellipse 80% 30% at 50% 100%, rgba(255, 110, 20, 0.45), transparent 70%), /* lueur de lave */
+        radial-gradient(ellipse 50% 25% at 20% 10%, rgba(120, 20, 20, 0.6), transparent 70%),
+        linear-gradient(180deg, #2a0707 0%, #4a0e0e 40%, #3a0a0a 75%, #1f0404 100%);
+}
+
+/* ----- Décor ----- */
+.nether-decor {
+    position: absolute;
+    bottom: 0;
+    z-index: 0;
+    height: auto;
+    pointer-events: none;
+    filter: brightness(0.55) saturate(0.9);
+    opacity: 0.8;
+}
+
+.nether-decor--pont { left: -2%;  width: min(420px, 30vw); }
+.nether-decor--tour { right: -1%; width: min(320px, 24vw); }
+
+/* Ghast : traverse lentement le haut de la salle en ondulant */
+.nether-ghast {
+    position: absolute;
+    top: 9rem;
+    left: 0;
+    z-index: 1;
+    width: min(150px, 14vw);
+    pointer-events: none;
+    opacity: 0.9;
+    will-change: transform;
+    animation: nether-ghast 45s linear infinite;
+}
+
+.nether-ghast img {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation: aether-flotte 4s ease-in-out infinite;
+}
+
+@keyframes nether-ghast {
+    0%   { transform: translateX(-20vw); }
+    100% { transform: translateX(110vw); }
+}
+
+/* Braises qui montent */
+.nether-braise {
+    position: absolute;
+    bottom: -10px;
+    left: calc(7% * var(--i));
+    z-index: 1;
+    width: 5px;
+    height: 5px;
+    background: #ffb347;
+    box-shadow: 0 0 6px #ff7a1a;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform;
+    animation: nether-braise calc(7s + var(--i) * 0.5s) linear infinite;
+    animation-delay: calc(var(--i) * -1.1s);
+}
+
+.nether-braise:nth-child(3n) { background: #ff6a00; width: 4px; height: 4px; }
+
+@keyframes nether-braise {
+    0%   { transform: translate(0, 0); opacity: 0; }
+    10%  { opacity: 1; }
+    100% { transform: translate(30px, -100vh); opacity: 0; }
+}
+
+/* ----- Présentation de la salle (même panneau que la bienvenue de l'Aether) ----- */
+.salle-titre {
+    text-align: center;
+}
+
+.salle-titre__theme {
+    margin: 0 0 0.25rem !important;
+    color: #FF5555;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.salle-titre__aide {
+    margin: 0 !important;
+    color: #A0A0A0;
+    font-size: 0.9rem;
+}
+
+.salle-vide {
+    color: #FFAA00;
+    border-color: #FFAA00;
+}
+
+/* ----- Les îles des œuvres (communes au Nether et à l'End : classes .salle-*) ----- */
+.salle-iles {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); /* rangées de gauche à droite */
+    gap: 2rem 2.5rem;
+    width: min(1200px, 100%);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.salle-ile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* L'île et son tableau : le tableau est posé sur le dessus de l'île */
+.salle-ile__scene {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+}
+
+.salle-ile__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+}
+
+/* Tableau : cadre en briques du Nether, lueur de lave */
+.salle-tableau {
+    position: absolute;
+    left: var(--centre);
+    bottom: calc(100% - var(--dessus));
+    width: 36%;
+    aspect-ratio: 4 / 3;
+    box-sizing: border-box;
+    border: 5px solid #2b0d0d;
+    outline: 3px solid #6b2a1a;
+    background: #1a0606;
+    box-shadow: 0 0 18px rgba(255, 110, 30, 0.45);
+    transform: translateX(-50%);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.salle-tableau img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.salle-tableau:hover,
+.salle-tableau:focus-visible {
+    transform: translateX(-50%) scale(1.12);
+    box-shadow: 0 0 30px rgba(255, 140, 40, 0.8);
+    outline-color: #FFAA00;
+}
+
+.salle-ile__legende {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: -0.5rem 0 0;
+    padding: 0.35rem 0.8rem;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #616161;
+    color: #E0E0E0;
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
+    text-align: center;
+    text-shadow: 2px 2px 0 #282828;
+}
+
+.salle-ile__legende strong {
+    color: #FFFF55;
+    font-weight: 600;
+}
+
+.salle-ile__legende span {
+    color: #A0A0A0;
+    font-size: 0.85rem;
+}
+
+/* Dans le Nether, les îles des portails restent fixes elles aussi */
+.nether .aether-socle {
+    animation: none;
+}
+
+/* Les noms des salles sous les portails restent lisibles sur le fond sombre */
+.nether .aether-socle__nom {
+    color: #FFE0C0;
+    text-shadow: 2px 2px 0 #000;
+}
+
+@media (max-width: 700px) {
+    .nether-decor { opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nether-ghast,
+    .nether-ghast img,
+    .nether-braise { animation: none; }
+}
+
+/* ===================== Portail de l'End (vu de dessus, <x-portail-end/>) ===================== */
+/* 01-vide.svg : les 12 cadres autour d'un trou de 48 × 48 (image de 80 × 80).
+   Chaque cadre fait 16/80 = 20 % ; l'œil (03-oeil.svg, 8 × 8) occupe la moitié du cadre. */
+
+.portail-end {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.portail-end__cadre-general {
+    position: relative;
+    width: min(380px, 80vw);
+    aspect-ratio: 1;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.55));
+}
+
+.portail-end__socles {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Le passage (le trou du milieu) : noir, puis champ d'étoiles quand le portail est actif */
+.portail-end__passage {
+    position: absolute;
+    left: 20%;
+    top: 20%;
+    width: 60%;
+    height: 60%;
+    background: #000;
+    cursor: not-allowed;
+    transform-origin: 50% 50%;
+    will-change: transform;
+}
+
+.portail-end__passage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* l'image fait 80 × 80 avec les étoiles au milieu (16 → 64) : on ne garde que le centre */
+    object-fit: cover;
+    transform: scale(1.667);
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.portail-end--actif .portail-end__passage {
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(60, 200, 170, 0.55);
+}
+
+.portail-end--actif .portail-end__passage img {
+    opacity: 1;
+    animation: portail-end-scintille 3s ease-in-out infinite;
+}
+
+@keyframes portail-end-scintille {
+    0%, 100% { filter: brightness(1) hue-rotate(0deg); }
+    50%      { filter: brightness(1.5) hue-rotate(25deg); }
+}
+
+/* Un cadre : bouton transparent sur la case du socle */
+.portail-end__oeil-cadre {
+    position: absolute;
+    width: 20%;
+    height: 20%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.portail-end__oeil-cadre:not(:disabled):hover,
+.portail-end__oeil-cadre:focus-visible {
+    outline: 3px solid #FFFFA0;
+    outline-offset: -3px;
+}
+
+.portail-end__oeil-cadre:disabled {
+    cursor: default;
+}
+
+/* L'œil : au centre du cadre, tourné vers le milieu du portail ; caché tant qu'il n'est pas posé */
+.portail-end__oeil {
+    position: absolute;
+    left: 25%;
+    top: 25%;
+    width: 50%;
+    height: 50%;
+    transform: rotate(var(--rotation)) scale(0);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+}
+
+.portail-end__oeil-cadre[data-oeil="oui"] .portail-end__oeil {
+    transform: rotate(var(--rotation)) scale(1);
+}
+
+.portail-end__compteur {
+    margin: 0;
+    padding: 0.4rem 0.9rem;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #616161;
+    color: #E0E0E0;
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
+    text-align: center;
+    text-shadow: 2px 2px 0 #282828;
+}
+
+.portail-end--actif .portail-end__compteur {
+    border-color: #55FFAA;
+    color: #55FFAA;
+}
+
+/* Place dans le bas de page des salles (à côté des autres portails) */
+.aether-socle-end {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Pendant la traversée : seul le passage est aspiré, le reste s'efface */
+.aether-traversee .portail-end__socles,
+.aether-traversee .portail-end__oeil-cadre,
+.aether-traversee .portail-end__compteur {
+    transition: opacity 0.4s ease;
+    opacity: 0;
+}
+
+.aether-traversee .portail-end__cadre-general {
+    filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portail-end--actif .portail-end__passage img { animation: none; }
+}
+
+/* ===================== Salle de l'End ===================== */
+/* Même mise en page que le Nether (îles .salle-*, gestion, portails) avec un décor de l'End
+   (salles/end.blade.php). */
+
+body:has(.end) {
+    background:
+        linear-gradient(#0c0814, #0c0814) 0 0 / 100% 100vh no-repeat,
+        #07050c;
+}
+
+
+.aether.end {
+    background:
+        radial-gradient(ellipse 60% 30% at 50% 0%, rgba(120, 70, 160, 0.35), transparent 70%),
+        radial-gradient(ellipse 70% 25% at 50% 100%, rgba(80, 40, 120, 0.45), transparent 70%),
+        linear-gradient(180deg, #0c0814 0%, #150d22 50%, #0a0711 100%);
+}
+
+/* Ciel étoilé : petits points fixes répartis en motif */
+.end-etoiles {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+        radial-gradient(1px 1px at 80px 120px, #d6c8ff, transparent),
+        radial-gradient(1.5px 1.5px at 150px 60px, #fff, transparent),
+        radial-gradient(1px 1px at 210px 170px, #b9a6ff, transparent),
+        radial-gradient(1px 1px at 260px 40px, #fff, transparent);
+    background-size: 300px 220px;
+    opacity: 0.7;
+}
+
+/* Bateau de l'End : flotte doucement en haut à gauche, à côté du titre, en arrière-plan */
+.end-bateau {
+    position: absolute;
+    top: 7rem;
+    left: -3%;
+    z-index: 0;
+    width: min(360px, 24vw);
+    height: auto;
+    pointer-events: none;
+    opacity: 0.85;
+    will-change: transform;
+    animation: aether-flotte 9s ease-in-out infinite;
+}
+
+/* Dragon : traverse la salle de droite à gauche (il regarde vers la gauche) */
+.end-dragon {
+    position: absolute;
+    top: 6rem;
+    left: 0;
+    z-index: 1;
+    width: min(280px, 24vw);
+    pointer-events: none;
+    will-change: transform;
+    animation: end-dragon 28s linear infinite;
+}
+
+.end-dragon img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@keyframes end-dragon {
+    0%   { transform: translate(110vw, 0); }
+    50%  { transform: translate(40vw, 120px); }
+    100% { transform: translate(-30vw, 20px); }
+}
+
+/* Thème du titre en violet de l'End */
+.end .salle-titre__theme {
+    color: #FF55FF; /* violet "§d" */
+}
+
+/* Tableau : cadre en purpur avec une lueur violette */
+.end .salle-tableau {
+    border-color: #5a3a63;
+    outline-color: #a77fa7;
+    background: #120a18;
+    box-shadow: 0 0 18px rgba(190, 120, 255, 0.45);
+}
+
+.end .salle-tableau:hover,
+.end .salle-tableau:focus-visible {
+    box-shadow: 0 0 30px rgba(210, 150, 255, 0.8);
+    outline-color: #FF55FF;
+}
+
+/* Portails : l'île Jumelles de l'End a son dessus à 37,6 % de sa hauteur ; elle reste fixe */
+.end .aether-socle {
+    --dessus-socle: 0.376;
+    animation: none;
+}
+
+.end .aether-socle__nom {
+    color: #E8D8FF;
+    text-shadow: 2px 2px 0 #000;
+}
+
+@media (max-width: 700px) {
+    .end-bateau { opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .end-bateau,
+    .end-dragon { animation: none; }
+}
+
+/* ===================== Salles sans dimension : design de base ===================== */
+/* Même fond que les écrans de formulaire (terre assombrie), panneaux sombres, plan encadré
+   (salles/base.blade.php). Gestion et portails : les mêmes que les salles à décor. */
+
+body:has(.salle-base) {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.62)),
+        var(--tex-terre) 0 0 / 64px 64px;
+}
+
+
+.aether.salle-base {
+    background: transparent; /* le fond de terre de la page */
+    margin-top: 0;
+    padding-top: 1.5rem;
+    min-height: auto;
+}
+
+/* Le plan : panneau sombre, image encadrée en pixels */
+.salle-base__plan {
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: min(1000px, 100%);
+    padding: 1.25rem clamp(0.75rem, 3%, 1.5rem) 1.5rem;
+    background: rgba(0, 0, 0, 0.72);
+    border: 2px solid #616161;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.35);
+    color: #E0E0E0;
+    font-family: 'Pixelify Sans', 'Courier New', monospace;
+}
+
+.salle-base .plan-salle {
+    width: 100%;
+    max-width: none;
+    border: 3px solid #000;
+    box-shadow: inset 0 0 0 2px #8B8B8B, 0 0 0 2px #373737;
+}
+
+/* Les œuvres sur le plan : petits tableaux encadrés comme les cases de l'inventaire */
+.salle-base .plan-salle__oeuvre img {
+    border: 3px solid #1d1f18;
+    outline: 2px solid #A0A28F;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+    image-rendering: auto;
+}
+
+.salle-base .plan-salle__oeuvre:hover img,
+.salle-base .plan-salle__oeuvre:focus-visible img {
+    outline-color: #FFFFA0;
+}
+
+.salle-base .plan-salle__vide {
+    margin: 0;
+    color: #FFAA00;
+    text-align: center;
+    text-shadow: 2px 2px 0 #3F2A00;
+}
+
+/* Les îles des portails restent fixes sur ce fond sans ciel */
+.salle-base .aether-socle {
+    animation: none;
+}
+
+.salle-base .aether-socle__nom {
+    color: #E0E0E0;
+    text-shadow: 2px 2px 0 #000;
 }
