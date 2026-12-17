@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="144" viewBox="0 0 200 24" fill="none" shape-rendering="crispEdges">
+  <title>Navigation Minecraft — logo et quatre boutons</title>
+  <desc>Une case sélectionnée à gauche pour le logo, puis quatre emplacements doubles sans séparation intérieure. Contours pixelisés. Les cinq intérieurs et le fond extérieur sont entièrement transparents.</desc>
+  <g id="emplacement-logo" transform="translate(1 1)">
+    <path d="M0 0H22V22H0Z M3 3V19H19V3Z" fill="#74756E" fill-rule="evenodd"/>
+    <path d="M0 0H22V1H1V21H0Z" fill="#9A9C95"/>
+    <path d="M1 21H22V22H1Z M21 1H22V21H21Z" fill="#555750"/>
+    <path d="M1 1H21V2H2V21H1Z" fill="#63655E"/>
+    <path d="M2 2H20V3H3V20H2Z" fill="#1D1F18"/>
+    <path d="M3 19H20V20H3Z M19 3H20V19H19Z" fill="#A0A28F"/>
+    <path d="M2 20H21V21H2Z M20 2H21V20H20Z" fill="#777A6D"/>
+    <path d="M4 0h3v1h-3Z" fill="#AAACA4"/>
+    <path d="M5 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M12 0h3v1h-3Z" fill="#8C8F86"/>
+    <path d="M13 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M0 6h1v2h-1Z" fill="#8E9187"/>
+    <path d="M0 15h1v3h-1Z" fill="#A1A399"/>
+    <path d="M21 5h1v3h-1Z" fill="#4D5146"/>
+    <path d="M21 16h1v2h-1Z" fill="#606459"/>
+    <path d="M1 10h1v3h-1Z" fill="#5B5E52"/>
+    <path d="M20 11h1v2h-1Z" fill="#858879"/>
+  </g>
+  <g id="bouton-1" transform="translate(23 1)">
+    <title>Bouton 1 — deux cases fusionnées</title>
+    <path d="M0 0H44V22H0Z M3 3V19H41V3Z" fill="#74756E" fill-rule="evenodd"/>
+    <path d="M0 0H44V1H1V21H0Z" fill="#9A9C95"/>
+    <path d="M1 21H44V22H1Z M43 1H44V21H43Z" fill="#555750"/>
+    <path d="M1 1H43V2H2V21H1Z" fill="#63655E"/>
+    <path d="M2 2H42V3H3V20H2Z" fill="#1D1F18"/>
+    <path d="M3 19H42V20H3Z M41 3H42V19H41Z" fill="#A0A28F"/>
+    <path d="M2 20H43V21H2Z M42 2H43V20H42Z" fill="#777A6D"/>
+    <path d="M4 0h3v1h-3Z" fill="#AAACA4"/>
+    <path d="M5 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M12 0h3v1h-3Z" fill="#8C8F86"/>
+    <path d="M13 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M20 0h3v1h-3Z" fill="#AAACA4"/>
+    <path d="M21 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M28 0h3v1h-3Z" fill="#AAACA4"/>
+    <path d="M29 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M36 0h3v1h-3Z" fill="#8C8F86"/>
+    <path d="M37 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M0 6h1v2h-1Z" fill="#8E9187"/>
+    <path d="M0 15h1v3h-1Z" fill="#A1A399"/>
+    <path d="M43 5h1v3h-1Z" fill="#4D5146"/>
+    <path d="M43 16h1v2h-1Z" fill="#606459"/>
+    <path d="M1 10h1v3h-1Z" fill="#5B5E52"/>
+    <path d="M42 11h1v2h-1Z" fill="#858879"/>
+  </g>
+  <g id="bouton-2" transform="translate(67 1)">
+    <title>Bouton 2 — deux cases fusionnées</title>
+    <path d="M0 0H44V22H0Z M3 3V19H41V3Z" fill="#74756E" fill-rule="evenodd"/>
+    <path d="M0 0H44V1H1V21H0Z" fill="#9A9C95"/>
+    <path d="M1 21H44V22H1Z M43 1H44V21H43Z" fill="#555750"/>
+    <path d="M1 1H43V2H2V21H1Z" fill="#63655E"/>
+    <path d="M2 2H42V3H3V20H2Z" fill="#1D1F18"/>
+    <path d="M3 19H42V20H3Z M41 3H42V19H41Z" fill="#A0A28F"/>
+    <path d="M2 20H43V21H2Z M42 2H43V20H42Z" fill="#777A6D"/>
+    <path d="M4 0h3v1h-3Z" fill="#AAACA4"/>
+    <path d="M5 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M12 0h3v1h-3Z" fill="#8C8F86"/>
+    <path d="M13 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M20 0h3v1h-3Z" fill="#AAACA4"/>
+    <path d="M21 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M28 0h3v1h-3Z" fill="#AAACA4"/>
+    <path d="M29 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M36 0h3v1h-3Z" fill="#8C8F86"/>
+    <path d="M37 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M0 6h1v2h-1Z" fill="#8E9187"/>
+    <path d="M0 15h1v3h-1Z" fill="#A1A399"/>
+    <path d="M43 5h1v3h-1Z" fill="#4D5146"/>
+    <path d="M43 16h1v2h-1Z" fill="#606459"/>
+    <path d="M1 10h1v3h-1Z" fill="#5B5E52"/>
+    <path d="M42 11h1v2h-1Z" fill="#858879"/>
+  </g>
+  <g id="bouton-3" transform="translate(111 1)">
+    <title>Bouton 3 — deux cases fusionnées</title>
+    <path d="M0 0H44V22H0Z M3 3V19H41V3Z" fill="#74756E" fill-rule="evenodd"/>
+    <path d="M0 0H44V1H1V21H0Z" fill="#9A9C95"/>
+    <path d="M1 21H44V22H1Z M43 1H44V21H43Z" fill="#555750"/>
+    <path d="M1 1H43V2H2V21H1Z" fill="#63655E"/>
+    <path d="M2 2H42V3H3V20H2Z" fill="#1D1F18"/>
+    <path d="M3 19H42V20H3Z M41 3H42V19H41Z" fill="#A0A28F"/>
+    <path d="M2 20H43V21H2Z M42 2H43V20H42Z" fill="#777A6D"/>
+    <path d="M4 0h3v1h-3Z" fill="#AAACA4"/>
+    <path d="M5 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M12 0h3v1h-3Z" fill="#8C8F86"/>
+    <path d="M13 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M20 0h3v1h-3Z" fill="#AAACA4"/>
+    <path d="M21 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M28 0h3v1h-3Z" fill="#AAACA4"/>
+    <path d="M29 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M36 0h3v1h-3Z" fill="#8C8F86"/>
+    <path d="M37 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M0 6h1v2h-1Z" fill="#8E9187"/>
+    <path d="M0 15h1v3h-1Z" fill="#A1A399"/>
+    <path d="M43 5h1v3h-1Z" fill="#4D5146"/>
+    <path d="M43 16h1v2h-1Z" fill="#606459"/>
+    <path d="M1 10h1v3h-1Z" fill="#5B5E52"/>
+    <path d="M42 11h1v2h-1Z" fill="#858879"/>
+  </g>
+  <g id="bouton-4" transform="translate(155 1)">
+    <title>Bouton 4 — deux cases fusionnées</title>
+    <path d="M0 0H44V22H0Z M3 3V19H41V3Z" fill="#74756E" fill-rule="evenodd"/>
+    <path d="M0 0H44V1H1V21H0Z" fill="#9A9C95"/>
+    <path d="M1 21H44V22H1Z M43 1H44V21H43Z" fill="#555750"/>
+    <path d="M1 1H43V2H2V21H1Z" fill="#63655E"/>
+    <path d="M2 2H42V3H3V20H2Z" fill="#1D1F18"/>
+    <path d="M3 19H42V20H3Z M41 3H42V19H41Z" fill="#A0A28F"/>
+    <path d="M2 20H43V21H2Z M42 2H43V20H42Z" fill="#777A6D"/>
+    <path d="M4 0h3v1h-3Z" fill="#AAACA4"/>
+    <path d="M5 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M12 0h3v1h-3Z" fill="#8C8F86"/>
+    <path d="M13 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M20 0h3v1h-3Z" fill="#AAACA4"/>
+    <path d="M21 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M28 0h3v1h-3Z" fill="#AAACA4"/>
+    <path d="M29 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M36 0h3v1h-3Z" fill="#8C8F86"/>
+    <path d="M37 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M0 6h1v2h-1Z" fill="#8E9187"/>
+    <path d="M0 15h1v3h-1Z" fill="#A1A399"/>
+    <path d="M43 5h1v3h-1Z" fill="#4D5146"/>
+    <path d="M43 16h1v2h-1Z" fill="#606459"/>
+    <path d="M1 10h1v3h-1Z" fill="#5B5E52"/>
+    <path d="M42 11h1v2h-1Z" fill="#858879"/>
+  </g>
+  <g id="selection-logo">
+    <path d="M1 0H23V1H24V23H23V24H1V23H0V1H1Z M4 4V20H20V4Z" fill="#222A20" fill-rule="evenodd"/>
+    <path d="M1 1H23V2H2V22H1Z" fill="#F0F3E7"/>
+    <path d="M2 22H23V23H2Z M22 2H23V22H22Z" fill="#CAD6BE"/>
+    <path d="M2 2H22V3H3V21H2Z" fill="#B2C2A5"/>
+    <path d="M3 21H22V22H3Z M21 3H22V21H21Z" fill="#8C9F7F"/>
+    <path d="M3 3H21V4H4V20H3Z" fill="#394B31"/>
+    <path d="M4 20H21V21H4Z M20 4H21V20H20Z" fill="#DBE5CA"/>
+    <path d="M3 1H7V2H3Z M13 1H17V2H13Z" fill="#FFFFFF"/>
+    <path d="M1 7H2V11H1Z" fill="#DFE9D1"/>
+    <path d="M22 14H23V18H22Z M7 22H10V23H7Z" fill="#B7C7A9"/>
+  </g>
+</svg>
+

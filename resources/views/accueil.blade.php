@@ -4,9 +4,10 @@
     <div class="mc-accueil">
         {{-- Ciel : logo, accroche, portail de visite et arbres --}}
         <section class="mc-ciel">
-            <span class="mc-nuage mc-nuage--1" aria-hidden="true"></span>
-            <span class="mc-nuage mc-nuage--2" aria-hidden="true"></span>
-            <span class="mc-nuage mc-nuage--3" aria-hidden="true"></span>
+            {{-- Soleil en haut à gauche, derrière les nuages --}}
+            <img src="{{ Vite::asset('resources/images/accueil/soleil.png') }}" alt="" class="mc-soleil" aria-hidden="true">
+
+            <x-nuages/>
 
             <div class="mc-hero">
                 @if (session('erreur'))
@@ -16,7 +17,7 @@
                 <img src="{{ Vite::asset('resources/images/CuboramaPixel.svg') }}" alt="" class="mc-hero__logo">
 
                 <h1 class="mc-titre">
-                    <span class="mc-titre--terre">CUB</span><span class="mc-titre--herbe">OR</span><span class="mc-titre--terre">AMA</span>
+                    <span class="mc-titre--terre">CUB</span><span class="mc-titre--herbe">OR</span><span class="mc-titre--ombre">AMA</span>
                 </h1>
 
                 <p class="mc-accroche">
@@ -31,18 +32,26 @@
                     <p class="mc-portail-message">Cliquez sur le portail pour commencer la visite</p>
                     <span class="mc-portail-fleche" aria-hidden="true">▼</span>
                     <a href="{{ route('visite.demarrer') }}" class="mc-portail" id="portail-visite">
-                        <img src="{{ Vite::asset('resources/images/accueil/portail.svg') }}" alt="Entrer dans le portail et commencer la visite">
+                        <img src="{{ Vite::asset('resources/images/accueil/aether.webp') }}" alt="Entrer dans le portail et commencer la visite">
                     </a>
                 @else
                     <p class="mc-portail-message">La visite ouvrira bientôt</p>
                     <span class="mc-portail mc-portail--eteint">
-                        <img src="{{ Vite::asset('resources/images/accueil/portail.svg') }}" alt="Portail encore fermé">
+                        <img src="{{ Vite::asset('resources/images/accueil/aether.webp') }}" alt="Portail encore fermé">
                     </span>
                 @endif
             </div>
 
-            <img src="{{ Vite::asset('resources/images/accueil/arbre.svg') }}" alt="" class="mc-arbre mc-arbre--gauche" aria-hidden="true">
-            <img src="{{ Vite::asset('resources/images/accueil/arbre.svg') }}" alt="" class="mc-arbre mc-arbre--droite" aria-hidden="true">
+            {{-- Petite forêt de part et d'autre du portail (images animées de resources/images/accueil/arbre/) --}}
+            @foreach (['sapin', 'chene', 'bouleau', 'erable', 'cerisier', 'pommier'] as $arbre)
+                <img src="{{ Vite::asset("resources/images/accueil/arbre/$arbre.webp") }}" alt=""
+                     class="mc-arbre mc-arbre--{{ $arbre }}" aria-hidden="true">
+            @endforeach
+
+            {{-- Une abeille traverse le ciel --}}
+            <span class="mc-abeille" aria-hidden="true">
+                <img src="{{ Vite::asset('resources/images/accueil/arbre/abeille.webp') }}" alt="">
+            </span>
         </section>
 
         {{-- Sol : bande d'herbe puis la terre qui accueille les étapes --}}
