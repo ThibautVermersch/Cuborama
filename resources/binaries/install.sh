@@ -19,6 +19,16 @@ if [ -f "./.env" ] ; then
   # --force : obligatoire en production, sinon Laravel demande une confirmation.
   php artisan migrate --force
 
+  # Remise à zéro de la base, UNE SEULE FOIS : supprime les données de test du serveur et recharge
+  # les vraies données (comptes de test, tags, œuvres et leurs images, Paysages, Constructions, accueil).
+  # ATTENTION : efface tout le contenu de la base (comptes, œuvres, commentaires, likes ajoutés en ligne).
+  # Le fichier témoin empêche de recommencer aux déploiements suivants.
+  if [ ! -f "./storage/app/.base-reinitialisee-1" ] ; then
+    php artisan migrate:fresh --seed --force
+    touch "./storage/app/.base-reinitialisee-1"
+    touch "./storage/app/.donnees-initiales"   # les données de départ viennent d'être chargées
+  fi
+
   # Lien public/storage -> storage/app/public (images des œuvres, avatars, plans) : créé s'il manque
   if [ ! -L "./public/storage" ] ; then
     php artisan storage:link
