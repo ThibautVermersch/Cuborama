@@ -15,6 +15,9 @@
 
             <x-mc.input name="theme" label="Thème" maxlength="50" required />
 
+            <x-mc.select name="dimension" label="Décor (dimension)" placeholder="Aucun (affichage classique)"
+                         :options="App\Models\Salle::DIMENSIONS" />
+
             <x-mc.textarea name="description" label="Description" rows="6" required />
         </x-mc.etape>
 

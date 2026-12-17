@@ -14,6 +14,9 @@
 
         <x-mc.input name="theme" label="Thème" :value="$salle->theme" maxlength="50" required />
 
+        <x-mc.select name="dimension" label="Décor (dimension)" placeholder="Aucun (affichage classique)"
+                     :options="App\Models\Salle::DIMENSIONS" :value="$salle->dimension" />
+
         <x-mc.textarea name="description" label="Description" :value="$salle->description" rows="5" required />
 
         <x-mc.fichier name="plan" label="Remplacer le plan (facultatif)" accept="image/*" :apercu="$salle->planUrl()" />
