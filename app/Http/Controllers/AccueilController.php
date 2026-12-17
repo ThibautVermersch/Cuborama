@@ -18,6 +18,9 @@ class AccueilController extends Controller
             'nbSalles' => Salle::count(),
             'nbOeuvres' => Oeuvre::where('valide', true)->count(),
             'visiteOuverte' => Salle::entree()->exists(),
+            // Exemples affichés sur l'accueil : 2 paysages et 2 constructions de la galerie
+            'exemples' => Oeuvre::where('theme', 'Paysages')->inRandomOrder()->take(2)->get()
+                ->concat(Oeuvre::where('theme', 'like', 'Construction%')->inRandomOrder()->take(2)->get()),
         ]);
     }
 }

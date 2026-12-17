@@ -80,22 +80,21 @@
                 </article>
             </div>
 
-            {{-- Exemples d'œuvres : images stockées dans resources/images/exemples/ --}}
-            <h2 class="mc-sous-titre mc-sous-titre--exemples">Quelques exemples</h2>
+            {{-- Exemples : quelques œuvres de la galerie (2 paysages et 2 constructions, voir AccueilController) --}}
+            @if ($exemples->isNotEmpty())
+                <h2 class="mc-sous-titre mc-sous-titre--exemples">Quelques exemples</h2>
 
-            <div class="mc-exemples">
-                @foreach ([
-                    'paysages1.png' => 'Salle Paysages',
-                    'paysages2.png' => 'Salle Paysages',
-                    'construction1.png' => 'Salle Constructions',
-                    'construction2.png' => 'Salle Constructions',
-                ] as $fichier => $legende)
-                    <figure class="mc-cadre">
-                        <img src="{{ Vite::asset('resources/images/exemples/' . $fichier) }}" alt="Exemple de la {{ Str::lower($legende) }}" loading="lazy">
-                        <figcaption>{{ $legende }}</figcaption>
-                    </figure>
-                @endforeach
-            </div>
+                <div class="mc-exemples">
+                    @foreach ($exemples as $oeuvre)
+                        <figure class="mc-cadre">
+                            <a href="{{ route('oeuvres.show', $oeuvre) }}">
+                                <img src="{{ Storage::url($oeuvre->thumbnail_url) }}" alt="{{ $oeuvre->nom }}" loading="lazy">
+                            </a>
+                            <figcaption>{{ $oeuvre->nom }}</figcaption>
+                        </figure>
+                    @endforeach
+                </div>
+            @endif
         </section>
     </div>
 

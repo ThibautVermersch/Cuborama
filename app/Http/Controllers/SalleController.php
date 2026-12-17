@@ -71,6 +71,7 @@ class SalleController extends Controller
         $regles = [
             'nom'         => ['required', 'string', 'max:100'],
             'theme'       => ['required', 'string', 'max:50'],
+            'dimension'   => ['nullable', Rule::in(array_keys(Salle::DIMENSIONS))],
             'description' => ['required', 'string'],
             'plan'        => ['required', 'image', 'max:5120'],
             'suivantes'   => ['nullable', 'array'],
@@ -108,6 +109,7 @@ class SalleController extends Controller
             $salle = new Salle([
                 'nom'         => $donnees['nom'],
                 'theme'       => $donnees['theme'],
+                'dimension'   => $donnees['dimension'] ?? null,
                 'description' => $donnees['description'],
                 'plan_url'    => $chemin,   // chemin relatif, comme les images des œuvres
             ]);
@@ -175,6 +177,7 @@ class SalleController extends Controller
         $regles = [
             'nom'         => ['required', 'string', 'max:100'],
             'theme'       => ['required', 'string', 'max:50'],
+            'dimension'   => ['nullable', Rule::in(array_keys(Salle::DIMENSIONS))],
             'description' => ['required', 'string'],
             'plan'        => ['nullable', 'image', 'max:5120'],
             'suivantes'   => ['nullable', 'array'],
@@ -212,6 +215,7 @@ class SalleController extends Controller
             $salle->fill([
                 'nom'         => $donnees['nom'],
                 'theme'       => $donnees['theme'],
+                'dimension'   => $donnees['dimension'] ?? null,
                 'description' => $donnees['description'],
             ]);
 
