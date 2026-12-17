@@ -1,41 +1,42 @@
 @extends("layout.app")
 
 @section("contenu")
-    <section class="admin-tags">
-        <h1>Gestion des tags</h1>
+    @php
+        // Nombre en emojis "touches" : 12 -> 1️⃣2️⃣ (chiffre + U+FE0F + U+20E3)
+        $enEmoji = fn (int $nombre) => collect(str_split((string) $nombre))
+            ->map(fn ($chiffre) => $chiffre . "\u{FE0F}\u{20E3}")
+            ->join('');
+    @endphp
 
-        @if (session('success'))
-            <p class="message-succes">{{ session('success') }}</p>
-        @endif
+    {{-- ----- Ajouter un tag ----- --}}
+    <x-mc.form :action="route('tags.store')" titre="Gestion des tags" :message="session('success')">
+        <x-mc.input name="intitule" label="Nouveau tag" maxlength="20" required />
 
-        {{-- ----- Ajouter un tag ----- --}}
-        <form action="{{ route('tags.store') }}" method="POST" class="admin-tags__ajout">
-            @csrf
-            <label for="intitule">Nouveau tag</label>
-            <input type="text" id="intitule" name="intitule" value="{{ old('intitule') }}" maxlength="20" required>
-            <button type="submit">Ajouter</button>
-        </form>
-        @error('intitule') <p class="erreur">{{ $message }}</p> @enderror
+        <x-slot:actions>
+            <x-mc.bouton type="submit" large>Ajouter</x-mc.bouton>
+        </x-slot:actions>
+    </x-mc.form>
 
-        {{-- ----- Liste des tags ----- --}}
+    {{-- ----- Liste des tags : un "progrès" Minecraft par tag ----- --}}
+    <section class="mc-progres-liste" aria-label="Liste des tags">
         @if ($tags->isEmpty())
-            <p>Aucun tag pour le moment.</p>
+            <p class="mc-champ__aide">Aucun tag pour le moment.</p>
         @else
-            <table class="admin-tags__table">
-                <thead>
-                <tr>
-                    <th>Tag</th>
-                    <th>Œuvres</th>
-                    <th>Actions</th>
-                </tr>
-                </thead>
-                <tbody>
+            <ul class="mc-progres-grille">
                 @foreach ($tags as $tag)
-                    <tr>
-                        <td><span class="tag">{{ $tag->intitule }}</span></td>
-                        <td>{{ $tag->oeuvres_count }}</td>
-                        <td class="admin-tags__actions">
-                            <a href="{{ route('tags.edit', $tag) }}">Modifier</a>
+                    <li class="mc-progres">
+                        {{-- Case d'inventaire : nombre d'œuvres qui ont ce tag, en emojis --}}
+                        <span class="mc-progres__icone" aria-hidden="true"
+                              title="{{ $tag->oeuvres_count }} œuvre(s) avec ce tag">{{ $enEmoji($tag->oeuvres_count) }}</span>
+                        <span class="mc-lecteur-ecran">{{ $tag->oeuvres_count }} œuvre(s) avec ce tag</span>
+
+                        <div class="mc-progres__texte">
+                            <p class="mc-progres__titre">Tag réalisé !</p>
+                            <h2 class="mc-progres__nom">{{ $tag->intitule }}</h2>
+                        </div>
+
+                        <div class="mc-progres__actions">
+                            <x-mc.bouton :href="route('tags.edit', $tag)" class="mc-bouton-svg--petit">Modifier</x-mc.bouton>
 
                             <form action="{{ route('tags.destroy', $tag) }}" method="POST"
                                   onsubmit="return confirm(@js(
@@ -44,13 +45,12 @@
                                       ))">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit">Supprimer</button>
+                                <x-mc.bouton type="submit" class="mc-bouton-svg--petit">Supprimer</x-mc.bouton>
                             </form>
-                        </td>
-                    </tr>
+                        </div>
+                    </li>
                 @endforeach
-                </tbody>
-            </table>
+            </ul>
         @endif
     </section>
 @endsection
