@@ -16,13 +16,6 @@ Route::get('/contact', function () {
     return view('contact');
 })->name("contact");
 
-Route::get('/test-vite', function () {
-    return view('test-vite');
-})->name("test-vite");
-
-Route::get('/home', function () {
-    return view('home');
-})->name("home");
 
 Route::get('/visite', [VisiteController::class, 'demarrer'])->name('visite.demarrer');
 
