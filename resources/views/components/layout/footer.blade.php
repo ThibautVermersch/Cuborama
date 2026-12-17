@@ -5,9 +5,9 @@
 <footer class="site-footer">
     <div class="site-footer__haut">
         <a href="{{ route('accueil') }}" class="site-footer__marque">
-            <img src="{{ Vite::asset('resources/images/CuboramaPixel.svg') }}" alt="Logo Cuborama">
+            <img src="{{ Vite::asset('resources/images/Logo_cuborama_aplats.svg') }}" alt="Logo Cuborama">
             <span>
-                <strong>Cuborama</strong>
+                <strong class="site-footer__nom">Cuborama</strong>
                 <small>Une galerie d'art à visiter salle après salle.</small>
             </span>
         </a>
@@ -15,7 +15,9 @@
         <nav class="site-footer__nav" aria-label="Liens du pied de page">
             <a href="{{ route('accueil') }}">Accueil</a>
             <a href="{{ route('visite.demarrer') }}">Visite</a>
-            <a href="{{ route('oeuvres.index') }}">Œuvres</a>
+            @if (Auth::user()?->role === App\Role::ADMIN)
+                <a href="{{ route('oeuvres.index') }}">Œuvres</a>
+            @endif
             <a href="{{ route('contact') }}">Contact</a>
         </nav>
     </div>
