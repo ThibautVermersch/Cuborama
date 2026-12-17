@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>{{isset($title) ? $title : "Page en cours"}}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="{{ Vite::asset('resources/images/CuboramaPixel.svg') }}">
+<link rel="icon" type="image/svg+xml" href="{{ Vite::asset('resources/images/Logo_cuborama_aplats.svg') }}">
 
 @vite(["resources/css/normalize.css", 'resources/css/app.css', 'resources/js/app.js'])
 @fonts()

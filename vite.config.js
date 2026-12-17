@@ -10,12 +10,6 @@ export default defineConfig({
                 'resources/css/test-vite.css', 'resources/js/test-vite.js'],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
-                }),
-                bunny('Pixelify Sans', {
-                    weights: [400, 600, 700],
-                }),
                 bunny('Redacted Script', {
                     weights: [400],
                 }),
