@@ -59,4 +59,21 @@
             @endunless
         @endcan
     </div>
+    {{-- Information visible par tous ceux qui peuvent gérer la salle --}}
+    @unless ($salle->editable)
+        @can('gererParcours', $salle)
+            <p><em>Cette salle est verrouillée : sa modification est suspendue.</em></p>
+        @endcan
+    @endunless
+
+    {{-- Bouton réservé à l'administrateur --}}
+    @can('verrouiller', $salle)
+        <form action="{{ route('salles.verrou', $salle) }}" method="POST">
+            @csrf
+            @method('PATCH')
+            <button type="submit">
+                {{ $salle->editable ? 'Verrouiller la salle' : 'Déverrouiller la salle' }}
+            </button>
+        </form>
+    @endcan
 @endsection

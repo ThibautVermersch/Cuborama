@@ -61,6 +61,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/salles/{salle}/suivantes/{suivante}', [SalleController::class, 'retirerSuivante'])
         ->whereNumber(['salle', 'suivante'])
         ->name('salles.suivantes.destroy');
+    Route::patch('/salles/{salle}/verrou', [SalleController::class, 'basculerVerrou'])
+        ->whereNumber('salle')
+        ->name('salles.verrou');
 
     // ----- Commentaires -----
     Route::post('/oeuvres/{oeuvre}/commentaires', [CommentaireController::class, 'store'])
