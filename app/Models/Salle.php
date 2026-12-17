@@ -44,6 +44,7 @@ class Salle extends Model
     {
         return [
             'entree' => 'boolean',
+            'editable' => 'boolean'
         ];
     }
 
