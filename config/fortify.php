@@ -73,7 +73,12 @@ return [
     |
     */
 
-    'home' => '/home',
+    'home' => '/',
+    'paths' => [
+        'login'    => '/connexion',     // GET (formulaire) + POST (envoi) de la connexion
+        'register' => '/inscription',   // GET (formulaire) + POST (envoi) de l'inscription
+        'logout'   => '/deconnexion',   // POST de la déconnexion
+    ],
 
     /*
     |--------------------------------------------------------------------------

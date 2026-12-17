@@ -1,15 +1,18 @@
 {{--
-    En-tête du site : logo à gauche et barre de navigation (style "liquid glass").
+    En-tête du site : logo à gauche et barre de navigation en cases d'inventaire.
     Usage : <x-layout.header/>
 --}}
 <header class="site-header">
     <a href="{{route('accueil')}}" class="site-header__logo" aria-label="Accueil {{ config('app.name') }}">
-        <img src="{{ Vite::asset('resources/images/CuboramaPixel.svg') }}" alt="Logo Cuborama">
+        <img src="{{ Vite::asset('resources/images/Logo_cuborama_aplats.svg') }}" alt="Logo Cuborama">
     </a>
 
     <nav class="site-header__nav">
         <a href="{{route('accueil')}}" @class(['is-active' => request()->routeIs('accueil')])>Accueil</a>
-        <a href="{{route('oeuvres.index')}}" @class(['is-active' => request()->routeIs('oeuvres.*')])>Œuvres</a>
+        {{-- La liste de toutes les œuvres est réservée à l'administrateur --}}
+        @if (Auth::user()?->role === App\Role::ADMIN)
+            <a href="{{route('oeuvres.index')}}" @class(['is-active' => request()->routeIs('oeuvres.*')])>Œuvres</a>
+        @endif
         <a href="{{route('contact')}}" @class(['is-active' => request()->routeIs('contact')])>Contact</a>
 
         @auth
@@ -29,13 +32,13 @@
                     @endcan
                     <form action="{{route("logout")}}" method="post">
                         @csrf
-                        <button type="submit" class="menu-user__logout">Logout</button>
+                        <button type="submit" class="menu-user__logout">Déconnexion</button>
                     </form>
                 </div>
             </div>
         @else
-            <a href="{{route("login")}}">Login</a>
-            <a href="{{route("register")}}">Register</a>
+            <a href="{{route("login")}}">Connexion</a>
+            <a href="{{route("register")}}">Inscription</a>
         @endauth
     </nav>
 </header>

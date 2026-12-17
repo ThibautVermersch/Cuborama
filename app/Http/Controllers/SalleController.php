@@ -31,25 +31,36 @@ class SalleController extends Controller
      */
     public function show(Salle $salle): View
     {
-        $salle->load(['oeuvres', 'suivantes']);
+        Gate::allows('gererParcours', $salle);
+        $salle->load(['oeuvres', 'suivantes', 'precedentes']);
+
+        $sallesAjoutables = Gate::allows('update', $salle)
+            ? Salle::where('id', '!=', $salle->id)
+                ->whereNotIn('id', $salle->suivantes->pluck('id'))
+                ->orderBy('nom')
+                ->get()
+            : collect();
 
         return view('salles.show', [
-            'title' => $salle->nom,
-            'salle' => $salle,
+            'title'            => $salle->nom,
+            'salle'            => $salle,
+            'sallesAjoutables' => $sallesAjoutables,
         ]);
     }
 
     public function create(): View
     {
+        Gate::authorize('create', Salle::class);
         return view('salles.create', [
             'title'        => 'Créer une salle',
-            'salles'       => Salle::orderBy('nom')->get(),
+            'salles' => Salle::orderBy('nom')->get(),
             'oeuvresLibres' => Oeuvre::whereNull('salle_id')->orderBy('nom')->get(),
         ]);
     }
 
     public function store(Request $request): RedirectResponse
     {
+        Gate::authorize('create', Salle::class);
         // 1. Œuvres cochées dans le formulaire (on ne garde que les ids valides)
         $cochees = collect($request->input('oeuvres', []))
             ->filter(fn ($o, $id) => is_numeric($id) && is_array($o) && ! empty($o['ajouter']))
@@ -98,7 +109,7 @@ class SalleController extends Controller
                 'nom'         => $donnees['nom'],
                 'theme'       => $donnees['theme'],
                 'description' => $donnees['description'],
-                'plan_url'    => Storage::url($chemin),
+                'plan_url'    => $chemin,   // chemin relatif, comme les images des œuvres
             ]);
             $salle->entree = false;   // la salle d'entrée est unique, elle n'est jamais créée ici
             $salle->save();
@@ -115,6 +126,10 @@ class SalleController extends Controller
 
             return $salle;
         });
+        $salle->entree = false;
+        $salle->commissaire_id = $request->user()->id;   // le créateur devient propriétaire
+        $salle->editable = true;                          // modifiable par son commissaire dès la création
+        $salle->save();
 
         return redirect()
             ->route('salles.show', $salle)
@@ -134,7 +149,7 @@ class SalleController extends Controller
             'title'              => 'Modifier la salle ' . $salle->nom,
             'salle'              => $salle,
             // toutes les salles sauf celle-ci (une salle ne peut pas être sa propre suivante)
-            'salles'             => Salle::where('id', '!=', $salle->id)->orderBy('nom')->get(),
+            'salles' => Salle::where('id', '!=', $salle->id)->orderBy('nom')->get(),
             // œuvres de cette salle + œuvres libres
             'oeuvresDisponibles' => Oeuvre::whereNull('salle_id')
                 ->orWhere('salle_id', $salle->id)
@@ -177,7 +192,7 @@ class SalleController extends Controller
 
         $donnees = $request->validate($regles, [], $attributs);
 
-        $ancienPlan = $salle->plan_url;
+        $ancienPlan = $salle->cheminPlan();
 
         // 4. Tout est enregistré ensemble, ou rien
         DB::transaction(function () use ($request, $donnees, $cochees, $salle) {
@@ -202,7 +217,7 @@ class SalleController extends Controller
 
             if ($request->hasFile('plan')) {
                 $chemin = $request->file('plan')->store('plans', 'public');
-                $salle->plan_url = Storage::url($chemin);
+                $salle->plan_url = $chemin;
             }
 
             $salle->save();
@@ -225,8 +240,10 @@ class SalleController extends Controller
         });
 
         // 5. Ancien plan supprimé seulement si un nouveau l'a remplacé
-        if ($request->hasFile('plan') && Str::startsWith($ancienPlan, '/storage/')) {
-            Storage::disk('public')->delete(Str::after($ancienPlan, '/storage/'));
+        // (seuls les plans envoyés par le formulaire, dans "plans/", sont effacés :
+        //  les images de démo sont partagées entre plusieurs salles)
+        if ($request->hasFile('plan') && Str::startsWith($ancienPlan, 'plans/')) {
+            Storage::disk('public')->delete($ancienPlan);
         }
 
         return redirect()
@@ -242,11 +259,11 @@ class SalleController extends Controller
         if ($salle->entree) {
             return redirect()
                 ->route('salles.show', $salle)
-                ->with('error', "La salle d'entrée ne peut pas être supprimée.");
+                ->with('erreur', "La salle d'entrée ne peut pas être supprimée.");
         }
 
         $nom = $salle->nom;
-        $planUrl = $salle->plan_url;
+        $cheminPlan = $salle->cheminPlan();
 
         DB::transaction(function () use ($salle) {
             // Les œuvres ne sont pas supprimées : elles redeviennent libres
@@ -261,12 +278,92 @@ class SalleController extends Controller
         });
 
         // Le fichier du plan n'est effacé qu'une fois la suppression réussie
-        if (Str::startsWith($planUrl, '/storage/')) {
-            Storage::disk('public')->delete(Str::after($planUrl, '/storage/'));
+        if (Str::startsWith($cheminPlan, 'plans/')) {
+            Storage::disk('public')->delete($cheminPlan);
         }
 
         return redirect()
             ->route('salles.entree')
             ->with('success', 'La salle « ' . $nom . ' » a été supprimée.');
+    }
+
+    /**
+     * Désigne cette salle comme salle d'entrée : PATCH /salles/{salle}/entree
+     */
+    public function definirEntree(Salle $salle): RedirectResponse
+    {
+        Gate::authorize('update', $salle);
+
+        if ($salle->entree) {
+            return redirect()
+                ->route('salles.show', $salle)
+                ->with('success', 'Cette salle est déjà la salle d\'entrée.');
+        }
+
+        DB::transaction(function () use ($salle) {
+            // 1. On désactive l'ancienne entrée (verrouillée pendant la transaction)
+            Salle::entree()->lockForUpdate()->update(['entree' => false]);
+
+            // 2. On active la nouvelle
+            $salle->entree = true;   // pas dans $fillable : assigné explicitement
+            $salle->save();
+        });
+
+        return redirect()
+            ->route('salles.show', $salle)
+            ->with('success', 'La salle « ' . $salle->nom . ' » est maintenant la salle d\'entrée.');
+    }
+
+    /**
+     * Ajoute une salle suivante : POST /salles/{salle}/suivantes
+     */
+    public function ajouterSuivante(Request $request, Salle $salle): RedirectResponse
+    {
+        Gate::authorize('gerer-parcours', $salle);
+
+        $donnees = $request->validate([
+            'suivante_id' => ['required', 'integer', 'exists:salles,id', Rule::notIn([$salle->id])],
+        ], [
+            'suivante_id.required' => 'Choisissez une salle.',
+            'suivante_id.exists'   => 'Cette salle n\'existe pas.',
+            'suivante_id.not_in'   => 'Une salle ne peut pas être sa propre suivante.',
+        ]);
+
+        $salle->suivantes()->syncWithoutDetaching([$donnees['suivante_id']]);
+
+        return redirect()
+            ->route('salles.show', $salle)
+            ->with('success', 'Le lien a été ajouté au parcours.');
+    }
+
+    /**
+     * Retire une salle suivante : DELETE /salles/{salle}/suivantes/{suivante}
+     */
+    public function retirerSuivante(Salle $salle, Salle $suivante): RedirectResponse
+    {
+        Gate::authorize('gerer-parcours', $salle);
+
+        $salle->suivantes()->detach($suivante->id);
+
+        return redirect()
+            ->route('salles.show', $salle)
+            ->with('success', 'Le lien a été retiré du parcours.');
+    }
+
+    /**
+     * Verrouille ou déverrouille une salle : PATCH /salles/{salle}/verrou
+     */
+    public function basculerVerrou(Salle $salle): RedirectResponse
+    {
+        Gate::authorize('verrouiller', $salle);
+
+        $salle->editable = ! $salle->editable;   // pas dans $fillable : assigné explicitement
+        $salle->save();
+
+        return redirect()
+            ->route('salles.show', $salle)
+            ->with('success', $salle->editable
+                ? 'La salle est déverrouillée : son commissaire peut la modifier.'
+                : 'La salle est verrouillée : son commissaire ne peut plus la modifier.');
     }
 }

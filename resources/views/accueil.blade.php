@@ -2,11 +2,12 @@
 
 @section('contenu')
     <div class="mc-accueil">
-        {{-- Ciel : logo, accroche et bouton de visite --}}
+        {{-- Ciel : logo, accroche, portail de visite et arbres --}}
         <section class="mc-ciel">
-            <span class="mc-nuage mc-nuage--1" aria-hidden="true"></span>
-            <span class="mc-nuage mc-nuage--2" aria-hidden="true"></span>
-            <span class="mc-nuage mc-nuage--3" aria-hidden="true"></span>
+            {{-- Soleil en haut à gauche, derrière les nuages --}}
+            <img src="{{ Vite::asset('resources/images/accueil/soleil.png') }}" alt="" class="mc-soleil" aria-hidden="true">
+
+            <x-nuages/>
 
             <div class="mc-hero">
                 @if (session('erreur'))
@@ -16,32 +17,41 @@
                 <img src="{{ Vite::asset('resources/images/CuboramaPixel.svg') }}" alt="" class="mc-hero__logo">
 
                 <h1 class="mc-titre">
-                    <span class="mc-titre--terre">CUB</span><span class="mc-titre--herbe">OR</span><span class="mc-titre--terre">AMA</span>
+                    <span class="mc-titre--terre">CUB</span><span class="mc-titre--herbe">OR</span><span class="mc-titre--ombre">AMA</span>
                 </h1>
 
                 <p class="mc-accroche">
                     Une galerie à explorer bloc par bloc, en deux salles :
                     des paysages à couper le souffle et des constructions démesurées.
                 </p>
-
-                @if ($visiteOuverte)
-                    <a href="{{ route('visite.demarrer') }}" class="mc-bouton">Démarrer la visite</a>
-                @else
-                    <p class="mc-bouton mc-bouton--inactif">La visite ouvrira bientôt</p>
-                @endif
-
-                {{-- Les chiffres façon "inventaire" --}}
-                <ul class="mc-inventaire" aria-label="La galerie en chiffres">
-                    <li class="mc-slot">
-                        <strong>{{ $nbSalles }}</strong>
-                        <span>{{ Str::plural('salle', $nbSalles) }}</span>
-                    </li>
-                    <li class="mc-slot">
-                        <strong>{{ $nbOeuvres }}</strong>
-                        <span>{{ Str::plural('œuvre', $nbOeuvres) }}</span>
-                    </li>
-                </ul>
             </div>
+
+            {{-- Le portail : cliquer dessus lance l'animation puis démarre la visite --}}
+            <div class="mc-portail-zone">
+                @if ($visiteOuverte)
+                    <p class="mc-portail-message">Cliquez sur le portail pour commencer la visite</p>
+                    <span class="mc-portail-fleche" aria-hidden="true">▼</span>
+                    <a href="{{ route('visite.demarrer') }}" class="mc-portail" id="portail-visite">
+                        <img src="{{ Vite::asset('resources/images/accueil/aether.webp') }}" alt="Entrer dans le portail et commencer la visite">
+                    </a>
+                @else
+                    <p class="mc-portail-message">La visite ouvrira bientôt</p>
+                    <span class="mc-portail mc-portail--eteint">
+                        <img src="{{ Vite::asset('resources/images/accueil/aether.webp') }}" alt="Portail encore fermé">
+                    </span>
+                @endif
+            </div>
+
+            {{-- Petite forêt de part et d'autre du portail (images animées de resources/images/accueil/arbre/) --}}
+            @foreach (['sapin', 'chene', 'bouleau', 'erable', 'cerisier', 'pommier'] as $arbre)
+                <img src="{{ Vite::asset("resources/images/accueil/arbre/$arbre.webp") }}" alt=""
+                     class="mc-arbre mc-arbre--{{ $arbre }}" aria-hidden="true">
+            @endforeach
+
+            {{-- Une abeille traverse le ciel --}}
+            <span class="mc-abeille" aria-hidden="true">
+                <img src="{{ Vite::asset('resources/images/accueil/arbre/abeille.webp') }}" alt="">
+            </span>
         </section>
 
         {{-- Sol : bande d'herbe puis la terre qui accueille les étapes --}}
@@ -86,4 +96,27 @@
             </div>
         </section>
     </div>
+
+    {{-- Voile bleu qui envahit l'écran quand on entre dans le portail --}}
+    <div class="mc-transition" aria-hidden="true"></div>
+
+    <script>
+        (() => {
+            const portail = document.getElementById('portail-visite');
+            if (!portail) return;
+
+            portail.addEventListener('click', (e) => {
+                // Sans animation si l'utilisateur la désactive, ou si ctrl/cmd-clic (nouvel onglet)
+                if (e.ctrlKey || e.metaKey || e.shiftKey
+                    || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+                e.preventDefault();
+                document.body.classList.add('mc-entree');
+                setTimeout(() => { window.location.href = portail.href; }, 1400);
+            });
+
+            // Retour arrière (cache du navigateur) : on remet la page dans son état normal
+            window.addEventListener('pageshow', () => document.body.classList.remove('mc-entree'));
+        })();
+    </script>
 @endsection
