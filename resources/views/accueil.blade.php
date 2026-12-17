@@ -4,6 +4,9 @@
     <div class="mc-accueil">
         {{-- Ciel : logo, accroche, portail de visite et arbres --}}
         <section class="mc-ciel">
+            {{-- Soleil en haut à gauche, derrière les nuages --}}
+            <img src="{{ Vite::asset('resources/images/accueil/soleil.png') }}" alt="" class="mc-soleil" aria-hidden="true">
+
             <x-nuages/>
 
             <div class="mc-hero">
@@ -39,8 +42,16 @@
                 @endif
             </div>
 
-            <img src="{{ Vite::asset('resources/images/accueil/arbre.svg') }}" alt="" class="mc-arbre mc-arbre--gauche" aria-hidden="true">
-            <img src="{{ Vite::asset('resources/images/accueil/arbre.svg') }}" alt="" class="mc-arbre mc-arbre--droite" aria-hidden="true">
+            {{-- Petite forêt de part et d'autre du portail (images animées de resources/images/accueil/arbre/) --}}
+            @foreach (['sapin', 'chene', 'bouleau', 'erable', 'cerisier', 'pommier'] as $arbre)
+                <img src="{{ Vite::asset("resources/images/accueil/arbre/$arbre.webp") }}" alt=""
+                     class="mc-arbre mc-arbre--{{ $arbre }}" aria-hidden="true">
+            @endforeach
+
+            {{-- Une abeille traverse le ciel --}}
+            <span class="mc-abeille" aria-hidden="true">
+                <img src="{{ Vite::asset('resources/images/accueil/arbre/abeille.webp') }}" alt="">
+            </span>
         </section>
 
         {{-- Sol : bande d'herbe puis la terre qui accueille les étapes --}}

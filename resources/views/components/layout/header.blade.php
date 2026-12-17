@@ -1,5 +1,5 @@
 {{--
-    En-tête du site : logo à gauche et barre de navigation (style "liquid glass").
+    En-tête du site : logo à gauche et barre de navigation en cases d'inventaire.
     Usage : <x-layout.header/>
 --}}
 <header class="site-header">
