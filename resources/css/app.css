@@ -67,7 +67,10 @@ a {
     text-transform: uppercase;
 }
 
-/* ===================== Header (liquid glass) ===================== */
+/* ===================== Header (barre d'inventaire) ===================== */
+/* Cases dessinées d'après resources/images/header/navbar_inventaire.svg :
+   case.svg (logo), case-double.svg (liens) et selection.svg (case sélectionnée).
+   1 pixel du dessin = var(--hb-px) à l'écran ; les cadres s'étirent à la largeur du texte (border-image). */
 
 .site-header,
 .site-footer {
@@ -75,106 +78,136 @@ a {
 }
 
 .site-header {
+    --hb-px: 3px;
     position: sticky;
     top: 0.75rem;
     z-index: 100;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0; /* la case du logo touche les autres, comme dans la maquette */
     max-width: 1100px;
     margin: 0.75rem auto;
-    padding: 0.5rem 0.75rem 0.5rem 1rem;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.18));
-    backdrop-filter: blur(18px) saturate(180%);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
-    box-shadow:
-        0 8px 32px rgba(0, 0, 0, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.8),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+    padding: 0 0.5rem;
 }
 
-.site-header__logo {
+/* --- Une case de l'inventaire (logo, liens, bouton du profil) --- */
+.site-header__logo,
+.site-header__nav > a,
+.menu-user__bouton {
+    position: relative;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
+    justify-content: center;
+    height: calc(22 * var(--hb-px));
+    border: calc(3 * var(--hb-px)) solid transparent;
+    border-image: url("../images/header/case-double.svg") 3 stretch;
+    background: rgba(29, 31, 24, 0.55) padding-box; /* intérieur sombre, comme une case vide */
+    image-rendering: pixelated;
+}
+
+/* Cadre de sélection : déborde d'un pixel autour de la case */
+.site-header__logo::after,
+.site-header__nav > a::after,
+.menu-user__bouton::after {
+    content: "";
+    position: absolute;
+    inset: calc(-4 * var(--hb-px));
+    border: calc(4 * var(--hb-px)) solid transparent;
+    border-image: url("../images/header/selection.svg") 4 stretch;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.12s ease;
+}
+
+/* --- Case du logo : sélectionnée par défaut --- */
+.site-header__logo {
     flex-shrink: 0;
+    width: calc(22 * var(--hb-px));
+    border-image-source: url("../images/header/case.svg");
+}
+
+.site-header__logo::after {
+    opacity: 1;
+}
+
+/* Sur une page du header (Accueil, Œuvres, Contact, profil…), la sélection est sur sa case */
+.site-header__nav > a.is-active::after,
+.menu-user__bouton.is-active::after {
+    opacity: 1;
+}
+
+.site-header:has(.is-active) .site-header__logo::after {
+    opacity: 0;
 }
 
 .site-header__logo img {
     display: block;
-    width: 52px;
-    height: 52px;
-    transition: transform 0.25s ease;
+    width: calc(16 * var(--hb-px));
+    height: calc(16 * var(--hb-px));
 }
 
-.site-header__logo:hover img {
-    transform: scale(1.05);
+/* La sélection suit la case survolée, comme dans la barre du jeu */
+.site-header:has(.site-header__nav > a:hover, .menu-user__bouton:hover, .menu-user:focus-within) .site-header__logo::after,
+.site-header:has(.site-header__nav > a:hover) .menu-user__bouton.is-active::after,
+.site-header:has(.menu-user__bouton:hover, .menu-user:focus-within) .site-header__nav > a.is-active::after,
+.site-header:has(.site-header__nav > a:hover) .site-header__nav > a.is-active:not(:hover)::after {
+    opacity: 0;
 }
 
+.site-header__nav > a:hover::after,
+.site-header__nav > a:focus-visible::after,
+.menu-user__bouton:hover::after,
+.menu-user:focus-within .menu-user__bouton::after {
+    opacity: 1;
+}
+
+/* --- Les liens --- */
 .site-header__nav {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.25rem;
+    justify-content: flex-end;
+    gap: 0; /* les cases se touchent */
 }
 
-.site-header__nav a {
-    padding: 0.5rem 1rem;
-    border-radius: 999px;
-    color: var(--fond-sombre);
-    font-weight: 500;
-    text-decoration: none;
-    transition: background 0.2s ease, box-shadow 0.2s ease;
-}
-
-.site-header__nav a:hover,
-.site-header__nav a.is-active {
-    background: rgba(255, 255, 255, 0.6);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
-.site-header__nav a.site-header__cta {
-    background: rgba(25, 37, 29, 0.9);
+.site-header__nav > a,
+.menu-user__bouton {
+    min-width: calc(44 * var(--hb-px));
+    padding: 0 0.9rem;
     color: #fff;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    text-shadow: 2px 2px 0 #3f3f3f;
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
 }
 
-.site-header__nav a.site-header__cta:hover {
-    background: var(--fond-sombre);
+/* Page en cours : case éclairée et texte vert clair de la charte */
+.site-header__nav > a.is-active,
+.menu-user__bouton.is-active {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: var(--fond-accent);
 }
 
-/* ----- Menu déroulant de l'utilisateur ----- */
+/* ----- Menu déroulant de l'utilisateur (panneau d'inventaire) ----- */
 .menu-user {
     position: relative;
 }
 
 .menu-user__bouton {
-    display: flex;
-    align-items: center;
     gap: 0.5rem;
-    padding: 0.3rem 1rem;
-    border: none;
-    border-radius: 999px;
-    background: transparent;
-    color: var(--fond-sombre);
-    font: inherit;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .menu-user__avatar {
     width: 30px;
     height: 30px;
-    margin-left: -0.6rem;
-    border-radius: 50%;
     object-fit: cover;
-    border: 2px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+    border: 2px solid #1d1f18;
+    outline: 2px solid #a0a28f;
 }
 
 .menu-user__fleche {
@@ -182,29 +215,21 @@ a {
     transition: transform 0.2s ease;
 }
 
-.menu-user__bouton:hover,
-.menu-user__bouton.is-active,
-.menu-user:focus-within .menu-user__bouton {
-    background: rgba(255, 255, 255, 0.6);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 2px 8px rgba(0, 0, 0, 0.08);
-}
-
 .menu-user__liste {
     position: absolute;
-    top: calc(100% + 0.5rem);
+    top: calc(100% + 0.75rem);
     right: 0;
     display: flex;
     flex-direction: column;
-    min-width: 11rem;
-    padding: 0.4rem;
-    border-radius: 1.1rem;
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.6));
-    backdrop-filter: blur(18px) saturate(180%);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    gap: 4px;
+    min-width: 12rem;
+    padding: 8px;
+    background: #C6C6C6;
+    border: 3px solid #1d1f18;
+    box-shadow:
+        inset 3px 3px 0 #fff,
+        inset -3px -3px 0 #555750,
+        0 8px 0 rgba(0, 0, 0, 0.25);
     /* caché par défaut : la liste se déplie depuis le bouton (coin haut droit) */
     opacity: 0;
     visibility: hidden;
@@ -220,10 +245,10 @@ a {
 .menu-user__liste::before {
     content: "";
     position: absolute;
-    top: -0.6rem;
+    top: -1rem;
     left: 0;
     right: 0;
-    height: 0.6rem;
+    height: 1rem;
 }
 
 .menu-user:hover .menu-user__liste,
@@ -267,46 +292,54 @@ a {
     margin: 0;
 }
 
+/* Chaque entrée du menu : un emplacement gris de l'inventaire */
 .site-header__nav .menu-user__liste a,
 .menu-user__logout {
     display: block;
-    box-sizing: border-box; /* padding inclus dans les 100 % : ne dépasse plus du cadre */
+    box-sizing: border-box;
     width: 100%;
     padding: 0.55rem 0.9rem;
     border: none;
-    border-radius: 0.75rem;
-    background: transparent;
-    color: var(--fond-sombre);
+    background: #8B8B8B;
+    box-shadow: inset 2px 2px 0 #373737, inset -2px -2px 0 #fff;
+    color: #fff;
     font: inherit;
-    font-weight: 500;
+    font-weight: 700;
     text-align: left;
     text-decoration: none;
+    text-shadow: 2px 2px 0 #3f3f3f;
     cursor: pointer;
-    box-shadow: none;
 }
 
-.site-header__nav .menu-user__liste a:hover {
-    background: rgba(255, 255, 255, 0.8);
-    box-shadow: none;
+.site-header__nav .menu-user__liste a:hover,
+.menu-user__logout:hover {
+    background: var(--herbe);
 }
 
 .menu-user__logout {
-    color: #b3261e;
+    color: #ffd0cc;
 }
 
 .menu-user__logout:hover {
-    background: rgba(179, 38, 30, 0.1);
+    background: #b3261e;
+    color: #fff;
 }
 
 @media (max-width: 640px) {
     .site-header {
-        border-radius: 1.5rem;
+        --hb-px: 2px;
         flex-direction: column;
-        margin: 0.5rem;
+        gap: 0.5rem;
     }
 
     .site-header__nav {
         justify-content: center;
+    }
+
+    .site-header__nav > a,
+    .menu-user__bouton {
+        padding: 0 0.6rem;
+        font-size: 0.9rem;
     }
 }
 

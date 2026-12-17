@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="22" viewBox="0 0 44 22" fill="none" shape-rendering="crispEdges">
+  <title>Case double (extraite de navbar_inventaire.svg)</title>
+    <path d="M0 0H44V22H0Z M3 3V19H41V3Z" fill="#74756E" fill-rule="evenodd"/>
+    <path d="M0 0H44V1H1V21H0Z" fill="#9A9C95"/>
+    <path d="M1 21H44V22H1Z M43 1H44V21H43Z" fill="#555750"/>
+    <path d="M1 1H43V2H2V21H1Z" fill="#63655E"/>
+    <path d="M2 2H42V3H3V20H2Z" fill="#1D1F18"/>
+    <path d="M3 19H42V20H3Z M41 3H42V19H41Z" fill="#A0A28F"/>
+    <path d="M2 20H43V21H2Z M42 2H43V20H42Z" fill="#777A6D"/>
+    <path d="M4 0h3v1h-3Z" fill="#AAACA4"/>
+    <path d="M5 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M12 0h3v1h-3Z" fill="#8C8F86"/>
+    <path d="M13 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M20 0h3v1h-3Z" fill="#AAACA4"/>
+    <path d="M21 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M28 0h3v1h-3Z" fill="#AAACA4"/>
+    <path d="M29 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M36 0h3v1h-3Z" fill="#8C8F86"/>
+    <path d="M37 21h2v1h-2Z" fill="#60625A"/>
+    <path d="M0 6h1v2h-1Z" fill="#8E9187"/>
+    <path d="M0 15h1v3h-1Z" fill="#A1A399"/>
+    <path d="M43 5h1v3h-1Z" fill="#4D5146"/>
+    <path d="M43 16h1v2h-1Z" fill="#606459"/>
+    <path d="M1 10h1v3h-1Z" fill="#5B5E52"/>
+    <path d="M42 11h1v2h-1Z" fill="#858879"/>
+  </svg>
