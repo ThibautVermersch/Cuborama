@@ -7,6 +7,7 @@ use App\Models\Tag;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
+use App\Models\Salle;
 
 class OeuvreController extends Controller
 {
@@ -114,9 +115,18 @@ class OeuvreController extends Controller
             }
         }
 
+        // Salles dans lesquelles l'utilisateur connecté a le droit d'exposer CETTE oeuvre
+        // (vide si pas connecté, si l'oeuvre est déjà exposée, ou si aucune salle ne lui appartient)
+        $sallesPossibles = collect();
+        if ($request->user() !== null && $oeuvre->salle_id === null) {
+            $sallesPossibles = Salle::orderBy('nom')->get()
+                ->filter(fn (Salle $salle) => $request->user()->can('exposer', [$oeuvre, $salle]));
+        }
+
         return view('oeuvres.show', [
             'oeuvre' => $oeuvre,
             'monAvis' => $monAvis,
+            'sallesPossibles' => $sallesPossibles,
         ]);
     }
 
@@ -150,6 +160,50 @@ class OeuvreController extends Controller
         // Retour sur la page de l'oeuvre, directement au niveau du bloc des avis
         return redirect()->to(route('oeuvres.show', $oeuvre) . '#avis');
     }
+
+    public function exposer(Request $request, Oeuvre $oeuvre)
+    {
+        $donnees = $request->validate([
+            'salle_id' => ['required', 'integer', 'exists:salles,id'],
+            // Coordonnées OBLIGATOIRES, en pourcentage du plan (centre de l'oeuvre)
+            'coord_x'  => ['required', 'integer', 'between:0,100'],
+            'coord_y'  => ['required', 'integer', 'between:0,100'],
+        ]);
+
+        $salle = Salle::findOrFail($donnees['salle_id']);
+
+        // Vérifie que l'oeuvre n'est exposée nulle part ET que l'utilisateur gère cette salle
+        Gate::authorize('exposer', [$oeuvre, $salle]);
+
+        $oeuvre->salle_id = $salle->id;
+        $oeuvre->coord_x = $donnees['coord_x'];
+        $oeuvre->coord_y = $donnees['coord_y'];
+        $oeuvre->save();
+
+        return redirect()
+            ->to(route('oeuvres.show', $oeuvre) . '#exposition')
+            ->with('success', "L'oeuvre est maintenant exposée dans la salle « {$salle->nom} ».");
+    }
+
+    /**
+     * Retire une oeuvre de sa salle : elle continue d'exister, mais n'est plus exposée.
+     */
+    public function retirer(Oeuvre $oeuvre)
+    {
+        Gate::authorize('retirer', $oeuvre);
+
+        $nomSalle = $oeuvre->salle->nom;
+
+        $oeuvre->salle_id = null;
+        $oeuvre->coord_x = null;
+        $oeuvre->coord_y = null;
+        $oeuvre->save();
+
+        return redirect()
+            ->to(route('oeuvres.show', $oeuvre) . '#exposition')
+            ->with('success', "L'oeuvre a été retirée de la salle « {$nomSalle} ».");
+    }
+
 
     /**
      * Affiche le formulaire de modification.

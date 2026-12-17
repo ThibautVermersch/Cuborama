@@ -79,6 +79,13 @@ Route::middleware('auth')->group(function () {
     Route::delete('/admin/tags/{tag}', [TagController::class, 'destroy'])
         ->whereNumber('tag')
         ->name('tags.destroy');
+    // ----- Exposer / retirer une oeuvre d'une salle -----
+    Route::post('/oeuvres/{oeuvre}/exposition', [OeuvreController::class, 'exposer'])
+        ->whereNumber('oeuvre')
+        ->name('oeuvres.exposer');
+    Route::delete('/oeuvres/{oeuvre}/exposition', [OeuvreController::class, 'retirer'])
+        ->whereNumber('oeuvre')
+        ->name('oeuvres.retirer');
 });
 
 Route::get('/salles', [SalleController::class, 'entree'])->name('salles.entree');
