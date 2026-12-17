@@ -349,4 +349,21 @@ class SalleController extends Controller
             ->route('salles.show', $salle)
             ->with('success', 'Le lien a été retiré du parcours.');
     }
+
+    /**
+     * Verrouille ou déverrouille une salle : PATCH /salles/{salle}/verrou
+     */
+    public function basculerVerrou(Salle $salle): RedirectResponse
+    {
+        Gate::authorize('verrouiller', $salle);
+
+        $salle->editable = ! $salle->editable;   // pas dans $fillable : assigné explicitement
+        $salle->save();
+
+        return redirect()
+            ->route('salles.show', $salle)
+            ->with('success', $salle->editable
+                ? 'La salle est déverrouillée : son commissaire peut la modifier.'
+                : 'La salle est verrouillée : son commissaire ne peut plus la modifier.');
+    }
 }
