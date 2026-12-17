@@ -13,5 +13,5 @@
 ] as [$num, $haut, $largeur, $duree, $decalage])
     <img src="{{ Vite::asset("resources/images/accueil/nuages/nuage-$num.svg") }}" alt="" aria-hidden="true"
          class="mc-nuage-img"
-         style="top: {{ $haut }}%; width: {{ $largeur }}; animation-duration: {{ $duree }}s; animation-delay: {{ $decalage }}s;">
+         style="top: {{ $haut }}%; --largeur: {{ $largeur }}; animation-duration: {{ $duree }}s; animation-delay: {{ $decalage }}s;">
 @endforeach
