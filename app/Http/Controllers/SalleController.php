@@ -271,4 +271,31 @@ class SalleController extends Controller
             ->route('salles.entree')
             ->with('success', 'La salle « ' . $nom . ' » a été supprimée.');
     }
+
+    /**
+     * Désigne cette salle comme salle d'entrée : PATCH /salles/{salle}/entree
+     */
+    public function definirEntree(Salle $salle): RedirectResponse
+    {
+        Gate::authorize('update', $salle);
+
+        if ($salle->entree) {
+            return redirect()
+                ->route('salles.show', $salle)
+                ->with('success', 'Cette salle est déjà la salle d\'entrée.');
+        }
+
+        DB::transaction(function () use ($salle) {
+            // 1. On désactive l'ancienne entrée (verrouillée pendant la transaction)
+            Salle::entree()->lockForUpdate()->update(['entree' => false]);
+
+            // 2. On active la nouvelle
+            $salle->entree = true;   // pas dans $fillable : assigné explicitement
+            $salle->save();
+        });
+
+        return redirect()
+            ->route('salles.show', $salle)
+            ->with('success', 'La salle « ' . $salle->nom . ' » est maintenant la salle d\'entrée.');
+    }
 }
